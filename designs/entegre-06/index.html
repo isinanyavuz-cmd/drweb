@@ -264,13 +264,17 @@ const smooth=p=>{let d=`M${f1(p[0][0])} ${f1(p[0][1])}`;for(let i=0;i<p.length-1
 let S=null,cur=-1,prog=0,mob=false;
 
 const build=()=>{
+ const root=document.documentElement;root.classList.add('js');
  const W=stage.clientWidth,H=stage.clientHeight;if(!W||!H)return;
+ /* kartlar sahneye sığmazsa (kısa ekran, büyük yazı) düz, okunur listeye dön */
+ const flat=()=>{root.classList.remove('js');svg.innerHTML='';['left','width','top','maxWidth','margin'].forEach(q=>list.style[q]='');S=null;};
  mob=W<760;
  const hb=head.offsetTop+head.offsetHeight,gut=W<=1128?24:(W-1080)/2+24;
  let cardH=0;
  const cardL0=gut,cardW0=W-2*gut;
  if(mob){list.style.left=cardL0+'px';list.style.width=cardW0+'px';cardH=Math.max(...items.map(li=>li.offsetHeight));}
  const top=hb+(mob?14:28),bottom=mob?Math.max(top+200,H-cardH-30):H-30;
+ if(mob&&H-cardH-30<top+160){flat();return;}
  const VIS=[];for(let j=CTX[0];j<=CTX[1];j++)VIS.push(j);
  const keep=new Set(VIS.map(j=>GEO.levels[j].id));VIS.slice(0,-1).forEach(j=>keep.add(`disc-${GEO.levels[j].id}-${GEO.levels[j+1].id}`));
  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -307,6 +311,7 @@ const build=()=>{
  /* adım kartı: masaüstünde omurun hizasında sağda, telefonda omurganın altında */
  const cardL=mob?gut:Math.max(...rights)+56,cardW=mob?W-2*gut:Math.min(460,W-cardL-gut);
  list.style.left=cardL+'px';list.style.width=cardW+'px';list.style.maxWidth='none';list.style.margin='0';
+ if(!mob&&Math.max(...items.map(li=>li.offsetHeight))>H-top-20){flat();return;}
  if(mob){list.style.top=f1(Math.min(bottom+16,H-cardH-14))+'px';}
  big.style.display=mob?'none':'';
  if(!mob){big.style.right=f1(W-(colX-64))+'px';}
@@ -351,7 +356,8 @@ const update=()=>{
  if(c!==cur){cur=c;place();paint();}else place();
 };
 let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;update();});},{passive:true});
-new ResizeObserver(build).observe(stage);
+let rz=0,lw=innerWidth,lh=innerHeight;addEventListener('resize',()=>{if(Math.abs(innerWidth-lw)<2&&Math.abs(innerHeight-lh)<80)return;lw=innerWidth;lh=innerHeight;cancelAnimationFrame(rz);rz=requestAnimationFrame(build);});
+build();
 document.fonts&&document.fonts.ready.then(build);
 })();
 </script>
