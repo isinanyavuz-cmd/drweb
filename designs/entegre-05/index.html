@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr. Öğr. Üyesi Ali Ekrem Adıyaman | Beyin ve Sinir Cerrahisi</title>
+<meta name="description" content="Omurga cerrahisi, endovasküler tedavi ve cerrahide artırılmış gerçeklik ile makine öğrenmesi üzerine çalışan beyin ve sinir cerrahı, akademisyen. Hamidiye Etfal Eğitim ve Araştırma Hastanesi, Seyrantepe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--rail:124px;--ink:#0e1a2b;--ink2:#41506a;--bg:#f7f5f0;--card:#fff;--navy:#0b2545;--accent:#b8893b;--line:#e3ded2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(247,245,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-family:Fraunces,serif;font-weight:600}
+nav a{margin-left:22px;text-decoration:none;font-size:14px;color:var(--ink2)}nav a:hover{color:var(--ink)}
+.hero{background:var(--navy);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-160px;top:-160px;width:460px;height:460px;border-radius:50%;border:1px solid rgba(184,137,59,.45);box-shadow:0 0 0 60px rgba(184,137,59,.06),0 0 0 120px rgba(184,137,59,.04);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 210px;gap:48px;align-items:stretch;position:relative;z-index:1}
+.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(38px,5.4vw,60px);margin:14px 0 18px}
+.hero p{max-width:56ch;color:#d3dbe8;font-size:18px;margin:0}
+.hero-grid>div:first-child{display:flex;flex-direction:column;justify-content:space-between}
+.hero h1{margin:14px 0 18px}
+.hero h1 .unvan{display:block;font-size:.55em;font-weight:400;color:#d3dbe8;margin-bottom:6px}
+.hero h1 .ad{display:block;white-space:nowrap;font-size:clamp(28px,5vw,56px)}
+.portrait{margin:0;position:relative;width:210px;min-height:100%}
+.portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:14px;background:#000;border:2px solid var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;position:relative;z-index:1}
+.stat{border-top:2px solid var(--accent);padding-top:12px}
+.stat b{display:block;font-family:Fraunces,serif;font-size:42px;font-weight:600}
+.stat span{font-size:13px;color:#b9c4d6}
+section{padding:80px 0}
+section h2{font-size:clamp(28px,4vw,40px);margin:8px 0 28px}
+.feature{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.feature p{color:var(--ink2);font-size:17px;margin:0}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 28px 18px}
+.tl li:before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl time{font-size:13px;color:var(--accent);font-weight:600}
+.tl h3{font-size:19px;margin:2px 0 4px}.tl p{margin:0;color:var(--ink2);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(14,26,43,.08)}
+.card h3{font-size:20px;margin-bottom:8px}.card p{margin:0;color:var(--ink2);font-size:15px}
+.card i{display:inline-block;width:28px;height:3px;background:var(--accent);margin-bottom:14px}
+.alt{background:#efebe1}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 16px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pub{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.pub .y{font-family:Fraunces,serif;font-size:22px;color:var(--accent)}
+.pub h3{font-size:18px;font-family:Inter,sans-serif;font-weight:600;line-height:1.4}
+.pub p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;background:#e4ebf5;color:var(--navy);border-radius:6px;padding:2px 8px;margin-right:6px}
+.conf li{margin-bottom:10px;color:var(--ink2);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:15px}
+.facts dt{color:var(--ink2)}.facts dd{margin:0;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{text-decoration:none;border:1px solid var(--navy);color:var(--navy);padding:10px 20px;border-radius:99px;font-weight:500;font-size:15px}
+.links a:hover{background:var(--navy);color:#fff}
+html{scroll-padding-top:72px}
+/* kariyer omurgası: sol çizgi yerine geometrik omurga (T3–T12), omurilik kaydırdıkça dolar */
+.tl.sp.on{border-left:0;padding-left:var(--rail);position:relative;margin:44px 0 72px}
+.tl.sp.on li{padding-left:0}
+.tl.sp.on li:before{display:none}
+.tl.sp li.now time:after{content:"Bugün";margin-left:8px;padding:2px 8px;border-radius:99px;background:var(--navy);color:#fff;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
+.tl.sp li.next h3{color:var(--ink2)}
+.sp-svg{position:absolute;left:0;top:0;width:var(--rail);height:100%;overflow:visible;pointer-events:none}
+.sp-svg .v{color:#cdc2aa;transition:color .35s}
+.sp-svg .v.ctx{opacity:.45}
+.sp-svg .v.ctx[data-id=L2]{opacity:.25}
+.sp-svg .v.done{color:#cfae73}
+.sp-svg .v.on{color:var(--accent)}
+.sp-svg .v.on path,.sp-svg .v.on rect{stroke-width:calc(var(--sw)*1.7)}
+.sp-svg .halo{transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-out infinite}
+@keyframes halo{0%{opacity:.55;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+@media(prefers-reduced-motion:reduce){.sp-svg .halo{animation:none;opacity:0}.sp-svg .v{transition:none}}
+footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
+@media(max-width:800px){:root{--rail:84px}.portrait{width:112px;height:140px;min-height:0;grid-column:2;grid-row:1/3;align-self:start}.hero-grid{grid-template-columns:minmax(0,1fr) 112px;gap:0 18px}.hero-grid>div:first-child{display:contents}.hero p{grid-column:1/-1;margin-top:18px;font-size:16.5px}.hero h1{margin:10px 0 0}.hero h1 .ad{white-space:normal;font-size:30px}.hero h1 .unvan{font-size:17px}.stats{margin-top:36px}.stats{grid-template-columns:repeat(2,1fr)}.feature,.two{grid-template-columns:1fr;gap:32px}.grid{grid-template-columns:1fr}nav a:nth-child(n+4){display:none}.brand{white-space:nowrap;font-size:15.5px}nav a{margin-left:16px}.hero{padding:48px 0}}
+@media(max-width:420px){nav a:nth-child(n+3){display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">Dr. Ali Ekrem Adıyaman</span><nav><a href="#arastirma">Araştırma</a><a href="#yayinlar">Yayınlar</a><a href="#kariyer">Kariyer</a><a href="#profiller">Profiller</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+<div class="hero-grid">
+<div>
+<div class="eyebrow">Beyin ve Sinir Cerrahı</div>
+<h1><span class="unvan">Dr. Öğr. Üyesi</span><span class="ad">Ali Ekrem Adıyaman</span></h1>
+<p>Omurga cerrahisi, beyin damar hastalıklarının endovasküler tedavisi ve cerrahide artırılmış gerçeklik ile makine öğrenmesi üzerine çalışan akademisyen. Bugün Hamidiye Etfal Eğitim ve Araştırma Hastanesi, Seyrantepe'de görev yapıyor. 2027 yılbaşından itibaren İstanbul Üniversitesi Çapa Tıp Fakültesi'nde görev alacak.</p>
+</div>
+<figure class="portrait"><img src="portrait.jpg" alt="Dr. Öğr. Üyesi Ali Ekrem Adıyaman" width="400" height="500"></figure>
+</div>
+<div class="stats">
+<div class="stat"><b>22</b><span>yayın ve bildiri</span></div>
+<div class="stat"><b>9</b><span>makale</span></div>
+<div class="stat"><b>8</b><span>Web of Science ve Scopus dizinli makale</span></div>
+<div class="stat"><b>37</b><span>Scopus atıfı</span></div>
+</div></div></div>
+
+<section id="one-cikan"><div class="wrap feature">
+<div><div class="eyebrow">Öne çıkan araştırma</div><h2>Artırılmış gerçeklik gözlüğüyle omurga girişimi</h2>
+<p>Faset eklem enjeksiyonunda iğnenin hedefe yönlendirilmesi için artırılmış gerçeklik gözlüğü kullanımını inceleyen çalışmanın yürütücüsü. Proje uluslararası bir araştırma desteğiyle başladı, uzmanlık tezine dönüştü, kadavra modelinde sınandı ve hakemli bir dergide yayımlandı.</p></div>
+<ol class="tl">
+<li><time>2021</time><h3>AO Spine Research Start-Up Grant</h3><p>Kadavra modelinde etkinliği araştıran proje desteklendi. Görev: proje yürütücüsü.</p></li>
+<li><time>2022</time><h3>Uzmanlık tezi ve kongre sunumu</h3><p>İstanbul Tıp Fakültesi'nde uzmanlık tezi. Pilot çalışma Türk Nöroşirürji Derneği 35. Bilimsel Kongresi'nde sunuldu.</p></li>
+<li><time>2026</time><h3>Operative Neurosurgery</h3><p>İlk yazar olarak yayımlanan kadavra çalışması.</p></li>
+</ol></div></section>
+
+<section id="arastirma" class="alt"><div class="wrap"><div class="eyebrow">Araştırma alanları</div><h2>Çalışma başlıkları</h2>
+<div class="grid">
+<div class="card"><i></i><h3>Omurga hastalıkları</h3><p>Bel omurgası dejenerasyonu, faset eklem girişimleri ve osteoporotik kırıklarda vertebral augmentasyon. Klinik ilgi alanı bel fıtığıdır.</p></div>
+<div class="card"><i></i><h3>Beyin damar hastalıkları</h3><p>Arka dolaşım anevrizmalarının endovasküler tedavisi ve akım çevirici uygulamaları.</p></div>
+<div class="card"><i></i><h3>Çocuk beyin cerrahisi</h3><p>Hemimiyelomeningosel gibi doğumsal omurilik anomalileri.</p></div>
+<div class="card"><i></i><h3>Nörotravma</h3><p>Kafa travmasında kanamaların erken tespiti ve travmatik miyelopati.</p></div>
+<div class="card"><i></i><h3>Cerrahi teknolojiler</h3><p>Artırılmış gerçeklik destekli omurga girişimleri.</p></div>
+<div class="card"><i></i><h3>Yapay zekâ</h3><p>Acil travma hastalarında makine öğrenmesi ile erken uyarı sistemleri.</p></div>
+</div></div></section>
+
+<section id="yayinlar"><div class="wrap"><div class="eyebrow">Bilimsel çalışmalar</div><h2>Yayınlar ve bildiriler</h2>
+<div class="filters" id="filters"></div>
+<div id="pubs"></div>
+<h3 style="margin:40px 0 14px;font-size:22px">Seçilmiş kongre bildirileri</h3>
+<ul class="conf">
+<li>Artırılmış gerçeklik tabanlı spinal navigasyon ile faset eklem enjeksiyonu pilot çalışması. <em>TND 35. Bilimsel Kongresi, Antalya, 2022</em></li>
+<li>An early warning system using machine learning for the detection of intracranial hematomas in the emergency trauma setting. <em>eEANS 2021 Virtual Congress</em></li>
+<li>Retrospective analysis of patients treated for pineal region tumors: a series of 30 patients. <em>WFNS Interim Meeting, Beijing, 2019</em></li>
+<li>Arka sistem anevrizmalarında endovasküler tedavi sonuçları. <em>TND 32. Bilimsel Kongresi, Antalya, 2018</em></li>
+</ul>
+<p style="font-size:12px;color:var(--ink2);margin-top:18px">Sayılar AVESİS akademik profilinden alınmıştır, Aralık 2026.</p></div></section>
+
+<section id="kariyer" class="alt"><div class="wrap two">
+<div><div class="eyebrow">Özgeçmiş</div><h2>Eğitim ve kariyer</h2>
+<ol class="tl sp" id="kspine">
+<li><time>2009 – 2015</time><h3>Tıp eğitimi</h3><p>İstanbul Üniversitesi İstanbul Tıp Fakültesi</p></li>
+<li><time>2015 – 2016</time><h3>Hekim</h3><p>Avcılar Toplum Sağlığı Merkezi, İstanbul</p></li>
+<li><time>2016 – 2022</time><h3>Tıpta uzmanlık</h3><p>İstanbul Üniversitesi İstanbul Tıp Fakültesi, Beyin ve Sinir Cerrahisi</p></li>
+<li><time>2021</time><h3>AO Spine Research Start-Up Grant</h3><p>Artırılmış gerçeklik gözlüğüyle faset eklem enjeksiyonu projesi. Görev: proje yürütücüsü.</p></li>
+<li><time>2022</time><h3>Tez ve yurt dışı</h3><p>Uzmanlık tezi tamamlandı. Wisconsin-Madison Üniversitesi (ABD) ve UMC Utrecht (Hollanda).</p></li>
+<li><time>2023</time><h3>Arka dolaşım anevrizmaları</h3><p>13'ü akım çevirici olmak üzere 81 olguluk endovasküler seri, Neurocirugía.</p></li>
+<li><time>2024 – bugün</time><h3>Doktora</h3><p>Atatürk Üniversitesi Sağlık Bilimleri Enstitüsü, Tıbbi Farmakoloji</p></li>
+<li><time>2025 – 2026</time><h3>Dr. Öğr. Üyesi, Anabilim Dalı Başkanı</h3><p>Sağlık Bilimleri Üniversitesi Erzurum Tıp Fakültesi, Beyin ve Sinir Cerrahisi</p></li>
+<li class="now"><time>2026 – bugün</time><h3>Beyin ve Sinir Cerrahisi</h3><p>Hamidiye Etfal Eğitim ve Araştırma Hastanesi, Seyrantepe</p></li>
+<li class="next"><time>Ocak 2027</time><h3>Yeni görev</h3><p>2027 yılbaşından itibaren İstanbul Üniversitesi Çapa Tıp Fakültesi'nde görev alacak.</p></li>
+</ol></div>
+<div><div class="eyebrow">Hakkında</div><h2>Kısaca</h2>
+<p style="color:var(--ink2)">Omurga cerrahisini klinik pratiğinin ve akademik çalışmasının merkezine koyan bir beyin ve sinir cerrahı. 2022'de ABD'de Wisconsin-Madison Üniversitesi'nde ve Hollanda'da UMC Utrecht'te bulundu.</p>
+<dl class="facts" style="margin-top:24px"><dt>Unvan</dt><dd>Dr. Öğr. Üyesi</dd><dt>Uzmanlık</dt><dd>Beyin ve Sinir Cerrahisi</dd><dt>Kurum</dt><dd>Hamidiye Etfal Eğitim ve Araştırma Hastanesi, Seyrantepe</dd><dt>Ocak 2027'den</dt><dd>İstanbul Üniversitesi Çapa Tıp Fakültesi</dd><dt>Önceki görev</dt><dd>SBÜ Erzurum Tıp Fakültesi, Anabilim Dalı Başkanı (2025–2026)</dd><dt>Yabancı dil</dt><dd>İngilizce, C1</dd></dl></div>
+</div></section>
+
+<section id="profiller"><div class="wrap"><div class="eyebrow">Akademik profiller</div><h2>Çalışmalara ulaşın</h2>
+<div class="links">
+<a href="https://orcid.org/0000-0002-4284-8611">ORCID</a><a href="https://scholar.google.com.tr/citations?user=zxo3vAYAAAAJ">Google Scholar</a><a href="https://www.scopus.com/authid/detail.uri?authorId=57209024792">Scopus</a><a href="https://avesis.istanbul.edu.tr/aeadiyaman">AVESİS</a><a href="https://akademik.yok.gov.tr/academician-details?authorGuidId=1C2E831BAEFF510C">YÖK Akademik</a>
+</div></div></section>
+
+<footer><div class="wrap">© 2026 Dr. Öğr. Üyesi Ali Ekrem Adıyaman. Bu site akademik tanıtım amaçlıdır, hasta kabul edilmez ve tıbbi tavsiye verilmez.</div></footer>
+
+<script>
+const P=[
+{y:2026,t:"Feasibility of Spinal Facet Joint Injections With Augmented Reality Headset: A Cadaveric Study",j:"Operative Neurosurgery",i:"SCI-Expanded",f:true,c:["Omurga","Teknoloji"]},
+{y:2026,t:"Hemimyelomeningocele: a systematic review and meta-analysis of the literature",j:"Child's Nervous System",i:"SCI-Expanded",f:true,c:["Çocuk"]},
+{y:2026,t:"Radiographic assessment of lumbar spine degeneration in patients with total hip arthroplasty: a cross-sectional study",j:"European Journal of Orthopaedic Surgery and Traumatology",i:"ESCI",c:["Omurga"]},
+{y:2023,t:"Endovascular treatment of posterior circulation aneurysms: Results from a single-team experience of 81 cases including 13 flow diversion treatment",j:"Neurocirugía",i:"SCI-Expanded",c:["Damar"]},
+{y:2022,t:"An Early Warning System Using Machine Learning for the Detection of Intracranial Hematomas in the Emergency Trauma Setting",j:"Turkish Neurosurgery",i:"SCI-Expanded",c:["Travma","Teknoloji"]},
+{y:2020,t:"Effect of Sarcopenia on Mortality after Percutaneous Vertebral Augmentation Treatment for Osteoporotic Vertebral Compression Fractures in Elderly Patients",j:"World Neurosurgery",i:"SCI-Expanded",c:["Omurga"]},
+{y:2019,t:"Subacute Traumatic Ascending Myelopathy in a 28-Year-Old Man: A Rare Case",j:"World Neurosurgery",i:"SCI-Expanded",c:["Travma"]}];
+const cats=["Tümü","Omurga","Damar","Çocuk","Travma","Teknoloji"];
+const F=document.getElementById("filters"),L=document.getElementById("pubs");
+function draw(c){L.innerHTML=P.filter(p=>c==="Tümü"||p.c.includes(c)).map(p=>`<div class="pub"><div class="y">${p.y}</div><div><h3>${p.t}</h3><p>${p.f?'<span class="tag">İLK YAZAR</span>':''}<span class="tag">${p.i}</span>${p.j}</p></div></div>`).join("");
+F.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===c))}
+cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>draw(c);F.appendChild(b)});
+draw("Tümü");
+
+/* ---------- kariyer omurgası ---------- */
+(()=>{
+const V={"T2":{"r":-12.7,"c":[11.2,135.3],"k":[15.6,-6.0],"d":"<rect class=\"body\" x=\"-13.5\" y=\"-9.4\" width=\"27\" height=\"18.9\" rx=\"3.8\"/><path class=\"arch\" d=\"M13.5 -7.4H16.5Q18 -7.4 18 -8.9V-13.1A2.6 2.6 0 0 1 23.3 -13.1V-8.1Q24.8 -8.9 30 -7L49.7 12.5A2.1 2.1 0 0 1 46.9 15.6L32.7 4.9Q29.3 5.1 29.3 7.2V13.1A2.6 2.6 0 0 1 24 13.1V2.8C24 -0.5 15.8 1.5 13.5 0.2Z\"/>"},"T3":{"r":-9.5,"c":[16.5,162.1],"k":[16.5,-5.3],"d":"<rect class=\"body\" x=\"-14.1\" y=\"-9.9\" width=\"28.1\" height=\"19.7\" rx=\"3.9\"/><path class=\"arch\" d=\"M14.1 -7.7H17.2Q18.8 -7.7 18.8 -9.3V-13.5A2.7 2.7 0 0 1 24.2 -13.5V-8.5Q25.8 -9.3 31.3 -7.3L50.5 17A2.2 2.2 0 0 1 47.1 19.8L34 5.1Q30.5 5.4 30.5 7.5V13.5A2.7 2.7 0 0 1 25 13.5V3C25 -0.5 16.4 1.6 14.1 0.2Z\"/>"},"T4":{"r":-6.2,"c":[20.3,190.0],"k":[17.5,-4.5],"d":"<rect class=\"body\" x=\"-14.6\" y=\"-10.3\" width=\"29.3\" height=\"20.6\" rx=\"4.1\"/><path class=\"arch\" d=\"M14.6 -8H17.9Q19.5 -8 19.5 -9.7V-13.9A2.8 2.8 0 0 1 25.2 -13.9V-8.8Q26.8 -9.7 32.5 -7.6L50.9 20.8A2.3 2.3 0 0 1 47.1 23.3L35.4 5.4Q31.7 5.6 31.7 7.8V13.9A2.8 2.8 0 0 1 26 13.9V3.1C26 -0.5 17.1 1.6 14.6 0.2Z\"/>"},"T5":{"r":-2.9,"c":[22.6,218.9],"k":[18.4,-3.6],"d":"<rect class=\"body\" x=\"-15.2\" y=\"-10.7\" width=\"30.4\" height=\"21.5\" rx=\"4.2\"/><path class=\"arch\" d=\"M15.2 -8.4H18.6Q20.2 -8.4 20.2 -10.1V-14.3A3 3 0 0 1 26.2 -14.3V-9.2Q27.8 -10.1 33.7 -7.9L51.7 23.7A2.4 2.4 0 0 1 47.6 26L36.7 5.6Q32.9 5.8 32.9 8.1V14.3A3 3 0 0 1 27 14.3V3.2C27 -0.5 17.7 1.7 15.2 0.2Z\"/>"},"T6":{"r":0.4,"c":[23.3,248.8],"k":[19.2,-2.7],"d":"<rect class=\"body\" x=\"-15.7\" y=\"-11.2\" width=\"31.5\" height=\"22.3\" rx=\"4.4\"/><path class=\"arch\" d=\"M15.7 -8.7H19.2Q21 -8.7 21 -10.5V-14.7A3.1 3.1 0 0 1 27.1 -14.7V-9.6Q28.9 -10.5 35 -8.3L53.5 25.3A2.4 2.4 0 0 1 49.1 27.6L38 5.8Q34.1 6.1 34.1 8.4V14.7A3.1 3.1 0 0 1 28 14.7V3.3C28 -0.6 18.4 1.7 15.7 0.2Z\"/>"},"T7":{"r":3.6,"c":[22.2,279.5],"k":[20.0,-1.6],"d":"<rect class=\"body\" x=\"-16.3\" y=\"-11.6\" width=\"32.6\" height=\"23.2\" rx=\"4.5\"/><path class=\"arch\" d=\"M16.3 -9H19.9Q21.7 -9 21.7 -10.9V-15.1A3.2 3.2 0 0 1 28.1 -15.1V-9.9Q29.9 -10.9 36.2 -8.6L56.4 25.5A2.5 2.5 0 0 1 52.1 28.1L39.4 6Q35.3 6.3 35.3 8.7V15.1A3.2 3.2 0 0 1 29 15.1V3.5C29 -0.6 19 1.8 16.3 0.2Z\"/>"},"T8":{"r":6.9,"c":[19.3,311.0],"k":[20.8,-0.5],"d":"<rect class=\"body\" x=\"-16.9\" y=\"-12\" width=\"33.7\" height=\"24\" rx=\"4.7\"/><path class=\"arch\" d=\"M16.9 -9.4H20.6Q22.5 -9.4 22.5 -11.3V-15.6A3.3 3.3 0 0 1 29 -15.6V-10.3Q30.9 -11.3 37.5 -8.9L60.5 24A2.6 2.6 0 0 1 56.2 27.1L40.7 6.3Q36.5 6.5 36.5 9.1V15.6A3.3 3.3 0 0 1 30 15.6V3.6C30 -0.6 19.7 1.9 16.9 0.2Z\"/>"},"T9":{"r":10.2,"c":[14.4,343.1],"k":[21.5,0.7],"d":"<rect class=\"body\" x=\"-17.4\" y=\"-12.5\" width=\"34.8\" height=\"24.9\" rx=\"4.8\"/><path class=\"arch\" d=\"M17.4 -9.7H21.3Q23.2 -9.7 23.2 -11.6V-16A3.4 3.4 0 0 1 30 -16V-10.7Q31.9 -11.6 38.7 -9.2L64.9 20.8A2.7 2.7 0 0 1 61 24.5L42.1 6.5Q37.7 6.8 37.7 9.4V16A3.4 3.4 0 0 1 31 16V3.7C31 -0.6 20.3 1.9 17.4 0.2Z\"/>"},"T10":{"r":13.5,"c":[7.6,375.7],"k":[22.1,2.0],"d":"<rect class=\"body\" x=\"-18\" y=\"-12.9\" width=\"35.9\" height=\"25.8\" rx=\"5\"/><path class=\"arch\" d=\"M18 -10.1H22Q24 -10.1 24 -12V-16.4A3.5 3.5 0 0 1 30.9 -16.4V-11Q32.9 -12 39.9 -9.6L69 16A2.8 2.8 0 0 1 65.6 20.4L43.4 6.7Q38.9 7 38.9 9.7V16.4A3.5 3.5 0 0 1 31.9 16.4V3.9C31.9 -0.6 21 2 18 0.3Z\"/>"},"T11":{"r":16.7,"c":[-1.3,408.8],"k":[22.7,3.3],"d":"<rect class=\"body\" x=\"-18.5\" y=\"-13.3\" width=\"37\" height=\"26.6\" rx=\"5.1\"/><path class=\"arch\" d=\"M18.5 -10.4H22.6Q24.7 -10.4 24.7 -12.4V-16.8A3.6 3.6 0 0 1 31.9 -16.8V-11.4Q34 -12.4 41.2 -9.9L70.9 12.6A2.9 2.9 0 0 1 67.8 17.5L44.8 6.9Q40.1 7.2 40.1 10V16.8A3.6 3.6 0 0 1 32.9 16.8V4C32.9 -0.7 21.6 2.1 18.5 0.3Z\"/>"},"T12":{"r":20.0,"c":[-12.3,442.0],"k":[23.1,4.8],"d":"<rect class=\"body\" x=\"-19.1\" y=\"-13.8\" width=\"38.2\" height=\"27.5\" rx=\"5.3\"/><path class=\"arch\" d=\"M19.1 -10.7H23.3Q25.4 -10.7 25.4 -12.8V-17.2A3.7 3.7 0 0 1 32.9 -17.2V-11.8Q35 -12.8 42.4 -10.2L71 11.7A3 3 0 0 1 67.9 16.7L46.1 7.2Q41.3 7.5 41.3 10.3V17.2A3.7 3.7 0 0 1 33.9 17.2V4.1C33.9 -0.7 22.3 2.1 19.1 0.3Z\"/>"},"L1":{"r":17.0,"c":[-23.9,476.7],"k":[26.3,4.2],"d":"<rect class=\"body\" x=\"-22\" y=\"-14.9\" width=\"44\" height=\"29.7\" rx=\"5.5\"/><path class=\"arch\" d=\"M22 -11.6H26.4Q28.6 -11.6 28.6 -13.8V-18.3A3.9 3.9 0 0 1 36.3 -18.3V-12.7Q38.5 -13.8 45.1 -9.2L65.7 -6.3A8.2 8.2 0 0 1 63.9 10.2L47.3 9.2Q45.1 9.5 45.1 12.5V19.8A3.9 3.9 0 0 1 37.4 19.8V4.5C37.4 -0.7 25.3 2.2 22 0.3Z\"/>"},"L2":{"r":11.0,"c":[-33.9,516.8],"k":[27.6,1.4],"d":"<rect class=\"body\" x=\"-22.8\" y=\"-15.4\" width=\"45.6\" height=\"30.8\" rx=\"5.7\"/><path class=\"arch\" d=\"M22.8 -12H27.4Q29.6 -12 29.6 -14.3V-20.3A4 4 0 0 1 37.6 -20.3V-13.1Q39.9 -14.3 46.7 -9.5L68 -6.5A8.6 8.6 0 0 1 66.3 10.5L49 9.5Q46.7 9.9 46.7 13V20.3A4 4 0 0 1 38.8 20.3V4.6C38.8 -0.8 26.2 2.3 22.8 0.3Z\"/>"}};
+const MAIN=['T3','T4','T5','T6','T7','T8','T9','T10','T11','T12'],UP=['T2'],DN=['L1','L2'];
+const ol=document.getElementById('kspine');if(!ol||!window.SVGElement)return;
+const lis=[...ol.children],NS='http://www.w3.org/2000/svg',f=v=>(+v).toFixed(1);
+ol.classList.add('on');
+const svg=document.createElementNS(NS,'svg');svg.setAttribute('class','sp-svg');svg.setAttribute('aria-hidden','true');ol.prepend(svg);
+let S=null;
+const smooth=p=>{let d=`M${f(p[0][0])} ${f(p[0][1])}`;for(let i=0;i<p.length-1;i++){const a=p[i-1]||p[i],b=p[i],c=p[i+1],e=p[i+2]||c;d+=`C${f(b[0]+(c[0]-a[0])/6)} ${f(b[1]+(c[1]-a[1])/6)} ${f(c[0]-(e[0]-b[0])/6)} ${f(c[1]-(e[1]-b[1])/6)} ${f(c[0])} ${f(c[1])}`;}return d;};
+const draw=()=>{
+ const rail=parseFloat(getComputedStyle(ol).getPropertyValue('--rail'))||96;
+ const s=(rail-12)/112,xs=.42*s;          /* omur ölçeği; S eğrisi yatayda hafifçe korunur */
+ const X=c=>2+19*s+(c+33.9)*xs-(c<-20?(c+20)*xs*.6:0); /* L1–L2 sola kaçmasın */          /* omur gövdesi rayın solunda, çıkıntı metne değmez */
+ const ys=lis.map(li=>{const h=li.querySelector('h3');return li.offsetTop+h.offsetTop+h.offsetHeight/2;});
+ const gap=Math.min(ys[1]-ys[0],ys[ys.length-1]-ys[ys.length-2])*.5,upGap=Math.min(gap,46*s),dnGap=Math.min(gap,60*s); /* soluk ek omurlar sıkışık */
+ const pos={};MAIN.forEach((id,i)=>pos[id]=ys[i]);
+ UP.forEach((id,i)=>pos[id]=ys[0]-upGap*(UP.length-i));
+ DN.forEach((id,i)=>pos[id]=ys[ys.length-1]+dnGap*(i+1));
+ const ids=[...UP,...MAIN,...DN];
+ let h=`<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="--sw:${(1.3/s).toFixed(3)}">`;
+ const canal=[];
+ ids.forEach(id=>{const v=V[id],x=X(v.c[0]),y=pos[id];
+  h+=`<g class="v${MAIN.includes(id)?'':' ctx'}" data-id="${id}" transform="translate(${f(x)} ${f(y)}) scale(${s.toFixed(3)}) rotate(${v.r})" stroke-width="${(1.3/s).toFixed(3)}">${v.d}</g>`;
+  canal.push([x+v.k[0]*s,y+v.k[1]*s]);});
+ h+='</g>';
+ const a=canal[0],b=canal[1],z=canal[canal.length-1],w=canal[canal.length-2];
+ const pts=[[a[0]-(b[0]-a[0])*.35,a[1]-(b[1]-a[1])*.35],...canal,[z[0]+(z[0]-w[0])*.5,z[1]+(z[1]-w[1])*.5]];
+ const d=smooth(pts),cw=Math.max(2,2.6*s);
+ h+=`<path d="${d}" fill="none" stroke="#ddd4c2" stroke-width="${f(cw)}" stroke-linecap="round"/><path class="cord" d="${d}" fill="none" stroke="var(--accent)" stroke-width="${f(cw)}" stroke-linecap="round"/>`;
+ h+=`<circle class="halo" r="${f(cw*1.7)}" fill="none" stroke="var(--accent)" stroke-width="1.5"/><circle class="tip" r="${f(cw*1.25)}" fill="var(--accent)" stroke="#efebe1" stroke-width="2"/>`;
+ svg.innerHTML=h;
+ const cord=svg.querySelector('.cord'),len=cord.getTotalLength();cord.setAttribute('stroke-dasharray',`${len} ${len}`);
+ const samp=[];for(let j=0;j<=300;j++){const l=len*j/300,p=cord.getPointAtLength(l);samp.push([l,p.y]);}
+ const atY=y=>{for(let j=1;j<samp.length;j++)if(samp[j][1]>=y){const p=samp[j-1],q=samp[j];return p[0]+(q[0]-p[0])*((y-p[1])/((q[1]-p[1])||1));}return len;};
+ S={cord,len,atY,ys,cs:canal.slice(UP.length,UP.length+MAIN.length),vs:[...svg.querySelectorAll('.v')],dots:[...svg.querySelectorAll('.tip,.halo')]};
+ on=-2;place();
+};
+let on=-2,raf=0;
+const place=()=>{raf=0;if(!S)return;
+ const top=ol.getBoundingClientRect().top,line=innerHeight*.55-top;   /* okuma çizgisi: ekranın %55'i */
+ const y=Math.max(S.cs[0][1],Math.min(S.cs[S.cs.length-1][1],line));
+ const L=S.atY(y);S.cord.setAttribute('stroke-dashoffset',f(S.len-L));
+ const p=S.cord.getPointAtLength(Math.max(.01,L));S.dots.forEach(e=>{e.setAttribute('cx',f(p.x));e.setAttribute('cy',f(p.y));});
+ let k=0;S.ys.forEach((yy,i)=>{if(yy<=line+1)k=i;});
+ if(k===on)return;on=k;
+ S.vs.forEach(g=>{const i=MAIN.indexOf(g.dataset.id);if(i<0)return;g.classList.toggle('on',i===k);g.classList.toggle('done',i<k);});
+};
+addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(place);},{passive:true});
+new ResizeObserver(()=>draw()).observe(ol);
+if(document.fonts)document.fonts.ready.then(draw);
+})();
+</script>
+</body>
+</html>
