@@ -112,7 +112,7 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
 .rs{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr)}
 .rs .tl{grid-column:2;border-left-color:transparent;padding-left:34px}
 .rs .tl li{padding-bottom:24px;padding-left:6px;transition:opacity .3s}
-.rs .tl li:before{left:-25px;top:7px}
+.rs .tl li:before{left:-25px;top:4px}
 .rs .tl li:last-child{padding-bottom:0}
 .rs .tl li:before{transition:transform .3s,box-shadow .3s}
 .rs.hover .tl li:not(.hot){opacity:.9}
@@ -135,14 +135,14 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
 .rsv .vh{pointer-events:auto;cursor:pointer;fill:transparent}
 
 /* ---------- kariyer: yapışkan geometrik omurga ---------- */
-.journey .in{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
-.stick{position:sticky;top:84px;height:calc(100svh - 110px);max-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px}
+.journey .in{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
+.stick{position:sticky;top:84px;height:calc(100svh - 110px);max-height:560px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);gap:14px}
 .yrbox{display:flex;align-items:flex-start;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
 .yr{font:600 52px/1 Fraunces,serif;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;color:var(--navy)}
-.yrmeta{flex:1 1 auto;min-width:0}
+.yrmeta{flex:1 1 auto;min-width:0;min-height:61px}
 .stick .yr{margin-top:-5.1px;margin-bottom:-12px}
 .yrmeta .k{font-size:12px;line-height:1;font-weight:600;letter-spacing:.12em;color:var(--accent-ink);text-transform:uppercase;font-variant-numeric:tabular-nums}
-.yrmeta .t{font-size:15px;line-height:1;font-weight:500;color:var(--ink);margin-top:14.5px;padding-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.yrmeta .t{font-size:14px;line-height:1.25;font-weight:500;color:var(--ink);margin-top:13.6px;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow-wrap:anywhere}
 .spine{position:relative;min-height:300px}
 .spine svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .spine .vb{cursor:pointer}
@@ -452,7 +452,7 @@ const drawRs=()=>{
  const rr=rs.getBoundingClientRect();let s='';
  RL.forEach((o,n)=>{const v=Q(svg,o.id);v.classList.add('hit');
   const bx=box(o.id),tp=m.G(GEO.levels[LV[o.k-1]].tip),yy=tp[1],x1=tp[0]+3;
-  const lr=o.li.getBoundingClientRect(),dx=lr.left-rr.left-18,dy=lr.top-rr.top+14;
+  const lr=o.li.getBoundingClientRect(),dx=lr.left-rr.left-18,dy=lr.top-rr.top+11;
   const sx=x1+14,mx=(sx+dx)/2,d=`M${f1(sx)} ${f1(yy)}C${f1(mx)} ${f1(yy)} ${f1(mx)} ${f1(dy)} ${f1(dx)} ${f1(dy)}`;
   s+=`<path class="lk" data-n="${n}" d="${d}"/>`;
   s+=`<rect class="vh" data-n="${n}" x="${f1(bx.l-30)}" y="${f1(bx.t)}" width="${f1(bx.r-bx.l+34)}" height="${f1(bx.b-bx.t)}"/>`;});
