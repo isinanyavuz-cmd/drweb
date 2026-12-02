@@ -86,11 +86,6 @@ section h2{font-size:clamp(28px,4vw,40px);margin:8px 0 28px}
 .facts{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:15px}
 .facts dt{color:var(--ink2)}.facts dd{margin:0;font-weight:500}
 .facts dd small{display:block;font-weight:400;color:var(--ink2);font-size:13px}
-.addr{font-style:normal;display:block;padding:14px 0;border-top:1px solid var(--line)}
-.addr b{display:block;font-weight:600;font-size:16px}
-.addr span{display:block;color:var(--ink2);font-size:14.5px}
-.addr.next b{font-weight:500}
-.note{margin:18px 0 0;font-size:13.5px;color:var(--ink2);max-width:52ch}
 .two>div{min-width:0}
 #hakkinda .facts{margin-top:52px}
 .links{display:flex;flex-wrap:wrap;gap:12px}
@@ -230,7 +225,7 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
 </style>
 </head>
 <body>
-<header><div class="wrap"><span class="brand">Dr. Ali Ekrem Adıyaman</span><nav><a href="#arastirma">Araştırma</a><a href="#yayinlar">Yayınlar</a><a href="#kariyer">Kariyer</a><a href="#iletisim">İletişim</a></nav></div></header>
+<header><div class="wrap"><span class="brand">Dr. Ali Ekrem Adıyaman</span><nav><a href="#arastirma">Araştırma</a><a href="#yayinlar">Yayınlar</a><a href="#kariyer">Kariyer</a><a href="#profiller">Profiller</a></nav></div></header>
 
 <div class="hero"><div class="wrap">
 <div class="hero-grid">
@@ -321,19 +316,13 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
 <div><dl class="facts"><dt>Unvan</dt><dd>Dr. Öğr. Üyesi</dd><dt>Uzmanlık</dt><dd>Beyin ve Sinir Cerrahisi</dd><dt>Bugün</dt><dd>Hamidiye Etfal EAH, Seyrantepe</dd><dt>Ocak 2027</dt><dd>İstanbul Üniversitesi Çapa Tıp Fakültesi</dd><dt>Önceki görev</dt><dd>SBÜ Erzurum Tıp Fakültesi<small>Anabilim Dalı Başkanı, 2025–2026</small></dd><dt>Yabancı dil</dt><dd>İngilizce, C1</dd></dl></div>
 </div></section>
 
-<section id="iletisim" class="alt"><div class="wrap two">
-<div><div class="eyebrow">İletişim</div><h2>Görev yeri</h2>
-<address class="addr"><b>Hamidiye Etfal Eğitim ve Araştırma Hastanesi</b><span>Beyin ve Sinir Cerrahisi · Seyrantepe, İstanbul</span></address>
-<address class="addr next"><b>İstanbul Üniversitesi Çapa Tıp Fakültesi</b><span>Ocak 2027'den itibaren</span></address>
-<p class="note">Bu site akademik tanıtım amaçlıdır; site üzerinden hasta kabulü yapılmaz ve tıbbi tavsiye verilmez. Hasta başvuruları görev yapılan kurum üzerinden yürütülür.</p></div>
-<div><div class="eyebrow">Akademik profiller</div><h2>Çalışmalara ulaşın</h2>
+<section id="profiller" class="alt"><div class="wrap"><div class="eyebrow">Akademik profiller</div><h2>Çalışmalara ulaşın</h2>
 <div class="links">
 <a href="https://orcid.org/0000-0002-4284-8611" rel="noopener">ORCID</a><a href="https://scholar.google.com.tr/citations?user=zxo3vAYAAAAJ" rel="noopener">Google Scholar</a><a href="https://www.scopus.com/authid/detail.uri?authorId=57209024792" rel="noopener">Scopus</a><a href="https://avesis.istanbul.edu.tr/aeadiyaman" rel="noopener">AVESİS</a><a href="https://akademik.yok.gov.tr/academician-details?authorGuidId=1C2E831BAEFF510C" rel="noopener">YÖK Akademik</a>
 </div>
-</div>
 </div></section>
 
-<footer><div class="wrap">© 2026 Dr. Öğr. Üyesi Ali Ekrem Adıyaman · Akademik tanıtım sitesi</div></footer>
+<footer><div class="wrap">© 2026 Dr. Öğr. Üyesi Ali Ekrem Adıyaman. Bu site akademik tanıtım amaçlıdır, hasta kabul edilmez ve tıbbi tavsiye verilmez.</div></footer>
 
 <script>
 {const cats=["Tümü","Omurga","Damar","Çocuk","Travma","Teknoloji"],F=document.getElementById("filters"),rows=[...document.querySelectorAll("#pubs .pub")];
