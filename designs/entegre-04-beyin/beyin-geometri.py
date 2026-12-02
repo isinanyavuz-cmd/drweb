@@ -81,6 +81,7 @@ out={k:d(v) for k,v in lobes.items()}
 out['fol']=[d(f,False) for f in fol]
 out['sul']=[d(f,False) for f in sul]
 b=tr(unary_union(list(lobes.values()))).bounds
+out['cent']=[[round(tr(lobes[k]).centroid.x,1),round(tr(lobes[k]).centroid.y,1)] for k in ('frontal','parietal','oksipital','temporal','beyincik')]
 out['bounds']=[round(v,1) for v in b]
 out['stemEnd']=[tx,ty]
 json.dump(out,open('brain.json','w'))

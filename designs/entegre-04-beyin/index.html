@@ -23,7 +23,7 @@
 "memberOf":[{"@type":"Organization","name":"AO Spine"}],
 "sameAs":["https://orcid.org/0000-0002-4284-8611","https://scholar.google.com.tr/citations?user=zxo3vAYAAAAJ","https://www.scopus.com/authid/detail.uri?authorId=57209024792","https://avesis.istanbul.edu.tr/aeadiyaman","https://akademik.yok.gov.tr/academician-details?authorGuidId=1C2E831BAEFF510C"]}
 </script>
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js','k1')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -236,26 +236,61 @@ html:not(.js) .stick,html:not(.js) .filters{display:none}html:not(.js) .journey 
 @media(max-width:800px) and (max-height:480px){.mini{position:relative;top:auto}.ch{scroll-margin-top:12px}}
 @media(max-width:560px){.grid{grid-template-columns:1fr}}
 @media(max-width:800px){html{scroll-padding-top:57px}}
-/* ---------- hero: beyin + boyun omurgası figürü (kariyer omurgasının üst ucu) ---------- */
+/* ---------- konsept 1 · hero: beyin + boyun omurgası figürü (kariyer omurgasının üst ucu) ---------- */
 .neuro{display:none;position:relative;min-width:0}
-.neuro svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.neuro svg,.rfig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .neuro .lobe{stroke:#e6dcc6;stroke-width:1.5}
 .neuro .sul{stroke:#e6dcc6;stroke-width:1;opacity:.5}
 .neuro .geo{color:#cbbd9d;stroke-width:1.3}
-.neuro .geo .ctx{opacity:.4}
+.neuro .geo .ctx,.rfig .geo .ctx{opacity:.4}
 .neuro .ncord{fill:none;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:1 1;stroke-dashoffset:1;animation:ncord 1.6s .35s cubic-bezier(.4,.1,.2,1) forwards}
 .neuro .ndot{fill:var(--accent);stroke:var(--navy);stroke-width:1.2}
 @keyframes ncord{to{stroke-dashoffset:0}}
-@media(min-width:1000px){.hero-grid{grid-template-columns:minmax(0,1fr) 178px 210px;gap:0 30px}.hero-grid .neuro{display:block}}
-@media(max-width:999px){.stats{grid-template-columns:repeat(2,minmax(0,1fr)) clamp(88px,17vw,132px)}.stats .neuro{display:block;grid-column:3;grid-row:1/3}}
+@media(min-width:1000px){.k1 .hero-grid{grid-template-columns:minmax(0,1fr) 178px 210px;gap:0 30px}.k1 .hero-grid .neuro{display:block}}
+@media(max-width:999px){.k1 .stats{grid-template-columns:repeat(2,minmax(0,1fr)) clamp(88px,17vw,132px)}.k1 .stats .neuro{display:block;grid-column:3;grid-row:1/3}}
+/* ---------- konsept 2 · çalışma başlıkları: kartlara bağlı beyin + omurga figürü ---------- */
+.rfig{display:none;position:relative;min-width:0}
+.rfig .geo{color:#c6bca6;stroke-width:1.3;transition:color .3s}
+.rfig .lobe{stroke:#c6bca6;stroke-width:1.5;transition:stroke .3s}
+.rfig .sul{stroke:#c6bca6;stroke-width:1;opacity:.6;transition:stroke .3s}
+.rfig .rcord{fill:none;stroke:#dccba6;stroke-width:2.2;stroke-linecap:round;transition:stroke .3s}
+.rfig .ov{opacity:0;transition:opacity .3s;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.rfig .o-vessel{stroke:var(--navy);stroke-width:1.7}
+.rfig .o-ar{stroke:var(--navy);stroke-width:1.5}
+.rfig .o-ai path{stroke:var(--accent);stroke-width:1.1}
+.rfig .o-ai circle{fill:var(--card);stroke:var(--navy);stroke-width:1.4}
+.rfig[data-f=spine] .geo{color:var(--navy)}
+.rfig[data-f=brain] .lobe,.rfig[data-f=brain] .sul{stroke:var(--navy)}
+.rfig[data-f=brain] .rcord,.rfig[data-f=cord] .rcord{stroke:var(--accent);stroke-width:3}
+.rfig[data-f=ar] .geo{color:var(--bone-done)}
+.rfig[data-f=ai] .lobe{stroke:var(--bone-done)}
+.rfig[data-f=vessel] .o-vessel,.rfig[data-f=ar] .o-ar,.rfig[data-f=ai] .o-ai{opacity:1}
+.k2 .rgrid{display:grid;grid-template-columns:176px minmax(0,1fr);gap:28px}
+.k2 .rfig{display:block}
+.k2 #arastirma .card.on{border-color:var(--accent);box-shadow:0 12px 30px rgba(14,26,43,.08)}
+@media(max-width:800px){.k2 .rgrid{grid-template-columns:minmax(0,1fr) 86px;gap:12px}.k2 .rfig{order:2;position:sticky;top:72px;height:190px;align-self:start}.k2 #arastirma .grid{grid-template-columns:1fr}}
+/* ---------- konsept 3 · küçük imza işareti ---------- */
+.mark{display:none}
+.k3 .brand{display:inline-flex;align-items:center;gap:10px}
+.k3 .mark{display:block;width:24px;height:27px;color:var(--navy);flex:none}
+/* ---------- önizleme: konsept seçici (siteye girmeyecek) ---------- */
+.pv{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:4px;padding:5px;border-radius:99px;background:var(--navy);box-shadow:0 10px 30px rgba(14,26,43,.4);border:1px solid rgba(184,137,59,.7);max-width:calc(100vw - 16px)}
+.pv span{color:#b9c4d6;font-size:12px;padding:0 4px 0 12px;white-space:nowrap}
+.pv button{font:600 13px Inter,system-ui,sans-serif;color:#fff;background:transparent;border:0;border-radius:99px;padding:0 14px;cursor:pointer;white-space:nowrap;min-height:40px}
+.pv button:focus-visible{outline:2px solid #fff;outline-offset:1px}
+.pv button[aria-pressed=true]{background:var(--accent);color:#1b1305}
+.pvfav{display:none;position:fixed;left:50%;bottom:calc(70px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:30;align-items:center;gap:12px;padding:10px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);box-shadow:0 10px 30px rgba(14,26,43,.18);font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.k3 .pvfav{display:flex}
+footer{padding-bottom:96px}
+@media(max-width:480px){.pv span{display:none}.pv button{padding:0 11px}.k3 .brand .bt{display:none}}
 @media(max-width:480px){.brand{display:none}nav{justify-content:space-between}nav a{padding:0 4px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.halo{animation:none}.neuro .ncord{animation:none;stroke-dashoffset:0}.rsv .lk,.card,.ch,.ch .yb,.rs .tl li,.rs .tl li:before,.spine .geo g,.rsv .geo g,.lbl,.segs li{transition:none}.card:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.halo{animation:none}.neuro .ncord{animation:none;stroke-dashoffset:0}.rfig *{transition:none!important}.rsv .lk,.card,.ch,.ch .yb,.rs .tl li,.rs .tl li:before,.spine .geo g,.rsv .geo g,.lbl,.segs li{transition:none}.card:hover{transform:none}}
 @media print{header,.stick,.jrail{display:none!important}.journey .in{grid-template-columns:1fr}.js .ch{opacity:1!important}}
 </style>
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>
-<header><div class="wrap"><span class="brand">Dr. Ali Ekrem Adıyaman</span><nav aria-label="Bölümler"><a href="#arastirma">Araştırma</a><a href="#yayinlar">Yayınlar</a><a href="#kariyer">Kariyer</a><a class="navx" href="#hakkinda">Hakkında</a><a href="#profiller">Profiller</a></nav></div></header>
+<header><div class="wrap"><span class="brand"><svg class="mark" viewBox="0 0 32 36" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path stroke="currentColor" d="M4 13.4C4 7.4 9.8 3 16.6 3 23.6 3 29 7.1 29 12.5c0 3-1.9 5-4.8 5H12.4C7.8 18.3 4 17.4 4 13.4Z"/><path stroke="currentColor" d="M10.8 14.1c3.2-2.9 7.9-4 12.8-3.1M17.4 3.4c-.3 2.5-1.2 4.9-2.7 7"/><g stroke="#b8893b"><rect x="11.6" y="21.3" width="9" height="3.5" rx="1.5"/><rect x="12.1" y="26.2" width="9" height="3.5" rx="1.5"/><rect x="12.9" y="31.1" width="9" height="3.5" rx="1.5"/><path d="M22.9 23h2.4M23.4 28h2.4M24.2 32.9h2.4"/></g></g></svg><span class="bt">Dr. Ali Ekrem Adıyaman</span></span><nav aria-label="Bölümler"><a href="#arastirma">Araştırma</a><a href="#yayinlar">Yayınlar</a><a href="#kariyer">Kariyer</a><a class="navx" href="#hakkinda">Hakkında</a><a href="#profiller">Profiller</a></nav></div></header>
 <main id="icerik">
 
 <div class="hero"><div class="wrap">
@@ -289,6 +324,7 @@ html:not(.js) .stick,html:not(.js) .filters{display:none}html:not(.js) .journey 
 </div></div></section>
 
 <section id="arastirma" class="alt"><div class="wrap"><div class="eyebrow">Araştırma alanları</div><h2>Çalışma başlıkları</h2>
+<div class="rgrid"><div class="rfig" id="rfig" aria-hidden="true"></div>
 <div class="grid">
 <div class="card"><i></i><h3>Omurga hastalıkları</h3><p>Bel omurgası dejenerasyonu, faset eklem girişimleri ve osteoporotik kırıklarda vertebral augmentasyon. Klinik ilgi alanı bel fıtığıdır.</p></div>
 <div class="card"><i></i><h3>Beyin damar hastalıkları</h3><p>Arka dolaşım anevrizmalarının endovasküler tedavisi ve akım çevirici uygulamaları.</p></div>
@@ -296,7 +332,7 @@ html:not(.js) .stick,html:not(.js) .filters{display:none}html:not(.js) .journey 
 <div class="card"><i></i><h3>Nörotravma</h3><p>Kafa travmasında kanamaların erken tespiti ve travmatik miyelopati.</p></div>
 <div class="card"><i></i><h3>Cerrahi teknolojiler</h3><p>Artırılmış gerçeklik destekli omurga girişimleri.</p></div>
 <div class="card"><i></i><h3>Yapay zekâ</h3><p>Acil travma hastalarında makine öğrenmesi ile erken uyarı sistemleri.</p></div>
-</div></div></section>
+</div></div></div></section>
 
 <section id="yayinlar"><div class="wrap"><div class="eyebrow">Bilimsel çalışmalar</div><h2>Yayınlar ve bildiriler</h2>
 <h3 class="subh">Seçilmiş makaleler</h3>
@@ -356,6 +392,14 @@ html:not(.js) .stick,html:not(.js) .filters{display:none}html:not(.js) .journey 
 </div></section>
 
 </main>
+<div class="pvfav" aria-hidden="true">Sekme ikonu <svg width="32" height="32" viewBox="0 0 40 44"><rect x="0" y="2" width="40" height="40" rx="9" fill="#0b2545"/><g transform="translate(4 4)"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path stroke="#b8893b" d="M4 13.4C4 7.4 9.8 3 16.6 3 23.6 3 29 7.1 29 12.5c0 3-1.9 5-4.8 5H12.4C7.8 18.3 4 17.4 4 13.4Z"/><path stroke="#b8893b" d="M10.8 14.1c3.2-2.9 7.9-4 12.8-3.1M17.4 3.4c-.3 2.5-1.2 4.9-2.7 7"/><g stroke="#b8893b"><rect x="11.6" y="21.3" width="9" height="3.5" rx="1.5"/><rect x="12.1" y="26.2" width="9" height="3.5" rx="1.5"/><rect x="12.9" y="31.1" width="9" height="3.5" rx="1.5"/><path d="M22.9 23h2.4M23.4 28h2.4M24.2 32.9h2.4"/></g></g></g></svg><svg width="16" height="16" viewBox="0 0 40 44"><rect x="0" y="2" width="40" height="40" rx="9" fill="#0b2545"/><g transform="translate(4 4)"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path stroke="#b8893b" d="M4 13.4C4 7.4 9.8 3 16.6 3 23.6 3 29 7.1 29 12.5c0 3-1.9 5-4.8 5H12.4C7.8 18.3 4 17.4 4 13.4Z"/><path stroke="#b8893b" d="M10.8 14.1c3.2-2.9 7.9-4 12.8-3.1M17.4 3.4c-.3 2.5-1.2 4.9-2.7 7"/><g stroke="#b8893b"><rect x="11.6" y="21.3" width="9" height="3.5" rx="1.5"/><rect x="12.1" y="26.2" width="9" height="3.5" rx="1.5"/><rect x="12.9" y="31.1" width="9" height="3.5" rx="1.5"/><path d="M22.9 23h2.4M23.4 28h2.4M24.2 32.9h2.4"/></g></g></g></svg></div>
+<div class="pv" id="pv" role="group" aria-label="Önizleme: beyin görseli konsepti"><span>Önizleme</span><button type="button" id="pv1" data-k="1">1 Hero</button><button type="button" id="pv2" data-k="2">2 Kartlar</button><button type="button" id="pv3" data-k="3">3 İşaret</button></div>
+<script>
+{const R=document.documentElement,bs=[...document.querySelectorAll('#pv button')];
+ const go=(k,mv)=>{R.classList.remove('k1','k2','k3');R.classList.add('k'+k);bs.forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===String(k)));
+  if(mv)requestAnimationFrame(()=>{const t=k===2?document.getElementById('arastirma'):null;t?t.scrollIntoView({block:'start'}):scrollTo(0,0);});};
+ bs.forEach(b=>b.addEventListener('click',()=>go(+b.dataset.k,1)));go(1,0);}
+</script>
 <footer><div class="wrap">© 2026 Dr. Öğr. Üyesi Ali Ekrem Adıyaman. Bu site akademik tanıtım amaçlıdır, hasta kabul edilmez ve tıbbi tavsiye verilmez.</div></footer>
 
 <script>
@@ -392,20 +436,39 @@ const mountGeo=(host,W,H,left,room,shrink)=>{
  return{svg,geo,k,G,cordD,box,cw:Math.max(2.4,1.6*k)};
 };
 
-/* ---------- hero: beyin + boyun omurgası (aynı omurganın C1–C7 bölümü, altın kord beyin sapından iner) ---------- */
-const BRAIN={"lobes":["M-48.4 -89.5L-46.4 -88.7L-45.5 -88.6L-44.6 -88.6L-43.8 -88.8L-38.4 -90.8L-32.9 -92.8L-8.5 -100.2L-7.7 -100.6L-7.2 -100.9L-6.2 -102.0L-5.7 -103.0L-4.4 -106.6L-2.5 -112.9L-1.5 -117.2L0.2 -127.8L1.3 -133.3L2.9 -139.4L8.0 -156.5L10.4 -166.1L10.4 -167.5L10.2 -168.7L9.5 -169.9L8.6 -170.8L7.6 -171.3L6.5 -171.6L0.5 -171.7L-4.0 -171.6L-7.4 -171.4L-11.9 -171.0L-15.4 -170.6L-22.0 -169.5L-28.6 -167.9L-35.1 -166.1L-38.3 -165.0L-41.4 -163.8L-46.5 -161.5L-50.4 -159.4L-54.9 -156.6L-59.3 -153.3L-63.4 -149.8L-67.2 -146.0L-70.5 -142.3L-73.5 -138.3L-75.1 -135.8L-76.6 -133.3L-77.9 -130.8L-79.2 -128.2L-80.3 -125.6L-81.2 -123.2L-81.7 -121.4L-82.3 -118.8L-82.9 -116.1L-83.3 -112.5L-83.5 -109.2L-83.6 -105.5L-83.5 -103.0L-83.3 -101.0L-82.9 -99.3L-82.3 -97.9L-81.7 -97.0L-81.0 -96.2L-80.1 -95.3L-79.1 -94.5L-77.0 -93.5L-74.3 -92.6L-70.8 -91.9L-67.5 -91.4L-64.5 -91.2L-58.1 -91.0L-55.3 -90.8L-49.9 -89.9Z","M1.4 -116.0L0.0 -110.1L0.1 -109.0L0.3 -108.1L0.9 -107.1L1.5 -106.4L2.4 -105.8L3.2 -105.4L4.3 -105.3L5.8 -105.4L12.2 -107.6L16.6 -108.9L20.8 -109.7L25.5 -110.2L30.1 -110.3L35.3 -110.0L40.9 -109.3L46.8 -108.1L48.3 -108.2L49.6 -108.8L50.2 -109.4L50.8 -110.1L51.2 -110.8L51.4 -111.5L52.2 -116.6L53.0 -121.1L56.6 -138.2L58.9 -149.8L59.0 -150.7L58.9 -151.6L58.7 -152.5L58.2 -153.2L57.3 -154.2L54.1 -156.7L51.5 -158.4L48.8 -160.1L46.0 -161.6L43.1 -163.1L40.1 -164.4L37.1 -165.7L33.0 -167.1L29.8 -168.1L26.6 -168.9L22.2 -169.9L18.7 -170.4L17.9 -170.5L16.7 -170.3L15.4 -169.6L14.4 -168.6L13.8 -167.3L10.9 -155.8L6.2 -139.6L4.8 -134.6L4.1 -131.7L3.3 -128.2Z","M52.9 -89.6L52.1 -85.0L52.2 -83.9L52.6 -83.0L53.0 -82.2L53.8 -81.5L54.5 -81.0L55.4 -80.6L56.2 -80.5L57.0 -80.5L57.9 -80.6L61.8 -81.8L65.1 -83.1L68.2 -84.6L70.6 -86.0L72.5 -87.5L73.9 -89.0L75.5 -91.0L76.9 -93.3L78.1 -95.7L79.1 -98.3L79.9 -101.1L80.4 -103.7L80.7 -106.6L80.8 -108.8L80.7 -111.9L80.4 -114.9L79.9 -118.0L79.3 -120.4L78.4 -123.6L77.2 -127.0L75.8 -130.4L74.2 -133.8L72.4 -137.0L70.3 -140.2L68.1 -143.1L67.2 -143.9L65.8 -144.5L64.7 -144.6L63.9 -144.6L63.0 -144.3L62.3 -143.9L61.6 -143.3L61.0 -142.7L60.6 -141.9L60.3 -141.0L56.2 -121.6L54.7 -113.0L54.1 -107.0L53.7 -97.3L53.4 -93.4Z","M-42.1 -86.1L-42.9 -85.7L-43.8 -85.0L-44.3 -84.2L-44.7 -83.2L-44.9 -82.3L-44.9 -81.2L-44.5 -80.1L-44.1 -79.2L-42.8 -77.4L-41.4 -75.6L-39.6 -73.9L-38.2 -72.6L-36.6 -71.3L-34.9 -70.1L-33.2 -69.1L-31.4 -68.2L-27.8 -66.7L-23.4 -65.3L-19.3 -64.3L-15.2 -63.7L-10.0 -63.3L-5.4 -63.3L0.1 -63.7L4.6 -64.3L7.3 -64.8L9.8 -65.4L15.0 -67.2L28.4 -72.7L36.5 -76.7L39.1 -77.8L42.3 -79.0L45.5 -79.7L46.8 -80.4L47.7 -81.3L48.2 -82.3L49.6 -88.2L50.0 -91.0L50.4 -94.6L50.7 -100.0L50.7 -101.0L50.4 -101.8L49.9 -102.8L49.3 -103.6L48.3 -104.2L47.5 -104.6L45.4 -105.2L41.3 -106.1L35.9 -106.9L30.8 -107.3L28.3 -107.3L25.8 -107.2L21.2 -106.6L17.2 -105.9L12.1 -104.4L7.6 -102.8L-6.3 -97.7L-31.9 -89.9L-37.3 -88.0Z","M23.5 -53.5L23.5 -52.1L23.8 -51.4L24.1 -50.8L25.7 -48.9L27.4 -47.3L29.4 -45.9L31.8 -44.4L34.0 -43.5L36.3 -42.7L38.8 -42.1L41.5 -41.7L44.5 -41.6L47.5 -41.6L50.7 -41.8L53.1 -42.2L56.0 -42.8L58.2 -43.4L60.5 -44.3L63.4 -45.6L66.2 -47.0L68.4 -48.3L70.8 -50.1L72.4 -51.5L73.9 -53.0L75.3 -54.6L76.6 -56.5L78.0 -59.0L79.0 -61.5L79.8 -64.0L80.2 -65.9L80.2 -67.6L80.0 -69.7L79.5 -71.6L78.9 -73.2L78.1 -74.8L77.2 -76.3L76.0 -77.8L74.4 -79.4L72.5 -80.8L71.5 -81.3L70.5 -81.6L69.7 -81.6L68.9 -81.4L66.3 -80.2L63.5 -79.2L60.1 -78.1L57.9 -77.5L56.4 -77.2L54.3 -77.0L48.1 -76.7L46.1 -76.6L43.9 -76.2L42.1 -75.7L39.0 -74.5L30.4 -70.3L25.7 -68.3L25.0 -67.9L24.4 -67.3L23.7 -66.2L23.4 -64.9L23.4 -64.1L23.8 -62.5L23.9 -61.3L23.8 -57.7Z","M-4.5 -60.3L-5.4 -60.2L-6.3 -59.7L-6.9 -59.1L-7.3 -58.4L-7.6 -57.6L-7.6 -56.8L-6.9 -54.5L-5.7 -51.6L-3.9 -48.6L-2.4 -46.8L1.2 -43.1L2.3 -41.8L3.6 -40.0L4.8 -37.9L5.7 -35.9L6.5 -33.6L6.7 -32.1L7.0 -27.7L7.2 -26.5L7.5 -25.8L8.1 -25.1L9.0 -24.6L10.5 -24.1L12.0 -23.9L13.8 -23.8L15.8 -23.9L17.4 -24.2L18.3 -24.6L18.9 -25.1L19.3 -25.7L19.6 -26.4L19.8 -27.2L19.7 -28.7L19.1 -33.3L19.0 -35.4L19.3 -40.8L20.7 -57.9L20.8 -61.7L20.7 -62.4L20.4 -63.2L19.7 -63.9L19.0 -64.4L18.2 -64.6L17.3 -64.7L16.7 -64.5L11.6 -62.8L7.0 -61.6L1.4 -60.7Z"],"sul":["M39.2 -70.4L44.1 -69.9L48.7 -69.6L52.6 -69.6L56.7 -69.9L59.9 -70.3L63.6 -71.1L69.0 -72.4L74.3 -73.9","M27.3 -64.3L33.4 -63.1L42.3 -61.9L47.8 -61.5L50.7 -61.5L53.6 -61.5L57.7 -61.9L62.4 -62.7L69.0 -64.3L76.4 -66.4","M27.5 -56.1L33.4 -55.0L40.5 -54.0L46.9 -53.5L51.6 -53.4L55.6 -53.6L59.9 -54.1L64.9 -55.2L72.4 -57.2","M-1.5 -166.3L-6.2 -147.4L-11.1 -130.9L-12.5 -125.8L-14.0 -118.9L-16.1 -107.8","M-65.6 -133.0L-57.2 -137.8L-53.4 -139.8L-49.5 -141.6L-45.8 -142.9L-41.8 -143.8L-37.4 -144.4L-32.9 -144.9L-22.4 -145.6","M-65.6 -109.6L-57.1 -113.2L-53.3 -114.7L-49.4 -115.9L-45.8 -116.8L-42.1 -117.2L-37.9 -117.3L-33.8 -117.3L-24.2 -116.8","M27.8 -163.0L25.0 -152.7L23.3 -146.6L21.6 -141.9L18.4 -132.9L17.0 -128.7L15.5 -123.1L13.6 -115.0","M29.8 -138.4L37.3 -136.8L39.7 -136.1L41.4 -135.4L42.9 -134.5L45.0 -132.8L47.1 -130.8L49.1 -128.7","M-34.1 -76.2L-10.6 -82.9L5.1 -87.8L8.2 -88.7L11.4 -89.4L15.9 -90.1L22.2 -90.8L28.7 -91.2L40.6 -91.6","M64.9 -131.2L67.7 -125.0L68.8 -122.3L69.8 -119.5L70.3 -116.8L70.4 -114.0L70.2 -110.9L69.7 -107.8L68.5 -100.6"],"end":[13.6,-25]};
-['neuro','neuro2'].forEach((id,n)=>{
- const host=$(id);if(!host)return;
- const NV=GEO.levels.slice(0,8),keep=new Set(NV.map(l=>l.id));NV.slice(1,-1).forEach((l,j)=>keep.add(`disc-${l.id}-${NV[j+2].id}`));
+/* ---------- beyin + omurga figürleri (aynı omurganın üst bölümü, altın kord beyin sapından iner) ---------- */
+const BRAIN={"lobes":["M-48.4 -89.5L-46.4 -88.7L-45.5 -88.6L-44.6 -88.6L-43.8 -88.8L-38.4 -90.8L-32.9 -92.8L-8.5 -100.2L-7.7 -100.6L-7.2 -100.9L-6.2 -102.0L-5.7 -103.0L-4.4 -106.6L-2.5 -112.9L-1.5 -117.2L0.2 -127.8L1.3 -133.3L2.9 -139.4L8.0 -156.5L10.4 -166.1L10.4 -167.5L10.2 -168.7L9.5 -169.9L8.6 -170.8L7.6 -171.3L6.5 -171.6L0.5 -171.7L-4.0 -171.6L-7.4 -171.4L-11.9 -171.0L-15.4 -170.6L-22.0 -169.5L-28.6 -167.9L-35.1 -166.1L-38.3 -165.0L-41.4 -163.8L-46.5 -161.5L-50.4 -159.4L-54.9 -156.6L-59.3 -153.3L-63.4 -149.8L-67.2 -146.0L-70.5 -142.3L-73.5 -138.3L-75.1 -135.8L-76.6 -133.3L-77.9 -130.8L-79.2 -128.2L-80.3 -125.6L-81.2 -123.2L-81.7 -121.4L-82.3 -118.8L-82.9 -116.1L-83.3 -112.5L-83.5 -109.2L-83.6 -105.5L-83.5 -103.0L-83.3 -101.0L-82.9 -99.3L-82.3 -97.9L-81.7 -97.0L-81.0 -96.2L-80.1 -95.3L-79.1 -94.5L-77.0 -93.5L-74.3 -92.6L-70.8 -91.9L-67.5 -91.4L-64.5 -91.2L-58.1 -91.0L-55.3 -90.8L-49.9 -89.9Z","M1.4 -116.0L0.0 -110.1L0.1 -109.0L0.3 -108.1L0.9 -107.1L1.5 -106.4L2.4 -105.8L3.2 -105.4L4.3 -105.3L5.8 -105.4L12.2 -107.6L16.6 -108.9L20.8 -109.7L25.5 -110.2L30.1 -110.3L35.3 -110.0L40.9 -109.3L46.8 -108.1L48.3 -108.2L49.6 -108.8L50.2 -109.4L50.8 -110.1L51.2 -110.8L51.4 -111.5L52.2 -116.6L53.0 -121.1L56.6 -138.2L58.9 -149.8L59.0 -150.7L58.9 -151.6L58.7 -152.5L58.2 -153.2L57.3 -154.2L54.1 -156.7L51.5 -158.4L48.8 -160.1L46.0 -161.6L43.1 -163.1L40.1 -164.4L37.1 -165.7L33.0 -167.1L29.8 -168.1L26.6 -168.9L22.2 -169.9L18.7 -170.4L17.9 -170.5L16.7 -170.3L15.4 -169.6L14.4 -168.6L13.8 -167.3L10.9 -155.8L6.2 -139.6L4.8 -134.6L4.1 -131.7L3.3 -128.2Z","M52.9 -89.6L52.1 -85.0L52.2 -83.9L52.6 -83.0L53.0 -82.2L53.8 -81.5L54.5 -81.0L55.4 -80.6L56.2 -80.5L57.0 -80.5L57.9 -80.6L61.8 -81.8L65.1 -83.1L68.2 -84.6L70.6 -86.0L72.5 -87.5L73.9 -89.0L75.5 -91.0L76.9 -93.3L78.1 -95.7L79.1 -98.3L79.9 -101.1L80.4 -103.7L80.7 -106.6L80.8 -108.8L80.7 -111.9L80.4 -114.9L79.9 -118.0L79.3 -120.4L78.4 -123.6L77.2 -127.0L75.8 -130.4L74.2 -133.8L72.4 -137.0L70.3 -140.2L68.1 -143.1L67.2 -143.9L65.8 -144.5L64.7 -144.6L63.9 -144.6L63.0 -144.3L62.3 -143.9L61.6 -143.3L61.0 -142.7L60.6 -141.9L60.3 -141.0L56.2 -121.6L54.7 -113.0L54.1 -107.0L53.7 -97.3L53.4 -93.4Z","M-42.1 -86.1L-42.9 -85.7L-43.8 -85.0L-44.3 -84.2L-44.7 -83.2L-44.9 -82.3L-44.9 -81.2L-44.5 -80.1L-44.1 -79.2L-42.8 -77.4L-41.4 -75.6L-39.6 -73.9L-38.2 -72.6L-36.6 -71.3L-34.9 -70.1L-33.2 -69.1L-31.4 -68.2L-27.8 -66.7L-23.4 -65.3L-19.3 -64.3L-15.2 -63.7L-10.0 -63.3L-5.4 -63.3L0.1 -63.7L4.6 -64.3L7.3 -64.8L9.8 -65.4L15.0 -67.2L28.4 -72.7L36.5 -76.7L39.1 -77.8L42.3 -79.0L45.5 -79.7L46.8 -80.4L47.7 -81.3L48.2 -82.3L49.6 -88.2L50.0 -91.0L50.4 -94.6L50.7 -100.0L50.7 -101.0L50.4 -101.8L49.9 -102.8L49.3 -103.6L48.3 -104.2L47.5 -104.6L45.4 -105.2L41.3 -106.1L35.9 -106.9L30.8 -107.3L28.3 -107.3L25.8 -107.2L21.2 -106.6L17.2 -105.9L12.1 -104.4L7.6 -102.8L-6.3 -97.7L-31.9 -89.9L-37.3 -88.0Z","M23.5 -53.5L23.5 -52.1L23.8 -51.4L24.1 -50.8L25.7 -48.9L27.4 -47.3L29.4 -45.9L31.8 -44.4L34.0 -43.5L36.3 -42.7L38.8 -42.1L41.5 -41.7L44.5 -41.6L47.5 -41.6L50.7 -41.8L53.1 -42.2L56.0 -42.8L58.2 -43.4L60.5 -44.3L63.4 -45.6L66.2 -47.0L68.4 -48.3L70.8 -50.1L72.4 -51.5L73.9 -53.0L75.3 -54.6L76.6 -56.5L78.0 -59.0L79.0 -61.5L79.8 -64.0L80.2 -65.9L80.2 -67.6L80.0 -69.7L79.5 -71.6L78.9 -73.2L78.1 -74.8L77.2 -76.3L76.0 -77.8L74.4 -79.4L72.5 -80.8L71.5 -81.3L70.5 -81.6L69.7 -81.6L68.9 -81.4L66.3 -80.2L63.5 -79.2L60.1 -78.1L57.9 -77.5L56.4 -77.2L54.3 -77.0L48.1 -76.7L46.1 -76.6L43.9 -76.2L42.1 -75.7L39.0 -74.5L30.4 -70.3L25.7 -68.3L25.0 -67.9L24.4 -67.3L23.7 -66.2L23.4 -64.9L23.4 -64.1L23.8 -62.5L23.9 -61.3L23.8 -57.7Z","M-4.5 -60.3L-5.4 -60.2L-6.3 -59.7L-6.9 -59.1L-7.3 -58.4L-7.6 -57.6L-7.6 -56.8L-6.9 -54.5L-5.7 -51.6L-3.9 -48.6L-2.4 -46.8L1.2 -43.1L2.3 -41.8L3.6 -40.0L4.8 -37.9L5.7 -35.9L6.5 -33.6L6.7 -32.1L7.0 -27.7L7.2 -26.5L7.5 -25.8L8.1 -25.1L9.0 -24.6L10.5 -24.1L12.0 -23.9L13.8 -23.8L15.8 -23.9L17.4 -24.2L18.3 -24.6L18.9 -25.1L19.3 -25.7L19.6 -26.4L19.8 -27.2L19.7 -28.7L19.1 -33.3L19.0 -35.4L19.3 -40.8L20.7 -57.9L20.8 -61.7L20.7 -62.4L20.4 -63.2L19.7 -63.9L19.0 -64.4L18.2 -64.6L17.3 -64.7L16.7 -64.5L11.6 -62.8L7.0 -61.6L1.4 -60.7Z"],"sul":["M39.2 -70.4L44.1 -69.9L48.7 -69.6L52.6 -69.6L56.7 -69.9L59.9 -70.3L63.6 -71.1L69.0 -72.4L74.3 -73.9","M27.3 -64.3L33.4 -63.1L42.3 -61.9L47.8 -61.5L50.7 -61.5L53.6 -61.5L57.7 -61.9L62.4 -62.7L69.0 -64.3L76.4 -66.4","M27.5 -56.1L33.4 -55.0L40.5 -54.0L46.9 -53.5L51.6 -53.4L55.6 -53.6L59.9 -54.1L64.9 -55.2L72.4 -57.2","M-1.5 -166.3L-6.2 -147.4L-11.1 -130.9L-12.5 -125.8L-14.0 -118.9L-16.1 -107.8","M-65.6 -133.0L-57.2 -137.8L-53.4 -139.8L-49.5 -141.6L-45.8 -142.9L-41.8 -143.8L-37.4 -144.4L-32.9 -144.9L-22.4 -145.6","M-65.6 -109.6L-57.1 -113.2L-53.3 -114.7L-49.4 -115.9L-45.8 -116.8L-42.1 -117.2L-37.9 -117.3L-33.8 -117.3L-24.2 -116.8","M27.8 -163.0L25.0 -152.7L23.3 -146.6L21.6 -141.9L18.4 -132.9L17.0 -128.7L15.5 -123.1L13.6 -115.0","M29.8 -138.4L37.3 -136.8L39.7 -136.1L41.4 -135.4L42.9 -134.5L45.0 -132.8L47.1 -130.8L49.1 -128.7","M-34.1 -76.2L-10.6 -82.9L5.1 -87.8L8.2 -88.7L11.4 -89.4L15.9 -90.1L22.2 -90.8L28.7 -91.2L40.6 -91.6","M64.9 -131.2L67.7 -125.0L68.8 -122.3L69.8 -119.5L70.3 -116.8L70.4 -114.0L70.2 -110.9L69.7 -107.8L68.5 -100.6"],"end":[13.6,-25],"cent":[[-36.3,-129.1],[29.5,-136.4],[66.2,-110.4],[6.2,-84.7],[51.9,-60.8]]};
+const neuroFig=(host,n,last,vb,par)=>{
+ const NV=GEO.levels.slice(0,last+1),keep=new Set(NV.map(l=>l.id));NV.slice(1,-1).forEach((l,j)=>keep.add(`disc-${l.id}-${NV[j+2].id}`));
  const e=BRAIN.end,cn=NV.map(l=>l.canal),z=cn[cn.length-1],y=cn[cn.length-2];
  const cord=smooth([[e[0]-2.2,e[1]-24],[e[0]-.6,e[1]-8],[e[0],e[1]+3],...cn,[z[0]+(z[0]-y[0])*.7,z[1]+(z[1]-y[1])*.7]]);
- host.innerHTML=`<svg viewBox="-88 -176 173 298" preserveAspectRatio="${n?'xMaxYMid':'xMidYMid'} meet" xmlns="${NS}"><defs><linearGradient id="ncg${n}" gradientUnits="userSpaceOnUse" x1="0" y1="76" x2="0" y2="118"><stop offset="0" stop-color="#b8893b"/><stop offset="1" stop-color="#b8893b" stop-opacity="0"/></linearGradient></defs>`+
+ host.innerHTML=`<svg viewBox="${vb}" preserveAspectRatio="${par} meet" xmlns="${NS}"><defs><linearGradient id="ncg${n}" gradientUnits="userSpaceOnUse" x1="0" y1="${f1(y[1]-8)}" x2="0" y2="${f1(z[1]+15)}"><stop offset="0" stop-color="#b8893b"/><stop offset="1" stop-color="#b8893b" stop-opacity="0"/></linearGradient></defs>`+
   `<g class="geo" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${GEO_SVG}</g>`+
-  `<path class="ncord" pathLength="1" d="${cord}" stroke="url(#ncg${n})"/>`+
+  (n<2?`<path class="ncord" pathLength="1" d="${cord}" stroke="url(#ncg${n})"/>`:`<path class="rcord" d="${cord}"/>`)+
   `<g fill="none" stroke-linecap="round" stroke-linejoin="round">${BRAIN.lobes.map(d=>`<path class="lobe" d="${d}"/>`).join('')}${BRAIN.sul.map(d=>`<path class="sul" d="${d}"/>`).join('')}</g>`+
-  `<circle class="ndot" cx="${f1(e[0]-2.2)}" cy="${f1(e[1]-24)}" r="2.8"/></svg>`;
- [...host.querySelector('.geo').children].forEach(g=>{if(!keep.has(g.id))g.remove();else{if(g.id==='T1'||g.id==='disc-C7-T1')g.classList.add('ctx');g.removeAttribute('id');}});
-});
+  (n<2?`<circle class="ndot" cx="${f1(e[0]-2.2)}" cy="${f1(e[1]-24)}" r="2.8"/>`:'')+`</svg>`;
+ const lastId=NV[NV.length-1].id;
+ [...host.querySelector('.geo').children].forEach(g=>{if(!keep.has(g.id))g.remove();else{if(g.id===lastId||g.id.endsWith('-'+lastId))g.classList.add('ctx');g.removeAttribute('id');}});
+ return host.querySelector('svg');
+};
+['neuro','neuro2'].forEach((id,n)=>{const host=$(id);if(host)neuroFig(host,n,7,'-88 -176 173 298',n?'xMaxYMid':'xMidYMid');});
+/* konsept 2: kart ↔ figür */
+{const host=$('rfig');if(host){
+ const svg=neuroFig(host,2,10,'-88 -176 173 366','xMidYMid'),bx=(x,y)=>[13.6+.9*(x-116),-25+.9*(y-168)],L=GEO.levels;
+ const va=[5,4,3,2,1].map(i=>[L[i].canal[0]-7,L[i].canal[1]]);
+ const trunk=[[va[0][0]+1.5,va[0][1]+14],...va,[6,-13],bx(101,160),bx(94,142),bx(93,128)];
+ const cz=L.slice(2,8).map(l=>l.canal),x0=Math.min(...cz.map(p=>p[0]))-26,x1=Math.max(...cz.map(p=>p[0]))+44,y0=cz[0][1]-12,y1=cz[cz.length-1][1]+14,k=9,mx=(x0+x1)/2,my=(y0+y1)/2;
+ const C=BRAIN.cent,net=[[0,1],[1,2],[0,3],[3,2],[1,3],[3,4],[2,4]];
+ svg.insertAdjacentHTML('beforeend',
+  `<g class="ov o-vessel"><path d="${smooth(trunk)}"/><path d="${smooth([bx(93,128),bx(104,112),bx(126,101),bx(152,95),bx(175,84)])}"/><path d="${smooth([bx(94,138),bx(112,131),bx(138,128),bx(166,124)])}"/></g>`+
+  `<g class="ov o-ar"><path d="M${f1(x0)} ${f1(y0+k)}V${f1(y0)}H${f1(x0+k)}M${f1(x1-k)} ${f1(y0)}H${f1(x1)}V${f1(y0+k)}M${f1(x1)} ${f1(y1-k)}V${f1(y1)}H${f1(x1-k)}M${f1(x0+k)} ${f1(y1)}H${f1(x0)}V${f1(y1-k)}"/><path stroke-dasharray="3 4" d="M${f1(x0)} ${f1(my)}H${f1(x1)}M${f1(mx)} ${f1(y0)}V${f1(y1)}"/><circle cx="${f1(mx)}" cy="${f1(my)}" r="6"/></g>`+
+  `<g class="ov o-ai">${net.map(([a,b])=>`<path d="M${C[a][0]} ${C[a][1]}L${C[b][0]} ${C[b][1]}"/>`).join('')}${C.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3.2"/>`).join('')}</g>`);
+ const cards=[...document.querySelectorAll('#arastirma .card')],FK=['spine','vessel','cord','brain','ar','ai'];
+ const setF=i=>{host.dataset.f=i<0?'':FK[i];cards.forEach((c,j)=>c.classList.toggle('on',j===i));};
+ cards.forEach((c,i)=>{c.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse')setF(i);});c.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')setF(-1);});});
+ if(matchMedia('(hover:none)').matches)addEventListener('scroll',()=>{if(!host.offsetParent)return;const m=innerHeight*.42;let b=-1,bd=1e9;
+  cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-m);if(r.bottom>90&&r.top<innerHeight-60&&d<bd){bd=d;b=i;}});setF(b);},{passive:true});
+}}
 
 /* ---------- kariyer omurgası ---------- */
 const chs=[...document.querySelectorAll('#chs .ch')],N=chs.length;
