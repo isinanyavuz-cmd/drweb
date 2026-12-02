@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Omurga çizimi 10</title>
+<meta name="description" content="Kariyer omurgası için teknik çizim: T10'dan sakruma bel bölgesi, yandan orta hat kesiti. Final sürümün Yolculuk bölümüne yerleştirilmiş demo.">
+<meta name="theme-color" content="#093b34">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Hikâye v9 · bütünsel cila
+   Omurga = kariyerin omurgası: her omur bir bölüm, omurilik çizgisi kaydırdıkça ilerler.
+   Sistem: 4/8 boşluk ölçeği, tek gölge ailesi, tek ikon dili (24px ızgara, 1.6 çizgi), üç yazı ailesi. */
+:root{
+ color-scheme:light dark;
+ --paper:light-dark(#fbfaf7,#0a1512);
+ --paper-2:light-dark(#f3f1eb,#0e1b17);
+ --card:light-dark(#ffffff,#111f1b);
+ --ink:light-dark(#0f201c,#e6efec);
+ --ink-2:light-dark(#2c3f3a,#c3d4ce);
+ --mute:light-dark(#5a6d67,#93aaa3);
+ --line:light-dark(#e2e4de,#1f322d);
+ --line-2:light-dark(#cfd6d0,#2a403a);
+ --tint:light-dark(#eaf3ef,#10231e);
+ --green:#0c4d43;--green-2:#093b34;--green-3:#062a25;
+ --on-green:#f1f7f4;--on-green-2:#bcd5cc;--on-green-3:#86a99e;--green-line:rgba(241,247,244,.14);
+ --accent:light-dark(#c0313c,#ff7a80);
+ --accent-on-green:#ff8f94;
+ --bone:light-dark(#d9e3de,#22362f);
+ --bone-2:light-dark(#c4d3cc,#2c463e);
+ --bone-on:light-dark(#0c4d43,#5fc2a8);
+ /* anatomik omur tonları */
+ --b1:light-dark(#f6f1e6,#3a4842);--b2:light-dark(#e2d8c4,#2a3631);--bs:light-dark(#b5a78b,#5b6d65);--tb:light-dark(#cdbfa3,#4a5a53);
+ --disc:light-dark(#d4e6df,#1d3832);--nuc:light-dark(#f1f8f5,#2c4d45);--dura:light-dark(#efe4e0,#2a2224);
+ --sh-1:0 1px 2px rgba(10,30,25,.06),0 1px 1px rgba(10,30,25,.04);
+ --sh-2:0 1px 2px rgba(10,30,25,.05),0 8px 24px -8px rgba(10,30,25,.14);
+ --sh-3:0 2px 4px rgba(10,30,25,.06),0 24px 48px -20px rgba(10,30,25,.28);
+ --r-s:6px;--r-m:10px;--r-l:14px;
+ --serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+ --gut:max(5vw,16px);
+ --ease:cubic-bezier(.2,.7,.2,1);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sh-1:none;--sh-2:0 0 0 1px var(--line);--sh-3:0 0 0 1px var(--line)}}
+:root[data-theme=dark]{--sh-1:none;--sh-2:0 0 0 1px var(--line);--sh-3:0 0 0 1px var(--line)}
+*,*::before,*::after{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;-webkit-text-size-adjust:100%}
+body{background:var(--paper);color:var(--ink);font:400 17px/1.65 var(--sans);margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.018em;line-height:1.1;text-wrap:balance;font-optical-sizing:auto}
+p{text-wrap:pretty}
+a{color:inherit}
+::selection{background:color-mix(in srgb,var(--accent) 22%,transparent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+.bar :focus-visible,.open :focus-visible,.close :focus-visible{outline-color:var(--accent-on-green)}
+.skip{position:fixed;left:max(var(--gut),env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 8px);z-index:50;background:var(--card);color:var(--ink);padding:10px 16px;border-radius:var(--r-s);font-weight:600;box-shadow:var(--sh-2);transform:translateY(-200%)}
+.skip:focus{transform:none}
+main:focus{outline:none}
+.ic{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.in{max-width:1200px;margin:0 auto;padding-left:max(var(--gut),env(safe-area-inset-left,0px));padding-right:max(var(--gut),env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(72px,9vw,128px)}
+.eye{display:flex;align-items:center;gap:12px;font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--bone-on);margin-bottom:20px}
+.eye::before{content:"";width:24px;height:1px;background:currentColor;opacity:.6}
+.h2{font-size:clamp(32px,4.2vw,52px);max-width:18ch}
+.h2 em{font-style:italic;font-weight:400;color:var(--bone-on)}
+.lead{font-size:clamp(17px,1.4vw,19px);color:var(--mute);max-width:60ch;margin-top:20px;line-height:1.6}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.head .lead{margin-top:0}
+@media(max-width:860px){.head{grid-template-columns:1fr}}
+
+/* ---------- üst bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:30;color:var(--on-green);padding-top:env(safe-area-inset-top,0px);background:color-mix(in srgb,var(--green-2) 92%,transparent);backdrop-filter:saturate(140%) blur(10px);-webkit-backdrop-filter:saturate(140%) blur(10px);border-bottom:1px solid var(--green-line)}
+.bar .in{display:flex;align-items:center;gap:24px;height:60px}
+.brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
+.brand b{font:500 17px/1 var(--serif);letter-spacing:-.01em}
+.brand span{font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-green-3)}
+.bar nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{position:relative;text-decoration:none;font:500 14.5px/1 var(--sans);padding:10px 12px;border-radius:999px;white-space:nowrap;color:var(--on-green-2);transition:color .2s,background .2s}
+.bar nav a:hover{color:var(--on-green);background:rgba(255,255,255,.06)}
+.bar nav a[aria-current=true]{color:var(--on-green);background:rgba(255,255,255,.1)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent-on-green);transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:720px){.brand{display:none}.bar nav{margin-left:-8px;margin-right:-8px}.bar nav a{padding:10px 9px;font-size:14px}.bar .in{height:56px}}
+
+/* ---------- açılış ---------- */
+.open{position:relative;overflow:hidden;background:var(--green);color:var(--on-green);padding-top:calc(env(safe-area-inset-top,0px) + clamp(100px,10vw,136px));padding-bottom:clamp(40px,5vw,64px);isolation:isolate}
+.open::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(241,247,244,.13) 1px,transparent 1.2px);background-size:18px 18px;-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 75%);mask-image:linear-gradient(100deg,transparent 30%,#000 75%)}
+.open::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;z-index:-1;background:linear-gradient(180deg,transparent,var(--green-2))}
+/* portre ana sitedekiyle aynı ölçüde: genişlik clamp(96px,12.5vw,164px), 4:5, kimlik bloğu boyunca uzar */
+.ht{display:flex;align-items:stretch;gap:clamp(16px,2.6vw,36px)}
+.portrait{flex:none;width:clamp(96px,12.5vw,164px);min-height:calc(clamp(96px,12.5vw,164px)*1.25)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:var(--r-s);background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 0 0 6px rgba(255,255,255,.05),0 24px 48px -20px rgba(0,12,10,.75)}
+.id{display:flex;flex-direction:column;padding-block:clamp(5px,1.1vw,16px)}
+/* kimlik bloğu ana sitenin ölçüleriyle aynı: portre yüksekliği bu bloğun yüksekliğinden gelir */
+.id .spec{font:500 12.5px/1.4 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-green-2);margin-bottom:auto;text-box:trim-start cap alphabetic}
+.id .rank{font:400 clamp(16px,1.5vw,20px)/1.3 var(--serif);font-style:italic;color:var(--on-green-2);margin-top:10px}
+.id h1{font-size:clamp(34px,5.6vw,76px);font-weight:400;letter-spacing:-.03em;line-height:1;margin-top:4px}
+.id .inst{display:block;font-size:clamp(14.5px,1.2vw,16.5px);line-height:1.45;color:var(--on-green);margin-top:auto;padding-top:13px;text-box:trim-end cap alphabetic}
+.id .inst .ic{width:18px;height:18px;color:var(--accent-on-green);vertical-align:-3px;margin-right:8px}
+@media(max-width:560px){.id .spec{letter-spacing:.04em;font-size:10.5px;white-space:nowrap}}
+@media(max-width:560px){.id .inst .ic{display:none}}
+
+/* açılıştaki kariyer şeridi: omurganın yatay önizlemesi */
+.strip{margin-top:clamp(40px,5vw,64px);padding-top:24px;border-top:1px solid var(--green-line)}
+.strip-h{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:16px}
+.strip-h p{font:500 12px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--on-green-3)}
+.strip-h a{display:inline-flex;align-items:center;gap:10px;font-size:14.5px;color:var(--on-green-2);text-decoration:none;white-space:nowrap}
+.strip-h a:hover{color:var(--on-green)}
+.cue{width:18px;height:28px;border:1.5px solid currentColor;border-radius:10px;position:relative;flex:none}
+.cue::after{content:"";position:absolute;left:50%;top:6px;width:2px;height:6px;margin-left:-1px;border-radius:2px;background:currentColor;animation:cue 1.9s var(--ease) infinite}
+@keyframes cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(9px)}}
+.vt{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:clamp(4px,.8vw,10px)}
+.vt::before{content:"";position:absolute;left:0;right:0;top:27px;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(241,247,244,.18),rgba(241,247,244,.18) 88%,var(--accent-on-green))}
+.vt a{position:relative;display:flex;flex-direction:column;gap:14px;text-decoration:none;color:var(--on-green-2);padding-top:4px}
+.vt a i{display:block;height:16px;border-radius:5px;background:rgba(241,247,244,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);transition:background .25s,transform .25s var(--ease)}
+.vt a b{font:500 clamp(10.5px,1vw,13px)/1 var(--mono);letter-spacing:.02em;font-variant-numeric:tabular-nums;margin-top:6px}
+.vt a span{font-size:13px;line-height:1.3;color:var(--on-green-3);margin-top:-6px}
+.vt a:hover i{background:rgba(241,247,244,.34);transform:translateY(-2px)}
+.vt a:hover b{color:var(--on-green)}
+.vt a.now i{background:var(--accent-on-green)}
+.vt a.now b{color:var(--on-green)}
+@media(max-width:860px){.vt a span{display:none}}
+@media(max-width:560px){.vt a b{font-size:10px;letter-spacing:-.02em}.vt a i{height:12px;border-radius:4px}.vt::before{top:23px}.strip-h a span{display:none}}
+
+/* ---------- yolculuk ---------- */
+.journey{background:var(--paper)}
+.journey>.in{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(32px,6vw,96px)}
+.stick{position:sticky;top:84px;height:calc(100svh - 108px);max-height:860px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:16px}
+.yrbox{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.yr{font:400 clamp(64px,7.6vw,116px)/.9 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums;color:var(--green)}
+:root[data-theme=dark] .yr{color:var(--bone-on)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .yr{color:var(--bone-on)}}
+.yrmeta{text-align:right;padding-bottom:6px}
+.yrmeta .k{font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--mute);font-variant-numeric:tabular-nums}
+.yrmeta .t{font:500 16px/1.3 var(--sans);color:var(--ink);margin-top:8px;max-width:16ch;margin-left:auto}
+.spine{position:relative;min-height:320px}
+.spine svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spine .vb{cursor:pointer}
+.spine .vb:hover .ov-g{opacity:.18}
+.lbl{transition:opacity .45s;fill:var(--mute);opacity:.75;font-family:var(--sans)}
+.lbl .yy{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
+.lbl .tt{font-weight:500}
+.lbl.done{fill:var(--ink-2);opacity:1}
+.lbl.done .yy{fill:var(--bone-on)}
+.lbl.on{fill:var(--accent);opacity:1}
+.lbl.on .tt{font-weight:600}
+.lead-l{stroke:var(--line-2)}
+.lead-l.done{stroke:var(--bone-2)}
+.lead-l.on{stroke:var(--accent)}
+.halo{transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-out infinite}
+@keyframes halo{0%{opacity:.55;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
+
+.intro{padding-bottom:clamp(32px,4vw,48px)}
+.chs{counter-reset:ch}
+.ch{position:relative;min-height:54svh;padding-block:40px 72px;border-top:1px solid var(--line);transition:opacity .5s var(--ease)}
+.ch:first-child{border-top:0;padding-top:8px}
+.js .ch:not(.is-on){opacity:.5}
+.ch .meta{display:flex;align-items:center;gap:12px;font:500 12.5px/1 var(--mono);letter-spacing:.08em;color:var(--mute);font-variant-numeric:tabular-nums}
+.ch .meta .no{color:var(--ink-2)}
+.ch .meta .sep{width:20px;height:1px;background:var(--line-2)}
+.ch .meta .when{color:var(--accent);letter-spacing:.04em}
+.ch h3{font-size:clamp(28px,3vw,40px);margin-top:16px}
+.ch .where{display:flex;gap:10px;align-items:flex-start;font-size:16.5px;font-weight:500;color:var(--ink-2);margin-top:12px;line-height:1.45}
+.ch .where .ic{width:18px;height:18px;margin-top:2px;color:var(--bone-on)}
+.ch>p{max-width:56ch;margin-top:16px;color:var(--ink-2)}
+.ch ul{margin-top:24px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--card);box-shadow:var(--sh-1);overflow:hidden}
+.ch li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:14px;padding:16px 18px;align-items:start}
+.ch li+li{border-top:1px solid var(--line)}
+.ch li .bub{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--tint);color:var(--bone-on)}
+.ch li .bub .ic{width:18px;height:18px}
+.ch li b{display:block;font-weight:600;font-size:15.5px;line-height:1.4}
+.ch li span{display:block;color:var(--mute);font-size:15px;line-height:1.5;margin-top:2px}
+.ch.now .meta .when::after{content:"Bugün";margin-left:10px;padding:4px 8px;border-radius:999px;background:var(--accent);color:#fff;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase}
+.mini,.jrail,.ch .yb{display:none}
+@media(max-width:860px){
+ .journey>.in{grid-template-columns:1fr}
+ .stick{display:none}
+ .js .ch:not(.is-on){opacity:1}
+ .mini{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 16px;position:sticky;top:56px;z-index:5;margin-inline:calc(-1*var(--gut));padding:12px var(--gut) 14px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+ .mini .yr{font-size:40px;grid-row:span 2}
+ .mini .t{font:500 14px/1.2 var(--sans);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mini .t small{font:500 11.5px/1 var(--mono);letter-spacing:.08em;color:var(--mute);margin-right:8px}
+ .mini .segs{position:relative;display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:3px;padding-bottom:8px}
+ .mini .segs li{height:9px;border-radius:3px;background:var(--bone);transition:background .3s}
+ .mini .segs li.done{background:var(--bone-on)}
+ .mini .segs li.cur{background:var(--accent)}
+ .mini .cord{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--line-2);overflow:hidden}
+ .mini .cord i{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+ .ch{min-height:0;padding-block:32px 44px}
+ .ch:first-child{padding-top:32px}
+ /* telefonda bölümlerin solunda dikey omurga çizgisi ve yıl rozetleri */
+ .chs{position:relative;padding-left:60px}
+ .jrail{display:block;position:absolute;left:21px;top:40px;bottom:48px;width:4px;border-radius:2px;background:var(--line-2)}
+ .jrail i{display:block;width:100%;height:100%;border-radius:2px;background:var(--accent);transform-origin:50% 0;transform:scaleY(0)}
+ .ch .yb{display:grid;place-items:center;position:absolute;left:-60px;top:28px;width:46px;height:30px;border-radius:8px;background:var(--bone);color:var(--ink-2);font:500 12px/1 var(--mono);font-variant-numeric:tabular-nums;box-shadow:0 0 0 4px var(--paper);transition:background .3s,color .3s,transform .3s}
+ .ch:first-child .yb{top:28px}
+ .ch .yb::after{content:"";position:absolute;left:50%;bottom:-11px;width:30px;height:5px;margin-left:-15px;border-radius:3px;background:var(--tint);box-shadow:0 0 0 1px var(--line-2)}
+ .ch.done .yb{background:var(--bone-on);color:var(--paper)}
+ .ch.is-on .yb{background:var(--accent);color:#fff;transform:scale(1.08)}
+ .ch:last-child .yb::after{display:none}
+}
+
+/* ---------- klinik ---------- */
+.clinic{background:var(--paper-2);border-block:1px solid var(--line)}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);margin-top:clamp(40px,5vw,64px)}
+.lum{position:sticky;top:96px;height:min(76svh,640px);background:var(--card);border-radius:var(--r-l);border:1px solid var(--line);box-shadow:var(--sh-2);overflow:hidden}
+.lum-g{position:absolute;inset:0 0 52px 0}
+.lum-g svg{display:block;width:100%;height:100%}
+.lum .cap{position:absolute;left:0;right:0;bottom:0;height:52px;display:flex;align-items:center;gap:10px;padding:0 20px;border-top:1px solid var(--line);font:400 13px/1.3 var(--mono);color:var(--mute);background:var(--card)}
+.lum .cap i{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+.sts{position:relative;padding-left:40px}
+.track,.rail{position:absolute;left:11px;top:0;width:2px;height:0;border-radius:2px}
+.track{background:var(--line-2)}
+.rail{background:var(--accent);transition:height .5s var(--ease)}
+.st{position:relative;min-height:50svh;display:flex;flex-direction:column;justify-content:center;padding-block:24px;transition:opacity .5s var(--ease)}
+.js .st:not(.is-on){opacity:.45}
+.st .dot{position:absolute;left:-40px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:var(--paper-2);border:2px solid var(--line-2);display:grid;place-items:center;font:500 11px/1 var(--mono);letter-spacing:0;color:var(--mute);transition:all .4s var(--ease)}
+.st.done .dot{border-color:var(--accent);color:var(--accent)}
+.st.is-on .dot{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 0 0 6px color-mix(in srgb,var(--accent) 16%,transparent)}
+.st .n{position:relative;font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.st h3{font-size:clamp(26px,2.8vw,34px);margin-top:12px}
+.st p{max-width:50ch;margin-top:12px;color:var(--ink-2)}
+@media(max-width:860px){
+ .cl{grid-template-columns:1fr;gap:16px}
+ .lum{top:68px;height:38svh;min-height:240px;z-index:4}
+ .st{min-height:0;padding-block:32px}
+ .js .st:not(.is-on){opacity:1}
+}
+
+/* ---------- araştırma ---------- */
+.path{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:clamp(40px,5vw,64px)}
+.path::before{content:"";position:absolute;left:24px;right:24px;top:31px;height:2px;background:linear-gradient(90deg,var(--bone-on),var(--accent))}
+.path li{position:relative}
+.path .node{position:relative;z-index:1;display:inline-flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;border-radius:999px;background:var(--green);color:var(--on-green);font:500 13px/1 var(--mono);letter-spacing:.04em;font-variant-numeric:tabular-nums;box-shadow:0 0 0 6px var(--paper)}
+.path li:last-child .node{background:var(--accent);color:#fff}
+.path .node i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14)}
+.path .node .ic{width:16px;height:16px}
+.path .card{margin-top:20px;padding:24px;border-radius:var(--r-l);background:var(--card);border:1px solid var(--line);box-shadow:var(--sh-2);height:calc(100% - 68px)}
+.path h3{font-size:21px;line-height:1.25}
+.path p{font-size:15.5px;color:var(--mute);margin-top:10px;line-height:1.6}
+@media(max-width:860px){
+ .path{grid-template-columns:1fr;gap:28px;padding-left:0}
+ .path::before{left:23px;right:auto;top:24px;bottom:24px;width:2px;height:auto;background:linear-gradient(180deg,var(--bone-on),var(--accent))}
+ .path .card{height:auto;margin-top:12px;margin-left:56px}
+}
+.sub{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-top:clamp(72px,8vw,112px)}
+.sub h2{font-size:clamp(26px,3vw,36px)}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:32px;border-top:1px solid var(--ink)}
+.topics li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;padding:28px 28px 28px 0;border-bottom:1px solid var(--line)}
+.topics li:not(:nth-child(3n+1)){padding-left:28px;border-left:1px solid var(--line)}
+.topics .bub{width:44px;height:44px;border-radius:var(--r-m);display:grid;place-items:center;background:var(--tint);color:var(--bone-on)}
+.topics .bub .ic{width:22px;height:22px}
+.topics h3{font-size:20px;line-height:1.25;margin-top:2px}
+.topics p{font-size:15px;color:var(--mute);margin-top:8px;line-height:1.55}
+.topics li.key .bub{background:var(--accent);color:#fff}
+.note{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin-top:20px;line-height:1.5}
+.note .ic{width:16px;height:16px;margin-top:2px}
+@media(max-width:960px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.topics li:nth-child(n){padding-left:28px;border-left:1px solid var(--line)}.topics li:nth-child(2n+1){padding-left:0;border-left:0}}
+@media(max-width:600px){.topics{grid-template-columns:1fr}.topics li:nth-child(n){padding:22px 0;border-left:0}}
+
+/* ---------- yayınlar ---------- */
+.pubsec{background:var(--paper-2);border-top:1px solid var(--line)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,5vw,56px);background:var(--card);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--sh-2)}
+.nums div{padding:28px clamp(16px,2vw,28px)}
+.nums div+div{border-left:1px solid var(--line)}
+.nums b{display:block;font:400 clamp(48px,5.4vw,72px)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;color:var(--green)}
+:root[data-theme=dark] .nums b{color:var(--bone-on)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .nums b{color:var(--bone-on)}}
+.nums span{display:block;font-size:15px;color:var(--mute);margin-top:12px;line-height:1.45}
+@media(max-width:860px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.nums div:nth-child(3){border-left:0}.nums div:nth-child(n+3){border-top:1px solid var(--line)}}
+.pubs{margin-top:clamp(48px,6vw,72px)}
+.pubs-h{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--ink)}
+.pubs-h h3{font-size:24px}
+.pubs-h span{font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.pub{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:24px;padding:24px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pub .y{font:400 24px/1 var(--serif);font-variant-numeric:lining-nums tabular-nums;color:var(--ink-2)}
+.pub h4{margin:0;font:500 17.5px/1.45 var(--sans);letter-spacing:-.005em}
+.pub .j{font-size:15px;color:var(--mute);margin-top:6px}
+.pub .j i{font-style:italic;color:var(--ink-2)}
+.pub .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.tag{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;font:500 11.5px/1 var(--mono);letter-spacing:.04em;white-space:nowrap;border:1px solid var(--line-2);color:var(--mute)}
+.tag.fa{border-color:transparent;background:color-mix(in srgb,var(--accent) 12%,transparent);color:var(--accent)}
+@media(max-width:760px){.pub{grid-template-columns:1fr;gap:8px;padding:20px 0}.pub .tags{justify-content:flex-start;order:-1}.pub .y{font-size:20px;order:-2}}
+details{margin-top:40px;border:1px solid var(--line);border-radius:var(--r-l);background:var(--card);box-shadow:var(--sh-1)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 24px;font-weight:600;font-size:17px}
+summary::-webkit-details-marker{display:none}
+summary .pl{width:32px;height:32px;border-radius:50%;border:1px solid var(--line-2);display:grid;place-items:center;flex:none;transition:transform .3s var(--ease)}
+details[open] summary .pl{transform:rotate(45deg)}
+summary .pl .ic{width:16px;height:16px}
+details ul{padding:0 24px 8px}
+details li{padding:16px 0;border-top:1px solid var(--line);font-size:16px;line-height:1.5}
+details li span{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px;align-items:center}
+.links p{font:500 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:8px;width:100%;margin-bottom:6px}
+.links a{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px;border:1px solid var(--line-2);border-radius:999px;text-decoration:none;font-weight:500;font-size:15px;background:var(--card);transition:border-color .2s,background .2s,color .2s}
+.links a .ic{width:14px;height:14px;color:var(--mute);transition:transform .2s var(--ease),color .2s}
+.links a:hover{border-color:var(--ink);}
+.links a:hover .ic{transform:translate(2px,-2px);color:var(--ink)}
+
+/* ---------- kapanış ---------- */
+.close{position:relative;overflow:hidden;background:var(--green-2);color:var(--on-green);isolation:isolate}
+.close::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(241,247,244,.1) 1px,transparent 1.2px);background-size:18px 18px;-webkit-mask-image:linear-gradient(260deg,transparent 35%,#000 85%);mask-image:linear-gradient(260deg,transparent 35%,#000 85%)}
+.close .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(32px,6vw,96px);align-items:end}
+.close .eye{color:var(--on-green-3)}
+.close h2{font-size:clamp(34px,4.4vw,56px);font-weight:400}
+.close h2 em{font-style:italic;color:var(--accent-on-green)}
+.close .grid p{color:var(--on-green-2);font-size:17px;max-width:52ch;margin-top:20px}
+.close dl{display:grid;border-top:1px solid var(--green-line)}
+.close dl div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid var(--green-line);align-items:baseline}
+.close dt{font:500 11.5px/1.3 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-green-3)}
+.close dd{font:400 17px/1.4 var(--serif)}
+.foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:13.5px;line-height:1.55;color:var(--on-green-3);border-top:1px solid var(--green-line);margin-top:clamp(56px,7vw,88px);padding-top:24px}
+.foot p{max-width:72ch}
+.foot a{color:var(--on-green-2);text-decoration:none;white-space:nowrap}
+.foot a:hover{color:var(--on-green)}
+@media(max-width:860px){.close .grid{grid-template-columns:1fr}}
+@media(max-width:420px){.close dl div{grid-template-columns:1fr;gap:4px}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+@media(forced-colors:active){.bar nav a[aria-current=true]{text-decoration:underline}.mini .segs li,.vt a i{forced-color-adjust:none;background:CanvasText}}
+@media print{.bar,.skip,.stick,.mini,.cue,.lum,.prog,.jrail,.ch .yb{display:none!important}.open,.close{background:none!important;color:#000!important}.journey>.in,.cl{grid-template-columns:1fr}.js .ch,.js .st{opacity:1!important}.ch,.st{min-height:0;break-inside:avoid}a[href^=http]::after{content:" (" attr(href) ")";font-size:12px}}
+
+/* ---------- omurga çizimi 10: bel bölgesi detay ---------- */
+:root{
+ --sp-paper:var(--paper);
+ --sp-bone:light-dark(#f6f3eb,#13221e);--sp-bone-2:light-dark(#eceee7,#0f1c18);
+ --sp-ink:light-dark(#38504a,#a3bdb4);--sp-ink-2:light-dark(#95a8a0,#4b645c);
+ --sp-hatch:light-dark(#d2c5aa,#2d443c);
+ --sp-disc:light-dark(#dbeae4,#173431);--sp-lam:light-dark(#a1c0b4,#2f5a4f);--sp-nuc:light-dark(#f5fbf8,#24453d);
+ --sp-dura:light-dark(#f2e8e3,#2a2326);--sp-cord:light-dark(#e8d4ce,#463033);
+ --sp-nerve:light-dark(#dccdaa,#5a5139);--sp-lig:light-dark(#ede3c5,#36341f);--sp-lig-line:light-dark(#bba97f,#6a6142);
+ --sp-track:var(--line-2);--sp-accent:var(--accent);--sp-guide:light-dark(#7d968e,#5a776e);
+}
+.dhead{background:var(--green);color:var(--on-green);padding-block:clamp(48px,7vw,88px) clamp(36px,5vw,56px)}
+.dhead .eye{color:var(--on-green-3)}
+.dhead h1{font-size:clamp(34px,5vw,60px);font-weight:400;letter-spacing:-.03em;line-height:1.05}
+.dhead h1 em{font-style:italic;color:var(--on-green-2)}
+.dhead p.lead{color:var(--on-green-2);margin-top:16px;max-width:62ch}
+.dhead dl{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:28px;font:500 12px/1.4 var(--mono);letter-spacing:.06em;color:var(--on-green-3)}
+.dhead dt{display:inline;color:var(--on-green)}
+.dhead dd{display:inline;margin-left:6px}
+.spine{min-height:360px}
+.sp-wrap{position:absolute;inset:0}
+.spine .sp-wrap svg{position:absolute;left:0;top:0;right:auto;bottom:auto;overflow:visible}
+.sp-v{cursor:pointer}
+.sp-v .sp-bd,.sp-v .sp-sc,.sp-v .sp-an{transition:stroke .45s var(--ease),stroke-width .45s var(--ease)}
+.sp-v .sp-ov{transition:opacity .45s var(--ease),fill .45s}
+.sp-v .sp-ld{transition:stroke .45s,opacity .45s}
+.sp-v .sp-lp{transition:fill .45s,r .45s}
+.sp-v:hover .sp-ov{opacity:.07}
+.sp-v.is-done .sp-bd,.sp-v.is-done .sp-sc{stroke:var(--bone-on)}
+.sp-v.is-done .sp-ov{fill:var(--bone-on);opacity:.06}
+.sp-v.is-done .sp-lp{fill:var(--bone-on)}
+.sp-v.is-on .sp-bd,.sp-v.is-on .sp-sc{stroke:var(--accent);stroke-width:1.5}
+.sp-v.is-on .sp-an{stroke:var(--accent)}
+.sp-v.is-on .sp-ov{fill:var(--accent);opacity:.1}
+.sp-v.is-on .sp-ld{stroke:var(--accent);opacity:1;stroke-dasharray:none}
+.sp-v.is-on .sp-lp{fill:var(--accent);r:3px}
+.sp-lbls{position:absolute;inset:0;pointer-events:none}
+.sp-lbls li{position:absolute;left:0;top:0;display:flex;align-items:baseline;gap:8px;white-space:nowrap;transform:translateY(-50%);font:500 13.5px/1.2 var(--sans);color:var(--mute);opacity:.8;transition:color .4s,opacity .4s}
+.sp-lbls small{font:500 10.5px/1 var(--mono);letter-spacing:.08em;color:var(--ink-2);opacity:.6;min-width:3ch}
+.sp-lbls b{font:500 13.5px/1 var(--mono);font-variant-numeric:tabular-nums}
+.sp-lbls li.done{color:var(--ink-2);opacity:1}
+.sp-lbls li.done b{color:var(--bone-on)}
+.sp-lbls li.on{color:var(--accent);opacity:1}
+.sp-lbls li.on span{font-weight:600}
+.sp-lbls li.on small{color:var(--accent);opacity:1}
+.sp-lbls.slim span{display:none}
+.sp-tip{transition:none}
+@media(prefers-reduced-motion:reduce){.sp-v *{transition:none!important}}
+.dfoot{padding-block:48px;border-top:1px solid var(--line);font:400 13px/1.6 var(--mono);color:var(--mute)}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-talk" viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="11" rx="1.5"/><path d="M12 15v4M8 20h8M7.5 8h9M7.5 11h5"/></symbol>
+  <symbol id="i-member" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"/></symbol>
+  <symbol id="i-grant" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M9.2 13.2 7.5 21l4.5-2.6 4.5 2.6-1.7-7.8"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></symbol>
+  <symbol id="i-inst" viewBox="0 0 24 24"><path d="M3 9.5 12 4l9 5.5M5 9.5V19M19 9.5V19M9.5 19v-6M14.5 19v-6M3 19.5h18"/></symbol>
+  <symbol id="i-spine" viewBox="0 0 24 24"><rect x="7" y="3" width="8" height="4" rx="1.5"/><rect x="7.5" y="10" width="8" height="4" rx="1.5"/><rect x="7" y="17" width="8" height="4" rx="1.5"/><path d="M17 5h2M17.5 12h2M17 19h2"/></symbol>
+  <symbol id="i-vessel" viewBox="0 0 24 24"><path d="M4 20c3-3 3-6 6-8s6-2 8-6"/><path d="M10 12c1 2 3 3 5 3M14 8.5c-1-1.5-1-3 0-4.5"/><circle cx="18.5" cy="5.5" r="1.8"/></symbol>
+  <symbol id="i-child" viewBox="0 0 24 24"><circle cx="12" cy="6.5" r="3"/><path d="M12 9.5v6M8 12.5l4 1.5 4-1.5M9.5 21l2.5-5.5 2.5 5.5"/></symbol>
+  <symbol id="i-head" viewBox="0 0 24 24"><path d="M6 19v-3.2A7 7 0 1 1 18.5 11l1.5 3h-2v3a2 2 0 0 1-2 2h-2v2"/><path d="m11 7-1.5 3h3L11 13"/></symbol>
+  <symbol id="i-ar" viewBox="0 0 24 24"><path d="M3 9h18v5.5a3 3 0 0 1-3 3h-2.5L13 15h-2l-2.5 2.5H6a3 3 0 0 1-3-3z"/><path d="M7 12.5h2M15 12.5h2"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 9.5h5v5h-5zM9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v16H5.5A1.5 1.5 0 0 1 4 18.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v16h5.5a1.5 1.5 0 0 0 1.5-1.5z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M8 16 16 8M9 8h7v7"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5M12 8h.01"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+ </defs>
+</svg>
+<header class="dhead">
+ <div class="in">
+  <p class="eye">Omurga çizimi 10 · demo</p>
+  <h1>Bel bölgesi <em>detay</em></h1>
+  <p class="lead">T10'dan sakruma dokuz düzey, yandan orta hat kesiti. Kesit yüzeyleri taralı; pedikül ve faset gibi düzlem ötesi yapılar ince çizgiyle. Aşağı kaydırın: omurilik çizgisi her bölümde bir omur ilerler, o düzeyin sinir kökü yanar.</p>
+  <dl><div><dt>Dosya</dt><dd>spine.svg</dd></div><div><dt>Düzeyler</dt><dd>T10 · T11 · T12 · L1–L5 · S1</dd></div><div><dt>Yerleşim</dt><dd>09-hikaye-final, Yolculuk</dd></div></dl>
+ </div>
+</header>
+<main>
+<section class="band journey" id="yolculuk">
+ <div class="in">
+  <div class="stick" aria-hidden="true">
+   <div class="yrbox">
+    <div class="yr" id="yr">2009</div>
+    <div class="yrmeta"><div class="k" id="yrk">01 / 09</div><div class="t" id="yrt"></div></div>
+   </div>
+   <div class="spine" id="spine"><div class="sp-wrap" id="spwrap"><svg xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMinYMid meet" id="spsvg" viewBox="-87 -40 191 463" class="sp" role="img" aria-labelledby="sp-title">
+<title id="sp-title">Torakolomber ve lomber omurga, yandan orta hat kesiti: T10'dan sakruma dokuz düzey</title>
+<!-- Omurga çizimi 10 · Bel bölgesi detay. Teknik çizim: kesit yüzeyleri taralı, düzlem ötesi yapılar ince çizgili.
+     Her omur bir <g class="sp-v" data-index="0..8">; omurilik ayrı bir path (#sp-cord, pathLength=1000).
+     data-stop: omurun omurilik üzerindeki konumu (0–1000). data-anchor: etiket çizgisinin ucu (viewBox birimi).
+     Renkler CSS değişkenleriyle değişir (sp-ink, sp-bone, sp-accent vb., iki tire önekiyle); değişken yoksa yedek renkler kullanılır. -->
+<defs>
+<style>
+.sp-bd{fill:var(--sp-bone,#f5f2ea);stroke:var(--sp-ink,#3b524c);stroke-width:1.15;stroke-linejoin:round}
+.sp-sp{fill:url(#sp-hatch);stroke:var(--sp-ink,#3b524c);stroke-width:.45;stroke-opacity:.55}
+.sp-sc{fill:url(#sp-hatch2);stroke:var(--sp-ink,#3b524c);stroke-width:1.05;stroke-linejoin:round}
+.sp-fr{fill:var(--sp-bone-2,#ebede6);stroke:var(--sp-ink-2,#8fa29b);stroke-width:.8;stroke-linejoin:round}
+.sp-dash{fill:none;stroke-dasharray:3 2.5}
+.sp-fl{fill:none;stroke:var(--sp-ink-2,#8fa29b);stroke-width:.6}
+.sp-cf{fill:none;stroke:var(--sp-ink-2,#8fa29b);stroke-width:.8;stroke-dasharray:2.4 1.8}
+.sp-bv{fill:none;stroke:var(--sp-ink,#3b524c);stroke-width:.8}
+.sp-rg{fill:none;stroke:var(--sp-ink,#3b524c);stroke-width:.7;stroke-dasharray:4 2}
+.sp-an{fill:var(--sp-disc,#dceae4);stroke:var(--sp-ink,#3b524c);stroke-width:.9}
+.sp-lm{fill:none;stroke:var(--sp-lam,#9dbdb1);stroke-width:.55}
+.sp-nu{fill:var(--sp-nuc,#f4faf7);stroke:var(--sp-lam,#9dbdb1);stroke-width:.55}
+.sp-nv{fill:none;stroke:var(--sp-nerve,#d9c9a8);stroke-width:3;stroke-linecap:round}
+.sp-nv,.sp-root{stroke-width:2.6}
+.sp-root{fill:none;stroke:var(--sp-accent,#c0313c);stroke-width:3;stroke-linecap:butt;stroke-dasharray:1 1;stroke-dashoffset:1}
+.sp-drg{fill:var(--sp-nerve,#d9c9a8);stroke:var(--sp-ink-2,#8fa29b);stroke-width:.5}
+.sp-mk{fill:none;stroke:var(--sp-ink,#3b524c);stroke-width:.6;opacity:.7}
+.sp-ov{fill:var(--sp-accent,#c0313c);opacity:0;pointer-events:none}
+.sp-lg{fill:none;stroke:var(--sp-lig-line,#b9a77e);stroke-width:1;stroke-linecap:round}
+.sp-lf{fill:var(--sp-lig,#eadfbe);stroke:var(--sp-lig-line,#b9a77e);stroke-width:.6}
+.sp-is{fill:none;stroke:var(--sp-lig-line,#b9a77e);stroke-width:.5;opacity:.8}
+.sp-du-o{fill:none;stroke:var(--sp-ink-2,#8fa29b);stroke-width:11.4}
+.sp-du{fill:none;stroke:var(--sp-dura,#f1e7e2);stroke-width:10}
+.sp-du-oc{fill:var(--sp-ink-2,#8fa29b)}.sp-du-c{fill:var(--sp-dura,#f1e7e2)}
+.sp-brk{fill:none;stroke:var(--sp-ink,#3b524c);stroke-width:.9}
+.sp-cd{fill:var(--sp-cord,#e6d2cc);stroke:var(--sp-ink-2,#8fa29b);stroke-width:.6}
+.sp-ce{fill:none;stroke:var(--sp-ink-2,#8fa29b);stroke-width:.55}
+.sp-track{fill:none;stroke:var(--sp-track,#cfd6d0);stroke-width:3;stroke-linecap:round}
+.sp-cord{fill:none;stroke:var(--sp-accent,#c0313c);stroke-width:3;stroke-linecap:round;stroke-dasharray:1000 1002;stroke-dashoffset:1000}
+.sp-tip{fill:var(--sp-accent,#c0313c);stroke:var(--sp-paper,#fff);stroke-width:1.5}
+.sp-axis{fill:none;stroke:var(--sp-guide,#6f8a82);stroke-width:.6;stroke-dasharray:10 3 1.5 3;opacity:.7}
+.sp-ru{fill:none;stroke:var(--sp-guide,#6f8a82);stroke-width:.7}
+.sp-ex{fill:none;stroke:var(--sp-guide,#6f8a82);stroke-width:.45;stroke-dasharray:1.5 2.5;opacity:.6}
+.sp-ld{fill:none;stroke:var(--sp-guide,#6f8a82);stroke-width:.6;stroke-dasharray:2 2.5;opacity:.75}
+.sp-lp{fill:var(--sp-guide,#6f8a82)}
+.sp-crop{fill:none;stroke:var(--sp-guide,#6f8a82);stroke-width:.7;opacity:.6}
+.sp-hl{fill:var(--sp-hatch,#cbbd9f)}
+.sp-hb{fill:var(--sp-bone,#f5f2ea)}
+</style>
+<pattern id="sp-hatch" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect class="sp-hb" width="3.6" height="3.6"/><rect class="sp-hl" width=".55" height="3.6"/></pattern>
+<pattern id="sp-hatch2" width="2.8" height="2.8" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)"><rect class="sp-hb" width="2.8" height="2.8"/><rect class="sp-hl" width=".55" height="2.8"/></pattern>
+</defs>
+<path class="sp-crop" d="M-85 -28V-38H-75M102 -28V-38H92M-85 411V421H-75M102 411V421H92"/>
+<g class="sp-guides"><path class="sp-ru" d="M-78.9 0V300"/><path class="sp-ru" d="M-82.9 0H-74.9"/><path class="sp-ex" d="M-71.9 0H-24.3"/><path class="sp-ru" d="M-82.9 31.1H-74.9"/><path class="sp-ex" d="M-71.9 31.1H-31.7"/><path class="sp-ru" d="M-82.9 63.8H-74.9"/><path class="sp-ex" d="M-71.9 63.8H-40.4"/><path class="sp-ru" d="M-82.9 99.1H-74.9"/><path class="sp-ex" d="M-71.9 99.1H-49.3"/><path class="sp-ru" d="M-82.9 137.7H-74.9"/><path class="sp-ex" d="M-71.9 137.7H-56.7"/><path class="sp-ru" d="M-82.9 179.1H-74.9"/><path class="sp-ex" d="M-71.9 179.1H-59.5"/><path class="sp-ru" d="M-82.9 222.3H-74.9"/><path class="sp-ex" d="M-71.9 222.3H-55.5"/><path class="sp-ru" d="M-82.9 265.2H-74.9"/><path class="sp-ex" d="M-71.9 265.2H-42.6"/><path class="sp-ru" d="M-82.9 300H-74.9"/><path class="sp-ex" d="M-71.9 300H-14.5"/><path class="sp-ru" d="M-80.9 15.5H-76.9"/><path class="sp-ru" d="M-80.9 47.4H-76.9"/><path class="sp-ru" d="M-80.9 81.4H-76.9"/><path class="sp-ru" d="M-80.9 118.4H-76.9"/><path class="sp-ru" d="M-80.9 158.4H-76.9"/><path class="sp-ru" d="M-80.9 200.7H-76.9"/><path class="sp-ru" d="M-80.9 243.7H-76.9"/><path class="sp-ru" d="M-80.9 282.6H-76.9"/></g>
+<g class="sp-v" id="sp-t10" data-index="0" data-stop="70.6" data-anchor="103.8,2.1" data-level="T10"><g transform="translate(0 0) rotate(11) scale(0.8)"><path class="sp-fr" d="M36 -14Q42 -22 52 -20Q57 -17 53 -12Q46 -8 38 -8Z"/><path class="sp-fr" d="M25 -15C30 -16 34 -17 37 -18L37 -26Q38 -31 42 -31Q46 -30 46 -26L47 -16L50 -6L51 14Q50 25 45 27Q41 27 41 22L40 13C38 6 36 2 34 -1C31 -2 28 -2 25 -2Z"/><path class="sp-fl" d="M38 -17L37.5 -6M47 -16L49 -6"/></g><g class="sp-disc"><path class="sp-an" d="M-22.2 9.5Q-2.4 12.1 17 17.2Q19.1 19.7 16.8 22Q-3.7 18.6 -23.7 12.7Q-25.7 9.9 -22.2 9.5Z"/><path class="sp-lm" d="M-18.4 10.7Q-2.5 12.7 13 16.8Q14.7 18.8 12.8 20.7Q-3.6 18 -19.5 13.2Q-21.1 11 -18.4 10.7Z"/><path class="sp-lm" d="M-14.9 11.7Q-2.6 13.3 9.4 16.5Q10.7 18 9.3 19.5Q-3.5 17.4 -15.8 13.7Q-17.1 11.9 -14.9 11.7Z"/><ellipse class="sp-nu" cx="0.2" cy="16" rx="6.9" ry="1.7" transform="rotate(12 0.2 16)"/></g><g transform="translate(0 0) rotate(11) scale(0.8)"><path class="sp-bd" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z"/><path class="sp-sp" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z" transform="scale(0.84 0.8705882352941177)"/><circle class="sp-cf" cx="19" cy="-12" r="4.6"/><path class="sp-bv" d="M25 -3.5Q21 0 25 3.5"/><path class="sp-sc" d="M44 -13C48 -16 53 -16 57 -13L77 9Q81 15 78 19Q74 23 69 19L53 12C50 13 48 15 46 15C44 6 43 -2 44 -13Z"/><path class="sp-ov" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z M44 -13C48 -16 53 -16 57 -13L77 9Q81 15 78 19Q74 23 69 19L53 12C50 13 48 15 46 15C44 6 43 -2 44 -13Z"/><path class="sp-mk" d="M-4 0H4M0 -4V4"/></g><path class="sp-ld" d="M52.5 2.1L97.8 2.1"/><circle class="sp-lp" cx="100.8" cy="2.1" r="2"/></g>
+<g class="sp-v" id="sp-t11" data-index="1" data-stop="167.2" data-anchor="103.8,35" data-level="T11"><g transform="translate(-6.6 31.1) rotate(13) scale(0.83)"><path class="sp-fr" d="M36 -14Q42 -22 52 -20Q57 -17 53 -12Q46 -8 38 -8Z"/><path class="sp-fr" d="M25 -15C30 -16 34 -17 37 -18L37 -26Q38 -31 42 -31Q46 -30 46 -26L47 -16L50 -6L51 14Q50 25 45 27Q41 27 41 22L40 13C38 6 36 2 34 -1C31 -2 28 -2 25 -2Z"/><path class="sp-fl" d="M38 -17L37.5 -6M47 -16L49 -6"/></g><g class="sp-disc"><path class="sp-an" d="M-30 40.2Q-9.5 43.5 10.4 49.5Q12.6 51.9 10.4 54.3Q-11.2 50.7 -32 44.5Q-33.7 41.1 -30 40.2Z"/><path class="sp-lm" d="M-26.1 41.6Q-9.7 44.3 6.3 49Q8 51 6.2 52.8Q-11 50 -27.7 45Q-29.1 42.3 -26.1 41.6Z"/><path class="sp-lm" d="M-22.5 42.8Q-9.8 44.9 2.5 48.6Q3.9 50.1 2.5 51.6Q-10.8 49.4 -23.8 45.5Q-24.8 43.4 -22.5 42.8Z"/><ellipse class="sp-nu" cx="-7" cy="47.9" rx="7.2" ry="1.9" transform="rotate(13 -7 47.9)"/></g><g transform="translate(-6.6 31.1) rotate(13) scale(0.83)"><path class="sp-bd" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z"/><path class="sp-sp" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z" transform="scale(0.84 0.8705882352941177)"/><circle class="sp-cf" cx="18" cy="-8" r="4.6"/><path class="sp-bv" d="M25 -3.5Q21 0 25 3.5"/><path class="sp-sc" d="M44 -13C48 -16 53 -16 57 -13L77 9Q81 15 78 19Q74 23 69 19L53 12C50 13 48 15 46 15C44 6 43 -2 44 -13Z"/><path class="sp-ov" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z M44 -13C48 -16 53 -16 57 -13L77 9Q81 15 78 19Q74 23 69 19L53 12C50 13 48 15 46 15C44 6 43 -2 44 -13Z"/><path class="sp-mk" d="M-4 0H4M0 -4V4"/></g><path class="sp-ld" d="M47.6 35L97.8 35"/><circle class="sp-lp" cx="100.8" cy="35" r="2"/></g>
+<g class="sp-v" id="sp-t12" data-index="2" data-stop="266.5" data-anchor="103.8,81.9" data-level="T12"><g transform="translate(-14.2 63.8) rotate(13) scale(0.87)"><path class="sp-fr" d="M36 -14Q42 -22 52 -20Q57 -17 53 -12Q46 -8 38 -8Z"/><path class="sp-fr" d="M25 -15C30 -16 34 -17 37 -18L37 -26Q38 -31 42 -31Q46 -30 46 -26L47 -16L50 -6L51 14Q50 25 45 27Q41 27 41 22L40 13C38 6 36 2 34 -1C31 -2 28 -2 25 -2Z"/><path class="sp-fl" d="M38 -17L37.5 -6M47 -16L49 -6"/></g><g class="sp-disc"><path class="sp-an" d="M-38.7 73.3Q-17.2 76.9 3.7 83.1Q5.9 85.7 3.6 88.2Q-19 85.3 -41 79.5Q-42.7 75.4 -38.7 73.3Z"/><path class="sp-lm" d="M-34.6 74.9Q-17.4 77.7 -0.7 82.7Q1.1 84.8 -0.7 86.8Q-18.8 84.4 -36.4 79.8Q-37.8 76.5 -34.6 74.9Z"/><path class="sp-lm" d="M-30.9 76.3Q-17.5 78.4 -4.6 82.3Q-3.2 83.9 -4.6 85.5Q-18.6 83.7 -32.3 80.1Q-33.3 77.5 -30.9 76.3Z"/><ellipse class="sp-nu" cx="-14.6" cy="81.8" rx="7.6" ry="2.2" transform="rotate(12 -14.6 81.8)"/></g><g transform="translate(-14.2 63.8) rotate(13) scale(0.87)"><path class="sp-bd" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z"/><path class="sp-sp" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z" transform="scale(0.84 0.8705882352941177)"/><circle class="sp-cf" cx="17" cy="-6" r="4.6"/><path class="sp-bv" d="M25 -3.5Q21 0 25 3.5"/><path class="sp-sc" d="M44 -13C48 -16 54 -15 60 -13L78 -6Q84 -3 84 4Q83 11 76 11L60 10C55 10 51 13 48 16L46 16C44 7 43 -1 44 -13Z"/><path class="sp-ov" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z M44 -13C48 -16 54 -15 60 -13L78 -6Q84 -3 84 4Q83 11 76 11L60 10C55 10 51 13 48 16L46 16C44 7 43 -1 44 -13Z"/><path class="sp-mk" d="M-4 0H4M0 -4V4"/></g><path class="sp-ld" d="M60.6 81.9L97.8 81.9"/><circle class="sp-lp" cx="100.8" cy="81.9" r="2"/></g>
+<g class="sp-v" id="sp-l1" data-index="3" data-stop="369.9" data-anchor="103.8,113.8" data-level="L1"><g transform="translate(-21.7 99.1) rotate(11) scale(0.91)"><ellipse class="sp-fr" cx="41" cy="-8" rx="9.5" ry="4.6"/><path class="sp-fr" d="M25 -15C30 -16 34 -16 37 -17L38 -24Q39 -31 44 -31Q48 -30 48 -25L49 -16L52 -8L53 14Q51 28 46 29Q42 29 42 23L41 14C39 7 37 2 35 -1C32 -2 28 -2 25 -2Z"/><path class="sp-fl" d="M38 -17L37.5 -6M47 -16L49 -6"/></g><g class="sp-disc"><path class="sp-an" d="M-46.9 109.9Q-24.3 112.8 -2.3 118.6Q0 121.3 -2.1 124.1Q-25.9 123.1 -49.3 119.1Q-51 113.8 -46.9 109.9Z"/><path class="sp-lm" d="M-42.6 111.5Q-24.5 113.8 -6.8 118.4Q-5 120.6 -6.7 122.8Q-25.7 122.1 -44.5 118.9Q-45.9 114.6 -42.6 111.5Z"/><path class="sp-lm" d="M-38.7 112.9Q-24.6 114.8 -11 118.3Q-9.5 120 -10.8 121.7Q-25.6 121.1 -40.1 118.7Q-41.2 115.3 -38.7 112.9Z"/><ellipse class="sp-nu" cx="-21.5" cy="118.5" rx="7.9" ry="2.7" transform="rotate(8.5 -21.5 118.5)"/></g><g transform="translate(-21.7 99.1) rotate(11) scale(0.91)"><path class="sp-bd" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z"/><path class="sp-sp" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z" transform="scale(0.84 0.8705882352941177)"/><path class="sp-bv" d="M25 -3.5Q21 0 25 3.5"/><path class="sp-sc" d="M44 -12C48 -15 54 -15 60 -14L82 -14Q90 -14 90 -6L90 4Q90 10 83 10L62 10C56 10 52 12 49 16L46 16C44 8 43 0 44 -12Z"/><path class="sp-ov" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z M44 -12C48 -15 54 -15 60 -14L82 -14Q90 -14 90 -6L90 4Q90 10 83 10L62 10C56 10 52 12 49 16L46 16C44 8 43 0 44 -12Z"/><path class="sp-mk" d="M-4 0H4M0 -4V4"/></g><path class="sp-ld" d="M62.9 113.8L97.8 113.8"/><circle class="sp-lp" cx="100.8" cy="113.8" r="2"/></g>
+<g class="sp-v" id="sp-l2" data-index="4" data-stop="477.1" data-anchor="103.8,145.7" data-level="L2"><g transform="translate(-27.4 137.7) rotate(6) scale(0.95)"><ellipse class="sp-fr" cx="41" cy="-8" rx="9.5" ry="4.6"/><path class="sp-fr" d="M25 -15C30 -16 34 -16 37 -17L38 -24Q39 -31 44 -31Q48 -30 48 -25L49 -16L52 -8L53 14Q51 28 46 29Q42 29 42 23L41 14C39 7 37 2 35 -1C32 -2 28 -2 25 -2Z"/><path class="sp-fl" d="M38 -17L37.5 -6M47 -16L49 -6"/></g><g class="sp-disc"><path class="sp-an" d="M-52.7 151.2Q-28.9 152.2 -5.5 156.2Q-3 158.9 -5 162Q-29.4 164 -54 162.8Q-56.3 156.7 -52.7 151.2Z"/><path class="sp-lm" d="M-48 152.6Q-29 153.4 -10.2 156.6Q-8.3 158.7 -9.8 161.2Q-29.4 162.8 -49 161.9Q-50.9 157 -48 152.6Z"/><path class="sp-lm" d="M-43.8 153.8Q-29.1 154.4 -14.5 156.9Q-13 158.6 -14.2 160.5Q-29.4 161.7 -44.6 161Q-46 157.2 -43.8 153.8Z"/><ellipse class="sp-nu" cx="-25.4" cy="158.2" rx="8.2" ry="3.1" transform="rotate(2.5 -25.4 158.2)"/></g><g transform="translate(-27.4 137.7) rotate(6) scale(0.95)"><path class="sp-bd" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z"/><path class="sp-sp" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z" transform="scale(0.84 0.8705882352941177)"/><path class="sp-bv" d="M25 -3.5Q21 0 25 3.5"/><path class="sp-sc" d="M44 -12C48 -15 54 -15 60 -14L82 -14Q90 -14 90 -6L90 4Q90 10 83 10L62 10C56 10 52 12 49 16L46 16C44 8 43 0 44 -12Z"/><path class="sp-ov" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z M44 -12C48 -15 54 -15 60 -14L82 -14Q90 -14 90 -6L90 4Q90 10 83 10L62 10C56 10 52 12 49 16L46 16C44 8 43 0 44 -12Z"/><path class="sp-mk" d="M-4 0H4M0 -4V4"/></g><path class="sp-ld" d="M61.7 145.7L97.8 145.7"/><circle class="sp-lp" cx="100.8" cy="145.7" r="2"/></g>
+<g class="sp-v" id="sp-l3" data-index="5" data-stop="587.4" data-anchor="103.8,176.5" data-level="L3"><g transform="translate(-29.2 179.1) rotate(-1) scale(0.98)"><ellipse class="sp-fr" cx="41" cy="-8" rx="9.5" ry="4.6"/><path class="sp-fr" d="M25 -15C30 -16 34 -16 37 -17L38 -24Q39 -31 44 -31Q48 -30 48 -25L49 -16L52 -8L53 14Q51 28 46 29Q42 29 42 23L41 14C39 7 37 2 35 -1C32 -2 28 -2 25 -2Z"/><path class="sp-fl" d="M38 -17L37.5 -6M47 -16L49 -6"/></g><g class="sp-disc"><path class="sp-an" d="M-53.4 196.1Q-28.9 194.1 -4.4 195.3Q-1.7 197.9 -3.3 201.2Q-27.6 207.1 -52.5 209.9Q-56 203.2 -53.4 196.1Z"/><path class="sp-lm" d="M-48.4 197Q-28.8 195.4 -9.2 196.4Q-7 198.4 -8.3 201.1Q-27.8 205.8 -47.7 208.1Q-50.4 202.7 -48.4 197Z"/><path class="sp-lm" d="M-43.9 197.9Q-28.7 196.6 -13.5 197.3Q-11.8 198.9 -12.8 201Q-27.9 204.7 -43.4 206.4Q-45.5 202.2 -43.9 197.9Z"/><ellipse class="sp-nu" cx="-24.5" cy="200.3" rx="8.4" ry="3.4" transform="rotate(-5.5 -24.5 200.3)"/></g><g transform="translate(-29.2 179.1) rotate(-1) scale(0.98)"><path class="sp-bd" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z"/><path class="sp-sp" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z" transform="scale(0.84 0.8705882352941177)"/><path class="sp-bv" d="M25 -3.5Q21 0 25 3.5"/><path class="sp-sc" d="M44 -12C48 -15 54 -15 60 -14L82 -14Q90 -14 90 -6L90 4Q90 10 83 10L62 10C56 10 52 12 49 16L46 16C44 8 43 0 44 -12Z"/><path class="sp-ov" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z M44 -12C48 -15 54 -15 60 -14L82 -14Q90 -14 90 -6L90 4Q90 10 83 10L62 10C56 10 52 12 49 16L46 16C44 8 43 0 44 -12Z"/><path class="sp-mk" d="M-4 0H4M0 -4V4"/></g><path class="sp-ld" d="M63 176.5L97.8 176.5"/><circle class="sp-lp" cx="100.8" cy="176.5" r="2"/></g>
+<g class="sp-v" id="sp-l4" data-index="6" data-stop="699.9" data-anchor="103.8,205.7" data-level="L4"><g transform="translate(-25 222.3) rotate(-10) scale(1)"><ellipse class="sp-fr" cx="41" cy="-8" rx="9.5" ry="4.6"/><path class="sp-fr" d="M25 -15C30 -16 34 -16 37 -17L38 -24Q39 -31 44 -31Q48 -30 48 -25L49 -16L52 -8L53 14Q51 28 46 29Q42 29 42 23L41 14C39 7 37 2 35 -1C32 -2 28 -2 25 -2Z"/><path class="sp-fl" d="M38 -17L37.5 -6M47 -16L49 -6"/></g><g class="sp-disc"><path class="sp-an" d="M-46.6 243.4Q-22.3 237.5 2.6 234.7Q5.5 237.1 4.2 240.6Q-18.8 250.7 -42.8 257.7Q-47.6 251.3 -46.6 243.4Z"/><path class="sp-lm" d="M-41.4 243.5Q-22 238.8 -2.1 236.6Q0.3 238.5 -0.8 241.3Q-19.1 249.4 -38.4 255Q-42.2 249.9 -41.4 243.5Z"/><path class="sp-lm" d="M-36.8 243.7Q-21.7 240 -6.2 238.3Q-4.4 239.8 -5.3 242Q-19.5 248.2 -34.4 252.6Q-37.4 248.6 -36.8 243.7Z"/><ellipse class="sp-nu" cx="-16.8" cy="243.1" rx="8.5" ry="3.6" transform="rotate(-15 -16.8 243.1)"/></g><g transform="translate(-25 222.3) rotate(-10) scale(1)"><path class="sp-bd" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z"/><path class="sp-sp" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z" transform="scale(0.84 0.8705882352941177)"/><path class="sp-bv" d="M25 -3.5Q21 0 25 3.5"/><path class="sp-sc" d="M44 -12C48 -15 54 -15 60 -14L82 -14Q90 -14 90 -6L90 4Q90 10 83 10L62 10C56 10 52 12 49 16L46 16C44 8 43 0 44 -12Z"/><path class="sp-ov" d="M-20.5 -17Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 17Q-25 17 -25 12.5Q-21.8 0 -25 -12.5Q-25 -17 -20.5 -17Z M44 -12C48 -15 54 -15 60 -14L82 -14Q90 -14 90 -6L90 4Q90 10 83 10L62 10C56 10 52 12 49 16L46 16C44 8 43 0 44 -12Z"/><path class="sp-mk" d="M-4 0H4M0 -4V4"/></g><path class="sp-ld" d="M67.5 205.7L97.8 205.7"/><circle class="sp-lp" cx="100.8" cy="205.7" r="2"/></g>
+<g class="sp-v" id="sp-l5" data-index="7" data-stop="813.1" data-anchor="103.8,233.4" data-level="L5"><g transform="translate(-13.5 265.2) rotate(-20) scale(1)"><ellipse class="sp-fr" cx="41" cy="-8" rx="9.5" ry="4.6"/><path class="sp-fr" d="M25 -15C30 -16 34 -16 37 -17L38 -24Q39 -31 44 -31Q48 -30 48 -25L49 -16L52 -8L53 14Q51 28 46 29Q42 29 42 23L41 14C39 7 37 2 35 -1C32 -2 28 -2 25 -2Z"/><path class="sp-fl" d="M38 -17L37.5 -6M47 -16L49 -6"/></g><g transform="translate(-13.5 265.2) rotate(-20) scale(1)"><path class="sp-bd" d="M-20.5 -18.5Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 18.5Q-25 18.5 -25 14Q-21.8 0 -25 -14Q-25 -18.5 -20.5 -18.5Z"/><path class="sp-sp" d="M-20.5 -18.5Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 18.5Q-25 18.5 -25 14Q-21.8 0 -25 -14Q-25 -18.5 -20.5 -18.5Z" transform="scale(0.84 0.8705882352941177)"/><path class="sp-bv" d="M25 -3.5Q21 0 25 3.5"/><path class="sp-sc" d="M44 -12C48 -15 54 -15 60 -14L82 -14Q90 -14 90 -6L90 4Q90 10 83 10L62 10C56 10 52 12 49 16L46 16C44 8 43 0 44 -12Z"/><path class="sp-ov" d="M-20.5 -18.5Q0 -15.4 20.5 -17Q25 -17 25 -12.5Q23.6 0 25 12.5Q25 17 20.5 17Q0 15.4 -20.5 18.5Q-25 18.5 -25 14Q-21.8 0 -25 -14Q-25 -18.5 -20.5 -18.5Z M44 -12C48 -15 54 -15 60 -14L82 -14Q90 -14 90 -6L90 4Q90 10 83 10L62 10C56 10 52 12 49 16L46 16C44 8 43 0 44 -12Z"/><path class="sp-mk" d="M-4 0H4M0 -4V4"/></g><path class="sp-ld" d="M74.7 233.4L97.8 233.4"/><circle class="sp-lp" cx="100.8" cy="233.4" r="2"/></g>
+<g class="sp-v sp-sacrum" id="sp-s" data-index="8" data-stop="1000" data-anchor="103.8,257.9" data-level="S1-S5"><g transform="translate(7.8 300) rotate(-44) scale(1)"><path class="sp-fr sp-dash" d="M-6 -10C6 -16 22 -12 26 0C30 12 24 26 14 34C6 40 -6 38 -10 28C-14 18 -16 0 -6 -10Z"/><path class="sp-fr" d="M25 -15C30 -16 34 -16 37 -17L38 -24Q39 -31 44 -31Q48 -30 48 -25L49 -14"/></g><g class="sp-disc"><path class="sp-an" d="M-30.7 291.1Q-8.2 279.6 15.8 272.6Q13.7 273.4 15.3 271.8Q-1.5 290.4 -20.6 306.6Q-28.2 300.5 -30.7 291.1Z"/><path class="sp-lm" d="M-25.5 290Q-7.6 280.8 11.6 275.2Q10 275.8 11.3 274.6Q-2.2 289.4 -17.5 302.4Q-23.5 297.5 -25.5 290Z"/><path class="sp-lm" d="M-20.9 289Q-7 281.9 7.9 277.5Q6.6 278 7.6 277Q-2.9 288.5 -14.7 298.6Q-19.4 294.8 -20.9 289Z"/><ellipse class="sp-nu" cx="-1.7" cy="283.4" rx="8.5" ry="3.3" transform="rotate(-32 -1.7 283.4)"/></g><g transform="translate(7.8 300) rotate(-44) scale(1)"><path class="sp-bd" d="M-20.5 -15Q0 -13.4 20.5 -15Q25 -15 25 -11C24.8 -7.2 25.2 3.8 24 12C22.8 20.2 20.5 29.7 18 38C15.5 46.3 12.3 54.7 9 62C5.7 69.3 1.5 76.2 -2 82C-5.5 87.8 -9.3 93 -12 97C-14.7 101 -17 104.5 -18 106Q-24 112 -30 104C-30.7 102 -33.8 96.7 -34 92C-34.2 87.3 -32.2 82 -31 76C-29.8 70 -28 63 -27 56C-26 49 -25.3 41.7 -25 34C-24.7 26.3 -25 17.5 -25 10C-25 2.5 -25 -7.5 -25 -11Q-25 -15 -20.5 -15Z"/><path class="sp-sp" d="M-20.5 -15Q0 -13.4 20.5 -15Q25 -15 25 -11C24.8 -7.2 25.2 3.8 24 12C22.8 20.2 20.5 29.7 18 38C15.5 46.3 12.3 54.7 9 62C5.7 69.3 1.5 76.2 -2 82C-5.5 87.8 -9.3 93 -12 97C-14.7 101 -17 104.5 -18 106Q-24 112 -30 104C-30.7 102 -33.8 96.7 -34 92C-34.2 87.3 -32.2 82 -31 76C-29.8 70 -28 63 -27 56C-26 49 -25.3 41.7 -25 34C-24.7 26.3 -25 17.5 -25 10C-25 2.5 -25 -7.5 -25 -11Q-25 -15 -20.5 -15Z" transform="translate(-1.5 1.5) scale(.9)"/><path class="sp-rg" d="M-25.5 12Q-0.7 15.3 24.2 13.5M-25.7 36Q-3.5 39.3 18.7 37.5M-27.9 58Q-8.6 61.3 10.7 59.5M-32.1 79Q-16.1 82.3 -0.1 80.5"/><path class="sp-sc" d="M44 -12C50 -15 55 -12 56 -5Q58 3 53 9Q56 16 50 24Q49 32 44 38Q42 46 34 52Q30 60 24 66L14 80L8 88C6 89 4 90 2 89C8 84 12 80 15 76C20 68 24 62 27 56C32 46 36 36 38 26C40 16 42 6 44 -12Z"/><rect class="sp-bd" x="-31" y="111.6" width="10" height="6.8" rx="2.6" transform="rotate(-8 -26 115)"/><rect class="sp-bd" x="-28" y="119.6" width="8" height="5.8" rx="2.6" transform="rotate(-24 -24 123)"/><rect class="sp-bd" x="-23.5" y="126.6" width="6" height="4.8" rx="2.6" transform="rotate(-40 -20.5 130)"/><path class="sp-ov" d="M-20.5 -15Q0 -13.4 20.5 -15Q25 -15 25 -11C24.8 -7.2 25.2 3.8 24 12C22.8 20.2 20.5 29.7 18 38C15.5 46.3 12.3 54.7 9 62C5.7 69.3 1.5 76.2 -2 82C-5.5 87.8 -9.3 93 -12 97C-14.7 101 -17 104.5 -18 106Q-24 112 -30 104C-30.7 102 -33.8 96.7 -34 92C-34.2 87.3 -32.2 82 -31 76C-29.8 70 -28 63 -27 56C-26 49 -25.3 41.7 -25 34C-24.7 26.3 -25 17.5 -25 10C-25 2.5 -25 -7.5 -25 -11Q-25 -15 -20.5 -15Z M44 -12C50 -15 55 -12 56 -5Q58 3 53 9Q56 16 50 24Q49 32 44 38Q42 46 34 52Q30 60 24 66L14 80L8 88C6 89 4 90 2 89C8 84 12 80 15 76C20 68 24 62 27 56C32 46 36 36 38 26C40 16 42 6 44 -12Z"/><path class="sp-mk" d="M-4 0H4M0 -4V4"/></g><path class="sp-ld" d="M49.6 257.9L97.8 257.9"/><circle class="sp-lp" cx="100.8" cy="257.9" r="2"/></g>
+<g class="sp-roots"><g data-index="0" transform="translate(0 0) rotate(11) scale(0.8)"><path class="sp-nv" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29"/><path class="sp-root" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29" pathLength="1"/><ellipse class="sp-drg" cx="26.6" cy="15.6" rx="3.2" ry="2.2" transform="rotate(-58 26.6 15.6)"/></g><g data-index="1" transform="translate(-6.6 31.1) rotate(13) scale(0.83)"><path class="sp-nv" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29"/><path class="sp-root" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29" pathLength="1"/><ellipse class="sp-drg" cx="26.6" cy="15.6" rx="3.2" ry="2.2" transform="rotate(-58 26.6 15.6)"/></g><g data-index="2" transform="translate(-14.2 63.8) rotate(13) scale(0.87)"><path class="sp-nv" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29"/><path class="sp-root" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29" pathLength="1"/><ellipse class="sp-drg" cx="26.6" cy="15.6" rx="3.2" ry="2.2" transform="rotate(-58 26.6 15.6)"/></g><g data-index="3" transform="translate(-21.7 99.1) rotate(11) scale(0.91)"><path class="sp-nv" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29"/><path class="sp-root" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29" pathLength="1"/><ellipse class="sp-drg" cx="26.6" cy="15.6" rx="3.2" ry="2.2" transform="rotate(-58 26.6 15.6)"/></g><g data-index="4" transform="translate(-27.4 137.7) rotate(6) scale(0.95)"><path class="sp-nv" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29"/><path class="sp-root" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29" pathLength="1"/><ellipse class="sp-drg" cx="26.6" cy="15.6" rx="3.2" ry="2.2" transform="rotate(-58 26.6 15.6)"/></g><g data-index="5" transform="translate(-29.2 179.1) rotate(-1) scale(0.98)"><path class="sp-nv" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29"/><path class="sp-root" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29" pathLength="1"/><ellipse class="sp-drg" cx="26.6" cy="15.6" rx="3.2" ry="2.2" transform="rotate(-58 26.6 15.6)"/></g><g data-index="6" transform="translate(-25 222.3) rotate(-10) scale(1)"><path class="sp-nv" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29"/><path class="sp-root" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29" pathLength="1"/><ellipse class="sp-drg" cx="26.6" cy="15.6" rx="3.2" ry="2.2" transform="rotate(-58 26.6 15.6)"/></g><g data-index="7" transform="translate(-13.5 265.2) rotate(-20) scale(1)"><path class="sp-nv" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29"/><path class="sp-root" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29" pathLength="1"/><ellipse class="sp-drg" cx="26.6" cy="15.6" rx="3.2" ry="2.2" transform="rotate(-58 26.6 15.6)"/></g><g data-index="7" transform="translate(-13.5 265.2) rotate(-20) scale(1)"><path class="sp-nv" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29"/><path class="sp-root" d="M33 0C32 8 29.5 13 26.5 18C24.5 21.5 22.5 25 20 29" pathLength="1"/><ellipse class="sp-drg" cx="26.6" cy="15.6" rx="3.2" ry="2.2" transform="rotate(-58 26.6 15.6)"/></g><g data-index="8" transform="translate(7.8 300) rotate(-44) scale(1)"><path class="sp-nv" d="M30 4C29 10 27 14 24 18C22 21 20 24 17 28"/><path class="sp-root" d="M30 4C29 10 27 14 24 18C22 21 20 24 17 28" pathLength="1"/><ellipse class="sp-drg" cx="22" cy="17" rx="3.2" ry="2.2" transform="rotate(-58 22 17)"/></g></g>
+<g class="sp-canal-back"><path class="sp-du-o" d="M31.7 -18.3C31.3 -16.5 30.3 -11.2 29.5 -7.3C28.8 -3.4 27.9 1.1 27.1 5.3C26.3 9.5 25.1 14.6 24.7 17.8C24.2 21.1 24.8 21.3 24.3 24.6C23.7 27.9 22.3 33.2 21.3 37.5C20.3 41.8 18.8 47.2 18.3 50.5C17.8 53.7 18.7 53.6 18.2 57C17.7 60.3 16.1 66 15.1 70.6C14 75.1 12.5 80.7 11.9 84.1C11.4 87.5 12.4 87.3 11.9 90.8C11.5 94.2 10.1 100.3 9.2 105C8.2 109.8 6.8 115.8 6.4 119.3C6 122.8 7 122.3 6.8 126C6.6 129.6 5.7 136 5.2 141.1C4.7 146.1 3.8 152.6 3.6 156.2C3.5 159.8 4.2 159.1 4.4 162.8C4.5 166.5 4.5 173.2 4.6 178.5C4.7 183.7 4.6 190.5 4.9 194.1C5.2 197.8 5.5 196.9 6.2 200.6C6.9 204.3 8.1 211.1 9 216.3C9.9 221.6 11 228.4 11.8 232.1C12.5 235.7 12.3 234.8 13.5 238.3C14.6 241.9 17.1 248.4 18.9 253.4C20.8 258.4 23.6 266 24.4 268.4C25.2 270.8 22.5 266 23.9 267.7C25.3 269.5 29.7 274.7 32.5 278.9C35.4 283 38.7 288.4 41.1 292.8C43.5 297.2 46 303.2 46.9 305.3"/><circle class="sp-du-oc" cx="46.9" cy="305.3" r="5.7"/><path class="sp-du" d="M31.7 -18.3C31.3 -16.5 30.3 -11.2 29.5 -7.3C28.8 -3.4 27.9 1.1 27.1 5.3C26.3 9.5 25.1 14.6 24.7 17.8C24.2 21.1 24.8 21.3 24.3 24.6C23.7 27.9 22.3 33.2 21.3 37.5C20.3 41.8 18.8 47.2 18.3 50.5C17.8 53.7 18.7 53.6 18.2 57C17.7 60.3 16.1 66 15.1 70.6C14 75.1 12.5 80.7 11.9 84.1C11.4 87.5 12.4 87.3 11.9 90.8C11.5 94.2 10.1 100.3 9.2 105C8.2 109.8 6.8 115.8 6.4 119.3C6 122.8 7 122.3 6.8 126C6.6 129.6 5.7 136 5.2 141.1C4.7 146.1 3.8 152.6 3.6 156.2C3.5 159.8 4.2 159.1 4.4 162.8C4.5 166.5 4.5 173.2 4.6 178.5C4.7 183.7 4.6 190.5 4.9 194.1C5.2 197.8 5.5 196.9 6.2 200.6C6.9 204.3 8.1 211.1 9 216.3C9.9 221.6 11 228.4 11.8 232.1C12.5 235.7 12.3 234.8 13.5 238.3C14.6 241.9 17.1 248.4 18.9 253.4C20.8 258.4 23.6 266 24.4 268.4C25.2 270.8 22.5 266 23.9 267.7C25.3 269.5 29.7 274.7 32.5 278.9C35.4 283 38.7 288.4 41.1 292.8C43.5 297.2 46 303.2 46.9 305.3"/><circle class="sp-du-c" cx="46.9" cy="305.3" r="5"/><path class="sp-brk" d="M39.5 -16.8C34.3 -20.8 29.1 -15.8 23.8 -19.8"/></g>
+<g class="sp-ligaments"><path class="sp-lg" d="M-18.8 -15.1C-18.7 -13.1 -17.8 -7.3 -18.5 -3.6C-19.2 0.1 -21.9 3.9 -23 6.9C-24.2 10 -25.1 11.5 -25.5 14.8C-26 18.1 -24.8 22.9 -25.7 26.7C-26.6 30.5 -29.4 34.1 -30.7 37.4C-32.1 40.8 -33.4 43.1 -34 46.7C-34.6 50.3 -33.3 55.2 -34.2 59.2C-35.1 63.1 -38 66.7 -39.5 70.5C-40.9 74.3 -42.4 77.8 -43 81.9C-43.5 86 -41.9 90.8 -42.7 95C-43.5 99.1 -46.4 102.5 -47.8 106.9C-49.2 111.4 -50.8 117.1 -51.1 121.8C-51.4 126.5 -49.2 130.9 -49.7 135.3C-50.2 139.7 -52.9 143.2 -53.9 148.2C-54.9 153.3 -55.7 160.6 -55.5 165.8C-55.2 171 -52.4 174.9 -52.3 179.5C-52.2 184 -54.8 187.6 -55 193.2C-55.2 198.8 -54.7 207.6 -53.6 213.1C-52.5 218.7 -49 221.8 -48.2 226.4C-47.4 231 -49.6 234.9 -48.7 240.7C-47.9 246.5 -45.5 255.7 -43.3 261.1C-41.1 266.5 -37.3 268.9 -35.7 273.2C-34.1 277.6 -36.4 281.3 -33.7 287.4C-31 293.5 -25.1 303 -19.7 309.8C-14.3 316.7 -6.5 322.6 -1.5 328.4C3.6 334.2 8.7 341.8 10.7 344.5"/><path class="sp-lg" d="M22.9 -7.8C22.1 -3.9 19.2 10.5 18.3 15.8C17.4 21 18.5 18.5 17.4 23.8C16.3 29.2 12.8 42.7 11.8 48.1C10.7 53.5 12.1 50.6 11 56.2C9.9 61.8 6.2 76 5.1 81.6C4 87.3 5.4 84.3 4.4 90.2C3.4 96.1 0.1 111 -0.9 117C-1.8 123 -0.6 119.9 -1.1 126.1C-1.7 132.3 -3.7 148.1 -4.1 154.4C-4.6 160.7 -3.9 157.4 -3.8 163.9C-3.6 170.4 -3.6 186.8 -3.2 193.3C-2.9 199.8 -2.9 196.4 -1.8 203C-0.7 209.5 2.1 226 3.4 232.5C4.7 239.1 3.9 235.8 6 242.1C8.1 248.4 14.3 265.2 16.3 270.3C18.2 275.4 14.9 269.2 17.6 272.4C20.3 275.7 30.1 287 32.6 290"/><path class="sp-lf" d="M33.8 18.8L38.9 17.8L36.5 28.6L31.2 29.6Z"/><path class="sp-is" d="M45.3 18.6L41.9 31.2M49.5 22.2L44.5 36.5M53.6 25.9L47.1 41.8"/><path class="sp-lf" d="M27.8 51.8L33.1 50.9L31.1 61.2L25.5 62.2Z"/><path class="sp-is" d="M39.7 52L39.2 64.5M43.9 55.9L45.4 68.6M48.1 59.9L51.6 72.7"/><path class="sp-lf" d="M21.7 86.4L27.4 85L25.5 94.7L19.7 96Z"/><path class="sp-is" d="M36.4 84.4L36.2 97.3M43.1 86.4L46 99.2M49.8 88.4L55.8 101.1"/><path class="sp-lf" d="M16.7 121.3L22.5 119.7L21.3 128.8L15.4 130.7Z"/><path class="sp-is" d="M33.8 119.1L32.6 130.6M42.7 120.8L43 131.7M51.6 122.6L53.4 132.8"/><path class="sp-lf" d="M14.5 157.3L20.4 155.1L19.6 163.9L13.7 166.5Z"/><path class="sp-is" d="M32.1 153.5L31.3 164.3M41.5 154.5L42.1 164.1M51 155.4L52.9 163.9"/><path class="sp-lf" d="M16.2 193.9L22 190.9L21.7 199.2L16.3 202.9Z"/><path class="sp-is" d="M33.7 187.8L33.7 197.8M43.5 187.6L44.5 195.8M53.3 187.4L55.3 193.9"/><path class="sp-lf" d="M23.1 230.1L28.5 226.1L28.5 234.3L23.8 238.8Z"/><path class="sp-is" d="M39.8 221L40 230.8M49.6 219.3L50.3 227M59.5 217.6L60.7 223.3"/><path class="sp-lf" d="M35.2 264.5L39.8 259.6L35.5 253.8L31.1 260.8Z"/><path class="sp-is" d="M50.1 252.7L34 255.2M59.5 249.3L37.9 254.9M68.9 245.8L41.8 254.6"/><path class="sp-lg" d="M59.6 24.6C58.7 30.3 54.8 48.9 54.3 58.8C53.7 68.6 55.5 74.5 56.3 83.6C57 92.8 58.7 103.5 58.9 113.8C59.2 124.1 57.7 135.2 57.7 145.7C57.8 156.1 58 166.5 59 176.5C60 186.5 61.5 196.2 63.5 205.7C65.4 215.2 73.2 224.3 70.7 233.4C68.3 242.6 52.4 255.9 48.8 260.4"/></g>
+<g class="sp-canal"><path class="sp-cd" d="M28.3 -18.9C28 -17.1 27 -11.9 26.2 -7.9C25.4 -4 24.6 0.4 23.8 4.6C22.9 8.8 21.8 14.1 21.3 17.3C20.8 20.6 21.5 20.8 20.9 24C20.4 27.3 19 32.4 18 36.8C17 41.1 15.5 46.7 14.9 49.9C14.4 53.2 15.4 53.2 14.9 56.4C14.3 59.7 12.6 65.2 11.5 69.7C10.4 74.2 8.7 80 8 83.5C7.4 87 7.8 89.5 7.7 90.8Q10.5 119.2 5.2 125.6Q2.6 117.7 16.2 90.8C16.1 89.7 15.4 87.9 15.8 84.7C16.3 81.5 17.7 75.9 18.7 71.4C19.6 66.8 21.1 60.9 21.6 57.5C22.1 54.1 21.2 54.2 21.7 51C22.2 47.8 23.6 42.6 24.6 38.3C25.6 34 27.1 28.5 27.6 25.2C28.2 21.8 27.5 21.5 28 18.3C28.5 15.1 29.6 10.1 30.4 5.9C31.2 1.8 32.1 -2.7 32.9 -6.6C33.6 -10.6 34.7 -15.8 35 -17.6Z"/><path class="sp-ce" d="M5.2 125.6C5.9 124.6 8.6 119.6 9.4 119.7C10.1 119.8 10 122.5 9.8 126.1C9.6 129.8 8.7 136.4 8.2 141.4C7.7 146.4 6.8 152.8 6.6 156.3C6.5 159.9 7.2 159 7.4 162.7C7.5 166.3 7.5 173.2 7.6 178.4C7.7 183.6 7.6 190.3 7.9 193.9C8.2 197.5 8.5 196.4 9.2 200C9.8 203.7 11 210.6 12 215.8C12.9 221 14 227.9 14.7 231.5C15.4 235.1 15.1 233.9 16.3 237.4C17.5 240.9 19.9 247.3 21.7 252.3C23.6 257.3 26.5 265.2 27.2 267.4C28 269.7 25 264.3 26.3 265.9C27.6 267.5 32.1 272.9 35 277.2C37.9 281.4 42.3 289 43.8 291.4M5.2 125.6C5.6 124.6 7.4 119.4 7.9 119.5C8.4 119.6 8.5 122.4 8.3 126.1C8.1 129.7 7.2 136.2 6.7 141.2C6.2 146.3 5.3 152.7 5.1 156.3C5 159.8 5.7 159 5.9 162.7C6 166.4 6 173.2 6.1 178.4C6.2 183.7 6.1 190.4 6.4 194C6.7 197.7 7 196.6 7.7 200.3C8.4 204 9.6 210.8 10.5 216.1C11.4 221.3 12.5 228.1 13.2 231.8C14 235.4 13.7 234.3 14.9 237.9C16.1 241.4 18.5 247.8 20.3 252.9C22.2 257.9 25 265.6 25.8 267.9C26.6 270.2 23.8 265.1 25.1 266.8C26.4 268.5 30.9 273.8 33.8 278C36.7 282.2 41 289.7 42.5 292.1M5.2 125.6C5.1 124.5 4.9 119.1 4.9 119.2C4.9 119.2 5.5 122.3 5.3 125.9C5.1 129.5 4.2 135.9 3.7 140.9C3.2 146 2.3 152.5 2.1 156.1C2 159.8 2.7 159.1 2.9 162.9C3 166.6 3 173.3 3.1 178.5C3.2 183.7 3.1 190.5 3.4 194.3C3.7 198 4.1 197.1 4.7 200.8C5.4 204.6 6.6 211.3 7.5 216.6C8.5 221.8 9.6 228.7 10.3 232.4C11.1 236.1 10.8 235.2 12 238.8C13.2 242.4 15.7 248.9 17.5 253.9C19.3 258.9 22.1 266.4 23 268.9C23.8 271.4 21.3 266.9 22.7 268.7C24.1 270.5 29.9 277.9 31.3 279.7M5.2 125.6C4.9 124.5 3.6 119 3.4 119C3.2 119 4 122.2 3.8 125.8C3.6 129.4 2.8 135.7 2.2 140.8C1.7 145.8 0.8 152.4 0.6 156.1C0.5 159.8 1.2 159.2 1.4 162.9C1.5 166.7 1.5 173.3 1.6 178.5C1.7 183.8 1.6 190.6 1.9 194.4C2.2 198.1 2.6 197.4 3.3 201.1C4 204.9 5.1 211.6 6 216.8C7 222.1 8.1 228.9 8.8 232.7C9.6 236.4 9.4 235.7 10.6 239.3C11.8 242.9 14.3 249.4 16.1 254.4C17.9 259.4 20.7 266.9 21.6 269.4C22.5 271.9 20.1 267.7 21.5 269.6C23 271.4 28.7 278.7 30.1 280.6"/><path class="sp-ce" d="M46.9 305.3C48.3 308.8 52.2 317.6 55.4 326.3C58.6 335 64.2 348.4 66.2 357.6C68.1 366.8 66.8 375 67.2 381.6C67.5 388.3 68.1 394.6 68.3 397.2"/></g>
+<path class="sp-axis" d="M4.1 -21.2C3.4 -17.7 1.8 -8.7 0 0C-1.8 8.7 -4.3 20.5 -6.6 31.1C-9 41.7 -11.7 52.5 -14.2 63.8C-16.7 75.1 -19.4 86.7 -21.7 99.1C-23.9 111.4 -26.1 124.3 -27.4 137.7C-28.6 151 -29.6 164.9 -29.2 179.1C-28.8 193.2 -27.6 208 -25 222.3C-22.4 236.7 -18.9 252.2 -13.5 265.2C-8 278.1 0.6 288.5 7.8 300C15 311.5 26.1 328.6 29.8 334.3"/>
+<path class="sp-track" id="sp-cord-track" d="M31.7 -18.3C31.3 -16.5 30.3 -11.2 29.5 -7.3C28.8 -3.4 27.9 1.1 27.1 5.3C26.3 9.5 25.1 14.6 24.7 17.8C24.2 21.1 24.8 21.3 24.3 24.6C23.7 27.9 22.3 33.2 21.3 37.5C20.3 41.8 18.8 47.2 18.3 50.5C17.8 53.7 18.7 53.6 18.2 57C17.7 60.3 16.1 66 15.1 70.6C14 75.1 12.5 80.7 11.9 84.1C11.4 87.5 12.4 87.3 11.9 90.8C11.5 94.2 10.1 100.3 9.2 105C8.2 109.8 6.8 115.8 6.4 119.3C6 122.8 7 122.3 6.8 126C6.6 129.6 5.7 136 5.2 141.1C4.7 146.1 3.8 152.6 3.6 156.2C3.5 159.8 4.2 159.1 4.4 162.8C4.5 166.5 4.5 173.2 4.6 178.5C4.7 183.7 4.6 190.5 4.9 194.1C5.2 197.8 5.5 196.9 6.2 200.6C6.9 204.3 8.1 211.1 9 216.3C9.9 221.6 11 228.4 11.8 232.1C12.5 235.7 12.3 234.8 13.5 238.3C14.6 241.9 17.1 248.4 18.9 253.4C20.8 258.4 23.6 266 24.4 268.4C25.2 270.8 22.5 266 23.9 267.7C25.3 269.5 29.7 274.7 32.5 278.9C35.4 283 38.7 288.4 41.1 292.8C43.5 297.2 46 303.2 46.9 305.3"/>
+<path class="sp-cord" id="sp-cord" d="M31.7 -18.3C31.3 -16.5 30.3 -11.2 29.5 -7.3C28.8 -3.4 27.9 1.1 27.1 5.3C26.3 9.5 25.1 14.6 24.7 17.8C24.2 21.1 24.8 21.3 24.3 24.6C23.7 27.9 22.3 33.2 21.3 37.5C20.3 41.8 18.8 47.2 18.3 50.5C17.8 53.7 18.7 53.6 18.2 57C17.7 60.3 16.1 66 15.1 70.6C14 75.1 12.5 80.7 11.9 84.1C11.4 87.5 12.4 87.3 11.9 90.8C11.5 94.2 10.1 100.3 9.2 105C8.2 109.8 6.8 115.8 6.4 119.3C6 122.8 7 122.3 6.8 126C6.6 129.6 5.7 136 5.2 141.1C4.7 146.1 3.8 152.6 3.6 156.2C3.5 159.8 4.2 159.1 4.4 162.8C4.5 166.5 4.5 173.2 4.6 178.5C4.7 183.7 4.6 190.5 4.9 194.1C5.2 197.8 5.5 196.9 6.2 200.6C6.9 204.3 8.1 211.1 9 216.3C9.9 221.6 11 228.4 11.8 232.1C12.5 235.7 12.3 234.8 13.5 238.3C14.6 241.9 17.1 248.4 18.9 253.4C20.8 258.4 23.6 266 24.4 268.4C25.2 270.8 22.5 266 23.9 267.7C25.3 269.5 29.7 274.7 32.5 278.9C35.4 283 38.7 288.4 41.1 292.8C43.5 297.2 46 303.2 46.9 305.3" pathLength="1000"/>
+<circle class="sp-tip" id="sp-tip" cx="31.7" cy="-18.3" r="3.6"/>
+</svg><ol class="sp-lbls" id="splbls"><li><small>T10</small><b>2009</b><span>Tıp eğitimi</span></li><li><small>T11</small><b>2015</b><span>Hekim</span></li><li><small>T12</small><b>2016</b><span>Uzmanlık eğitimi</span></li><li><small>L1</small><b>2021</b><span>AO Spine desteği</span></li><li><small>L2</small><b>2022</b><span>Tez ve yurt dışı</span></li><li><small>L3</small><b>2023</b><span>Anevrizma serisi</span></li><li><small>L4</small><b>2024</b><span>Doktora</span></li><li><small>L5</small><b>2025</b><span>Öğretim üyeliği</span></li><li><small>S1</small><b>2026</b><span>Çapa Tıp</span></li></ol></div></div>
+  </div>
+  <div>
+   <div class="intro">
+    <p class="eye">Yolculuk</p>
+    <h2 class="h2">Eğitimden ameliyathaneye, <em>laboratuvardan yayına</em></h2>
+   </div>
+   <div class="mini" aria-hidden="true"><div class="yr" id="yr2">2009</div><p class="t" id="yrt2"></p><div class="segs"><ol id="segs" style="display:contents"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol><div class="cord"><i id="mcord"></i></div></div></div>
+   <div class="chs" id="chs"><div class="jrail" aria-hidden="true"><i id="jrail"></i></div>
+    <article class="ch" id="b1" data-i="0"><span class="yb" aria-hidden="true">2009</span><p class="meta"><span class="no">01</span><span class="sep"></span><span class="when">2009 – 2015</span></p><h3>Tıp eğitimi</h3><p class="where"><svg class="ic" aria-hidden="true"><use href="#i-inst"></use></svg><span>İstanbul Üniversitesi İstanbul Tıp Fakültesi</span></p><p>Hikâye İstanbul Tıp Fakültesi'nde başlıyor. Tıp eğitimini 2015'te burada tamamladı.</p></article>
+    <article class="ch" id="b2" data-i="1"><span class="yb" aria-hidden="true">2015</span><p class="meta"><span class="no">02</span><span class="sep"></span><span class="when">2015 – 2016</span></p><h3>Hekim</h3><p class="where"><svg class="ic" aria-hidden="true"><use href="#i-inst"></use></svg><span>Avcılar Toplum Sağlığı Merkezi, İstanbul</span></p><p>Mezuniyetin ardından hekim olarak bir yıl birinci basamakta çalıştı.</p></article>
+    <article class="ch" id="b3" data-i="2"><span class="yb" aria-hidden="true">2016</span><p class="meta"><span class="no">03</span><span class="sep"></span><span class="when">2016 – 2022</span></p><h3>Tıpta uzmanlık</h3><p class="where"><svg class="ic" aria-hidden="true"><use href="#i-inst"></use></svg><span>İstanbul Tıp Fakültesi, Beyin ve Sinir Cerrahisi Anabilim Dalı</span></p><p>Beyin ve sinir cerrahisi uzmanlık eğitimini mezun olduğu fakültede aldı. Bu yıllarda omurga, beyin damar hastalıkları ve nörotravma üzerine ilk yayınları çıktı.</p><ul><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-doc"></use></svg></span><div><b>World Neurosurgery, 2019 ve 2020</b><span>Travmatik miyelopati olgusu; osteoporotik kırıklarda vertebral augmentasyon sonrası sarkopeni ve mortalite.</span></div></li><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-talk"></use></svg></span><div><b>WFNS Interim Meeting, Pekin, 2019</b><span>Pineal bölge tümörleri ve karotis stentleme üzerine iki bildiri.</span></div></li><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-member"></use></svg></span><div><b>AO Spine üyeliği</b><span>2020</span></div></li></ul></article>
+    <article class="ch" id="b4" data-i="3"><span class="yb" aria-hidden="true">2021</span><p class="meta"><span class="no">04</span><span class="sep"></span><span class="when">2021</span></p><h3>Bir fikre destek</h3><p class="where"><svg class="ic" aria-hidden="true"><use href="#i-grant"></use></svg><span>AO Spine Research Start-Up Grant</span></p><p>Artırılmış gerçeklik gözlüğünün faset eklem enjeksiyonlarındaki etkinliğini kadavra modelinde araştıran proje desteklendi. Görevi: proje yürütücüsü.</p><ul><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-talk"></use></svg></span><div><b>eEANS 2021 Virtual Congress</b><span>Acil travmada kafa içi kanamaların makine öğrenmesiyle erken tespiti.</span></div></li><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-member"></use></svg></span><div><b>European Association of Neurosurgical Societies (EANS) üyeliği</b><span>2021</span></div></li></ul></article>
+    <article class="ch" id="b5" data-i="4"><span class="yb" aria-hidden="true">2022</span><p class="meta"><span class="no">05</span><span class="sep"></span><span class="when">2022</span></p><h3>Tez ve yurt dışı</h3><p class="where"><svg class="ic" aria-hidden="true"><use href="#i-inst"></use></svg><span>Wisconsin-Madison Üniversitesi, ABD · UMC Utrecht, Hollanda</span></p><p>Artırılmış gerçeklik projesi uzmanlık tezi olarak tamamlandı; pilot çalışma Türk Nöroşirürji Derneği 35. Bilimsel Kongresi'nde sunuldu. Aynı yıl iki yurt dışı deneyimi:</p><ul><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-globe"></use></svg></span><div><b>Wisconsin-Madison Üniversitesi, ABD</b><span>Nöroşirürji Bölümü, araştırma gözlemciliği.</span></div></li><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-globe"></use></svg></span><div><b>UMC Utrecht, Hollanda</b><span>AO Spine kısa dönem bursu, Ortopedi Bölümü.</span></div></li><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-doc"></use></svg></span><div><b>Turkish Neurosurgery, 2022</b><span>Acil travmada makine öğrenmesiyle erken uyarı sistemi.</span></div></li><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-member"></use></svg></span><div><b>Türk Omurga Derneği üyeliği</b><span>2022</span></div></li></ul></article>
+    <article class="ch" id="b6" data-i="5"><span class="yb" aria-hidden="true">2023</span><p class="meta"><span class="no">06</span><span class="sep"></span><span class="when">2023</span></p><h3>Beyin damarlarına uzanan bir seri</h3><p class="where"><svg class="ic" aria-hidden="true"><use href="#i-inst"></use></svg><span>Neurocirugía</span></p><p>Arka dolaşım anevrizmalarının endovasküler tedavisinde, 13'ü akım çevirici olmak üzere 81 olguluk tek ekip deneyimi yayımlandı.</p><ul><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-member"></use></svg></span><div><b>Türk Nöroşirürji Derneği üyeliği</b><span>2023</span></div></li></ul></article>
+    <article class="ch" id="b7" data-i="6"><span class="yb" aria-hidden="true">2024</span><p class="meta"><span class="no">07</span><span class="sep"></span><span class="when">2024 –</span></p><h3>Doktora</h3><p class="where"><svg class="ic" aria-hidden="true"><use href="#i-inst"></use></svg><span>Atatürk Üniversitesi Sağlık Bilimleri Enstitüsü, Tıbbi Farmakoloji</span></p><p>Cerrahi uzmanlığın yanında Tıbbi Farmakoloji doktora eğitimine başladı.</p><ul><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-grant"></use></svg></span><div><b>TÜBİTAK 2211 Bursu</b><span>2024'ten bu yana.</span></div></li></ul></article>
+    <article class="ch" id="b8" data-i="7"><span class="yb" aria-hidden="true">2025</span><p class="meta"><span class="no">08</span><span class="sep"></span><span class="when">2025 – 2026</span></p><h3>Öğretim üyeliği</h3><p class="where"><svg class="ic" aria-hidden="true"><use href="#i-inst"></use></svg><span>Sağlık Bilimleri Üniversitesi Erzurum Tıp Fakültesi</span></p><p>Beyin ve Sinir Cerrahisi Anabilim Dalı'nda Dr. Öğr. Üyesi olarak görev yaptı.</p></article>
+    <article class="ch now" id="b9" data-i="8"><span class="yb" aria-hidden="true">2026</span><p class="meta"><span class="no">09</span><span class="sep"></span><span class="when">2026 –</span></p><h3>Bugün</h3><p class="where"><svg class="ic" aria-hidden="true"><use href="#i-inst"></use></svg><span>İstanbul Üniversitesi Çapa Tıp Fakültesi</span></p><p>Beyin ve sinir cerrahisi alanında İstanbul'a döndü. 2021'de başlayan artırılmış gerçeklik çalışması aynı yıl yayımlandı.</p><ul><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-doc"></use></svg></span><div><b>Operative Neurosurgery, 2026 · ilk yazar</b><span>Feasibility of Spinal Facet Joint Injections With Augmented Reality Headset: A Cadaveric Study</span></div></li><li><span class="bub"><svg class="ic" aria-hidden="true"><use href="#i-doc"></use></svg></span><div><b>Child's Nervous System, 2026 · ilk yazar</b><span>Hemimiyelomeningosel üzerine sistematik derleme ve meta-analiz.</span></div></li></ul></article>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<footer class="dfoot"><div class="in">Omurga çizimi 10 · Çizim metin ve görsel içermez; etiketler sayfanın HTML'inden gelir. Renkler <code>--sp-*</code> değişkenleriyle değişir.</div></footer>
+
+<script>
+{
+document.documentElement.classList.add('js');
+const $=id=>document.getElementById(id),cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const CH=[...document.querySelectorAll('#chs .ch')].map(a=>({y:a.querySelector('.yb').textContent,h:a.querySelector('h3').textContent}));
+const N=CH.length,pad=i=>String(i+1).padStart(2,'0');
+
+/* ---------- spine.svg denetimi ---------- */
+const sp=$('spine'),svg=$('spsvg'),wrap=$('spwrap'),lbls=$('splbls');
+const VS=[...svg.querySelectorAll('.sp-v')].sort((a,b)=>a.dataset.index-b.dataset.index);
+const LI=[...lbls.children];
+const STOPS=VS.map(g=>+g.dataset.stop);
+const ROOTS=[...svg.querySelectorAll('.sp-roots > g')].map(g=>({i:+g.dataset.index,el:g.querySelector('.sp-root')}));
+const cord=$('sp-cord'),tip=$('sp-tip'),LEN=cord.getTotalLength();
+const [vx,vy,vw,vh]=svg.getAttribute('viewBox').split(/\s+/).map(Number);
+const layout=()=>{
+ const W=sp.clientWidth,H=sp.clientHeight;if(!W||!H)return;
+ const slim=W<330;lbls.classList.toggle('slim',slim);
+ const labW=slim?84:190;
+ let h=H,w=h*vw/vh;if(w>W-labW){w=W-labW;h=w*vh/vw;}
+ svg.style.width=w.toFixed(1)+'px';svg.style.height=h.toFixed(1)+'px';
+ svg.style.top=((H-h)/2).toFixed(1)+'px';
+ const k=w/vw,oy=(H-h)/2;
+ VS.forEach((g,i)=>{const [ax,ay]=g.dataset.anchor.split(',').map(Number);LI[i].style.left=((ax-vx)*k+12).toFixed(1)+'px';LI[i].style.top=((ay-vy)*k+oy).toFixed(1)+'px';});
+};
+new ResizeObserver(layout).observe(sp);
+VS.forEach((g,i)=>g.addEventListener('click',()=>$('b'+(i+1)).scrollIntoView({behavior:still?'auto':'smooth',block:'start'})));
+
+let cur=-1,P=0;
+const place=()=>{
+ $('mcord').style.transform=`scaleX(${(P/(N-1)).toFixed(4)})`;
+ const i=Math.min(N-1,Math.floor(P)),f=P-i,L=i<N-1?STOPS[i]+(STOPS[i+1]-STOPS[i])*f:STOPS[N-1];
+ cord.style.strokeDashoffset=(1000-L).toFixed(2);
+ const pt=cord.getPointAtLength(Math.max(.01,LEN*L/1000));tip.setAttribute('cx',pt.x.toFixed(2));tip.setAttribute('cy',pt.y.toFixed(2));
+ ROOTS.forEach(r=>r.el.style.strokeDashoffset=(1-cl((P-r.i+.35)*2.2)).toFixed(3));
+};
+const paint=i=>{
+ if(i===cur)return;cur=i;
+ VS.forEach((g,j)=>{g.classList.toggle('is-on',j===i);g.classList.toggle('is-done',j<i);});
+ LI.forEach((l,j)=>l.className=j===i?'on':j<i?'done':'');
+ $('yr').textContent=$('yr2').textContent=CH[i].y;
+ $('yrk').textContent=`Bölüm ${pad(i)} / ${pad(N-1)}`;
+ $('yrt').textContent=CH[i].h;
+ $('yrt2').innerHTML=`<small>${pad(i)} / ${pad(N-1)}</small>${esc(CH[i].h)}`;
+ [...$('segs').children].forEach((l,j)=>l.className=j===i?'cur':j<i?'done':'');
+ document.querySelectorAll('.ch').forEach((c,j)=>{c.classList.toggle('is-on',j===i);c.classList.toggle('done',j<i);});
+};
+
+/* ---------- kaydırma ---------- */
+const chs=[...document.querySelectorAll('.ch')];let tick=0;
+const onScroll=()=>{tick=0;const vh=innerHeight,ref=vh*.45;
+ const tops=chs.map(c=>c.getBoundingClientRect().top);
+ let i=0;while(i<N-1&&tops[i+1]<=ref)i++;
+ const f=i<N-1?cl((ref-tops[i])/(tops[i+1]-tops[i])):0;
+ P=i+f;paint(i);place();
+ const jr=$('jrail');if(jr.offsetParent){const rr=jr.parentElement.getBoundingClientRect();jr.style.transform=`scaleY(${cl((vh*.5-rr.top)/rr.height).toFixed(4)})`;}
+};
+addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(onScroll);}},{passive:true});
+addEventListener('resize',onScroll);layout();onScroll();
+}
+</script>
+</body>
+</html>
