@@ -133,7 +133,7 @@ P = out.append
 P(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" class="bp-spine" '
   f'preserveAspectRatio="xMinYMid meet" role="img" aria-labelledby="bp-t">')
 P('<!-- Omurga 02 · Blueprint. Yan görünüm, önü solda. Metin ve raster yok.\n'
-  '  Renkler: --bp-ink (çizgi), --bp-accent (omurilik/etkin omur), --bp-grid, --bp-grid-o, --bp-halo, --bp-idle-o.\n'
+  '  Renk değişkenleri (başlarında iki tire): bp-ink (çizgi), bp-accent (omurilik/etkin omur), bp-grid, bp-grid-o, bp-halo, bp-idle-o.\n'
   '  Omurlar: g.vert#v1..#v9[data-index][data-cord]; .is-on / .is-done sınıfları durum verir.\n'
   '  data-cord: omurun omurilik üzerindeki konumu (0-1). Etiket için her omurda circle.anchor var.\n'
   '  Omurilik: path#cord pathLength=1, stroke-dasharray="1 2"; ilerleme p için stroke-dashoffset = 1-p.\n'
