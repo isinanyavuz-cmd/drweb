@@ -108,8 +108,11 @@ rep(`/* ---------- kariyer omurgası ---------- */`,
  const cards=[...document.querySelectorAll('#arastirma .card')];
  const setF=i=>{host.dataset.f=i<0?'':cards[i].dataset.f;cards.forEach((c,j)=>c.classList.toggle('on',j===i));aiSet(host.dataset.f==='ai'?1:0);};
  cards.forEach((c,i)=>{c.addEventListener('pointerenter',ev=>{if(ev.pointerType==='mouse')setF(i);});c.addEventListener('pointerleave',ev=>{if(ev.pointerType==='mouse')setF(-1);});});
- if(matchMedia('(hover:none)').matches)addEventListener('scroll',()=>{if(!host.offsetParent)return;const m=innerHeight*.42;let b=-1,bd=1e9;
-  cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=Math.abs((r.top+r.bottom)/2-m);if(r.bottom>90&&r.top<innerHeight-60&&d<bd){bd=d;b=i;}});setF(b);},{passive:true});
+ /* dokunmatik ekranda: görselin hizasına gelen kart etkin olur (tetik çizgisi görselin orta altı) */
+ if(matchMedia('(hover:none)').matches){let rq=0;const pick=()=>{rq=0;if(!host.offsetParent)return;const fr=host.getBoundingClientRect();if(fr.bottom<0||fr.top>innerHeight){setF(-1);return;}
+   const m=fr.top+fr.height*.65;let b=-1,bd=1e9;
+   cards.forEach((c,i)=>{const r=c.getBoundingClientRect(),d=m<r.top?r.top-m:m>r.bottom?m-r.bottom:0;if(d<bd){bd=d;b=i;}});setF(b);};
+  const q=()=>{if(!rq)rq=requestAnimationFrame(pick);};addEventListener('scroll',q,{passive:true});addEventListener('resize',q);pick();}
 }}
 
 /* ---------- kariyer omurgası ---------- */`);
