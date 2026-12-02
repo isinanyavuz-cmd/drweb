@@ -112,7 +112,7 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
 .rs{position:relative;display:grid;grid-template-columns:150px minmax(0,1fr)}
 .rs .tl{grid-column:2;border-left-color:transparent;padding-left:34px}
 .rs .tl li{padding-bottom:24px;padding-left:6px;transition:opacity .3s}
-.rs .tl li:before{left:-20px}
+.rs .tl li:before{left:-25px;top:7px}
 .rs .tl li:last-child{padding-bottom:0}
 .rs .tl li:before{transition:transform .3s,box-shadow .3s}
 .rs.hover .tl li:not(.hot){opacity:.9}
@@ -452,7 +452,7 @@ const drawRs=()=>{
  const rr=rs.getBoundingClientRect();let s='';
  RL.forEach((o,n)=>{const v=Q(svg,o.id);v.classList.add('hit');
   const bx=box(o.id),tp=m.G(GEO.levels[LV[o.k-1]].tip),yy=tp[1],x1=tp[0]+3;
-  const lr=o.li.getBoundingClientRect(),dx=lr.left-rr.left-13,dy=lr.top-rr.top+13;
+  const lr=o.li.getBoundingClientRect(),dx=lr.left-rr.left-18,dy=lr.top-rr.top+14;
   const sx=x1+14,mx=(sx+dx)/2,d=`M${f1(sx)} ${f1(yy)}C${f1(mx)} ${f1(yy)} ${f1(mx)} ${f1(dy)} ${f1(dx)} ${f1(dy)}`;
   s+=`<path class="lk" data-n="${n}" d="${d}"/>`;
   s+=`<rect class="vh" data-n="${n}" x="${f1(bx.l-30)}" y="${f1(bx.t)}" width="${f1(bx.r-bx.l+34)}" height="${f1(bx.b-bx.t)}"/>`;});
