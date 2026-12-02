@@ -186,7 +186,7 @@ html:not(.js) .stick,html:not(.js) .filters{display:none}html:not(.js) .journey 
 
 @media(max-width:800px){
  header .wrap{height:56px}
- .brand{font-size:15px}
+ .brand{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis}
  .hd{flex:1 1 auto;gap:8px;justify-content:flex-end}nav{flex:1 1 auto;justify-content:flex-end}
  .lang{min-height:36px;padding:0 9px}
  nav a{margin-left:0;padding:0 7px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}
@@ -259,16 +259,17 @@ html:not(.js) .stick,html:not(.js) .filters{display:none}html:not(.js) .journey 
 .rfig .o-ar{fill:none;stroke:var(--accent);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .rfig .o-ar .plan{stroke:var(--accent);stroke-width:1.3;stroke-dasharray:2.6 3.2}
 .rfig .o-ar .tc{fill:var(--navy);stroke:none}
-.rfig .o-ar .ndl{transform:translate(14px,-.64px);transition:transform .7s cubic-bezier(.2,.7,.2,1) .15s}
+.rfig .o-ar .ndl{transform:translate(22px,-1px);transition:transform .7s cubic-bezier(.2,.7,.2,1) .15s}
 .rfig .o-ar .ndl path{stroke:var(--navy);stroke-width:2}.rfig .o-ar .ndl .hub{stroke-width:4.4}
-.rfig[data-f=ar] .o-ar .ndl{transform:translate(-21.5px,.98px)}
-.rfig[data-f=ar] .geo .tgt{color:var(--navy)}
+.rfig[data-f=ar] .o-ar .ndl{transform:none}
 .rfig .o-ai path{fill:none;stroke:var(--accent);stroke-width:1.1}
 .rfig .o-ai circle{fill:var(--card);stroke:var(--navy);stroke-width:1.4}
 .rfig[data-f=spine] .geo{color:var(--navy)}
 .rfig[data-f=brain] .brain{stroke:var(--navy)}
 .rfig[data-f=brain] .rcord,.rfig[data-f=cord] .rcord{stroke:var(--accent);stroke-width:3.2}
 .rfig[data-f=vessel] .o-vessel,.rfig[data-f=ar] .o-ar,.rfig[data-f=ai] .o-ai{opacity:1}
+@media(max-width:1000px){#arastirma .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#arastirma .card{min-width:0}#arastirma .card h3{overflow-wrap:anywhere}
 #arastirma .card.on{border-color:var(--accent);box-shadow:0 12px 30px rgba(14,26,43,.08)}
 @media(max-width:800px){.rgrid{grid-template-columns:minmax(0,1fr) 92px;gap:12px}.rfig{order:2;position:sticky;top:72px;height:216px;align-self:start;margin-top:0}#arastirma .grid{grid-template-columns:1fr}.rfig .o-ar{stroke-width:2.4}.rfig .o-ar .plan{stroke-width:2.2;stroke-dasharray:4 4.6}.rfig .o-ar .ndl path{stroke-width:3}.rfig .o-ar .ndl .hub{stroke-width:6.5}}
 @media(max-width:480px){.brand{display:none}nav{justify-content:space-between}nav a{padding:0 3px;font-size:12.5px}.hd{gap:4px}}
@@ -278,7 +279,7 @@ html:not(.js) .stick,html:not(.js) .filters{display:none}html:not(.js) .journey 
 </head>
 <body>
 <a data-en="Skip to content" class="skip" href="#icerik">İçeriğe geç</a>
-<header><div class="wrap"><span class="brand">Dr. Ali Ekrem Adıyaman</span><div class="hd"><nav aria-label="Bölümler"><a data-en="Research" href="#arastirma">Araştırma</a><a data-en="Publications" href="#yayinlar">Yayınlar</a><a data-en="Career" href="#kariyer">Kariyer</a><a data-en="About" class="navx" href="#hakkinda">Hakkında</a><a data-en="Profiles" href="#profiller">Profiller</a></nav><button class="lang" type="button" id="lang" lang="en" aria-label="Switch to English">EN</button></div></div></header>
+<header><div class="wrap"><span data-en="Assoc. Prof. Dr. Ali Ekrem Adıyaman" class="brand">Doç. Dr. Ali Ekrem Adıyaman</span><div class="hd"><nav aria-label="Bölümler"><a data-en="Research" href="#arastirma">Araştırma</a><a data-en="Publications" href="#yayinlar">Yayınlar</a><a data-en="Career" href="#kariyer">Kariyer</a><a data-en="About" class="navx" href="#hakkinda">Hakkında</a><a data-en="Profiles" href="#profiller">Profiller</a></nav><button class="lang" type="button" id="lang" lang="en" aria-label="Switch to English">EN</button></div></div></header>
 <main id="icerik">
 
 <div class="hero"><div class="wrap">
@@ -427,7 +428,9 @@ const mountGeo=(host,W,H,left,room,shrink)=>{
  const sig=smooth([bx(96,74),bx(100,92),bx(105.5,106),...stem,...cn,tail]);
  const g0=bx(0,118.5)[1],g1=bx(0,129)[1];
  /* cerrahi teknolojiler: hedef omurun kendi eksenlerinde çizilen artırılmış gerçeklik kılavuzu (vizör, planlanan yol, iğne, hedef) */
- const AT=NV[8].id,ax0=-34,ax1=70,ay0=-46,ay1=50,k=11,axm=(ax0+ax1)/2,aym=(ay0+ay1)/2,tx=-5,ty=-2.6,sl=-.0456,ly=x=>f1(ty+sl*(x-tx));
+ const AT=NV[8].id,am=new RegExp('id="'+AT+'"[^>]*translate\\(([-\\d.]+) ([-\\d.]+)\\) rotate\\(([-\\d.]+)\\)').exec(GEO_SVG).slice(1).map(Number),aa=am[2]*Math.PI/180,adx=NV[8].canal[0]-am[0],ady=NV[8].canal[1]-am[1];
+ /* hedef: omurilik çizgisinin bu omur hizasındaki noktası (omurun kendi eksenlerinde) */
+ const tx=f1(adx*Math.cos(aa)+ady*Math.sin(aa)),ty=f1(-adx*Math.sin(aa)+ady*Math.cos(aa));
  const C=[[52,58],[84,34],[120,34],[152,66],[96,84],[133.6,105.6]].map(p=>bx(p[0],p[1]).map(f1)),net=[[0,1],[1,2],[2,3],[0,4],[1,4],[2,4],[4,3],[4,5],[3,5]];
  const tf=`translate(${f1(TX)} ${f1(TY)}) scale(${S})`;
  host.innerHTML=`<svg viewBox="-94 -174.2 176 398.2" preserveAspectRatio="xMidYMin meet" xmlns="${NS}">`+
@@ -437,16 +440,16 @@ const mountGeo=(host,W,H,left,room,shrink)=>{
   `<defs><radialGradient id="sgl"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#fff"/><stop offset=".6" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><path id="sigp" d="${sig}" fill="none" stroke="none"/><g class="sdot"><circle r="4.2" fill="url(#sgl)"/></g>`+
   `<g class="ov o-vessel"><g transform="${tf}">${VES.map(v=>`<path stroke-width="${v[0]}" d="${v[1]}"/>`).join('')}</g></g>`+
   `<g class="ov o-ar"><g transform="rotate(${ROT} ${P0[0]} ${P0[1]})"><g class="arv">`+
-   `<path class="fr" d="M${ax0} ${ay0+k}V${ay0}H${ax0+k}M${ax1-k} ${ay0}H${ax1}V${ay0+k}M${ax1} ${ay1-k}V${ay1}H${ax1-k}M${ax0+k} ${ay1}H${ax0}V${ay1-k}"/>`+
-   `<path class="plan" d="M${ax1} ${ly(ax1)}L${tx} ${ty}"/>`+
-   `<path class="tg" d="M${tx-10.5} ${ty}h4.5M${tx+6} ${ty}h4.5M${tx} ${ty-10.5}v4.5M${tx} ${ty+6}v4.5"/><circle class="tg" cx="${tx}" cy="${ty}" r="6.2"/><circle class="tc" cx="${tx}" cy="${ty}" r="1.6"/>`+
-   `<g class="ndl"><path d="M70 ${ly(70)}L23 ${ly(23)}"/><path class="hub" d="M80 ${ly(80)}L70 ${ly(70)}"/></g>`+
+   `<g transform="translate(${tx} ${ty})"><path class="fr" d="M-52 -37V-48H-41M41 -48H52V-37M52 37V48H41M-41 48H-52V37"/>`+
+   `<path class="plan" d="M52 -2.4L0 0"/>`+
+   `<path class="tg" d="M-10.5 0h4.5M6 0h4.5M0 -10.5v4.5M0 6v4.5"/><circle class="tg" r="6.2"/><circle class="tc" r="1.6"/>`+
+   `<g class="ndl"><path d="M46 -2.1L1.5 -.1"/><path class="hub" d="M56 -2.6L46 -2.1"/></g></g>`+
   `</g></g></g>`+
   `<g class="ov o-ai">${net.map(([a,b])=>`<path d="M${C[a][0]} ${C[a][1]}L${C[b][0]} ${C[b][1]}"/>`).join('')}${C.map(c=>`<circle cx="${c[0]}" cy="${c[1]}" r="3.2"/>`).join('')}${[0,1,2,3].map(()=>`<g class="adot"><circle r="4.2" fill="url(#sgl)" stroke="none"/></g>`).join('')}</g></svg>`;
  const lastId=NV[NV.length-1].id;
- {const tv=host.querySelector('.geo #'+AT),tt=tv.getAttribute('transform');host.querySelector('.arv').setAttribute('transform',tt);tv.classList.add('tgt');
+ {const tv=host.querySelector('.geo #'+AT),tt=tv.getAttribute('transform');host.querySelector('.arv').setAttribute('transform',tt);
   /* vizör çerçevesi omurun eğimini izlemez, dik durur */
-  host.querySelector('.arv .fr').setAttribute('transform',`rotate(${f1(-ROT-(+(/rotate\(([-\d.]+)\)/.exec(tt)||[0,0])[1]))} ${axm} ${aym})`);}
+  host.querySelector('.arv .fr').setAttribute('transform',`rotate(${f1(-ROT-(+(/rotate\(([-\d.]+)\)/.exec(tt)||[0,0])[1]))})`);}
  [...host.querySelector('.geo').children].forEach(g=>{if(!keep.has(g.id))g.remove();else{if(g.id===lastId||g.id.endsWith('-'+lastId))g.classList.add('ctx');g.removeAttribute('id');}});
  /* sinir sinyali: tek parlak nokta, 5–10 sn arası rastgele aralıkla beyinden omuriliğe iner */
  if(!still){const sp=host.querySelector('#sigp'),dot=host.querySelector('.sdot'),SL=sp.getTotalLength(),DUR=420;let seen=0,tm=0;
