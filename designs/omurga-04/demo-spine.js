@@ -7,7 +7,7 @@ const drawSpine=()=>{
  const vb=SPINE_SVG.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/),VW=+vb[1],VH=+vb[2];
  const full=W>=330,labW=full?Math.min(180,W*.44):56,lx=W-labW,room=lx-24;
  const s=Math.min(H/VH,room/VW),sw=VW*s,sh=VH*s,ox=Math.max(0,(room-sw)/2),oy=(H-sh)/2;
- const inner=SPINE_SVG.replace('<svg class="sp" ',`<svg class="sp" x="${f1(ox)}" y="${f1(oy)}" width="${f1(sw)}" height="${f1(sh)}" `);
+ const inner=SPINE_SVG.replace('<svg class="sp" ',`<svg class="sp" x="${f1(ox)}" y="${f1(oy)}" width="${f1(sw)}" height="${f1(sh)}" style="width:${f1(sw)}px;height:${f1(sh)}px" `);
  sp.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}">${inner}<g class="labs"></g></svg>`;
  const q=c=>[...sp.querySelectorAll(c)],vs=q('.sp-v'),labs=sp.querySelector('.labs');
  let t='';
