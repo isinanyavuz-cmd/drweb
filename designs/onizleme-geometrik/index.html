@@ -403,24 +403,6 @@ details li span{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}
     <p class="inst"><svg class="ic" aria-hidden="true"><use href="#i-inst"/></svg>İstanbul Üniversitesi Çapa Tıp Fakültesi</p>
    </div>
   </div>
-  <div class="strip">
-   <div class="strip-h">
-    <p>Kariyer omurgası · 2009–2027</p>
-    <a href="#yolculuk"><i class="cue" aria-hidden="true"></i><span>Kaydırın, hikâye on bölümde ilerlesin</span></a>
-   </div>
-   <nav class="vt" id="vt" aria-label="Kariyer bölümleri">
-    <a href="#b1"><i></i><b>2009</b><span>Tıp eğitimi</span></a>
-    <a href="#b2"><i></i><b>2015</b><span>Hekim</span></a>
-    <a href="#b3"><i></i><b>2016</b><span>Tıpta uzmanlık</span></a>
-    <a href="#b4"><i></i><b>2021</b><span>Bir fikre destek</span></a>
-    <a href="#b5"><i></i><b>2022</b><span>Tez ve yurt dışı</span></a>
-    <a href="#b6"><i></i><b>2023</b><span>Beyin damarlarına uzanan bir seri</span></a>
-    <a href="#b7"><i></i><b>2024</b><span>Doktora</span></a>
-    <a href="#b8"><i></i><b>2025</b><span>Öğretim üyeliği</span></a>
-    <a href="#b9"><i></i><b>2026</b><span>Hamidiye Etfal</span></a>
-    <a href="#b10" class="now"><i></i><b>2027</b><span>Bugün</span></a>
-   </nav>
-  </div>
  </div>
 </section>
 
@@ -617,12 +599,12 @@ let cur=0,P=0,SPN=null;
 const sp=$("spine");
 const drawSpine=()=>{
  const W=sp.clientWidth,H=sp.clientHeight;if(!W||!H){SPN=null;return;}
- const labW=58,room=W-labW;
+ const labW=58,room=W-labW,shrink=.84;
  const VIS=[];for(let j=CTX[0];j<=CTX[1];j++)VIS.push(j);
  const keep=new Set(VIS.map(j=>GEO.levels[j].id));VIS.slice(0,-1).forEach(j=>keep.add(`disc-${GEO.levels[j].id}-${GEO.levels[j+1].id}`));
  sp.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}"><g class="geo" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${GEO_SVG}</g></svg>`;
  const geo=sp.querySelector('.geo');[...geo.children].forEach(e=>{if(!keep.has(e.id))e.remove();});
- const bb=geo.getBBox(),k=Math.min((H-12)/bb.height,room/bb.width),ox=(room-bb.width*k)/2-bb.x*k,oy=(H-bb.height*k)/2-bb.y*k;
+ const bb=geo.getBBox(),k=Math.min((H-12)/bb.height,room/bb.width)*shrink,ox=8-bb.x*k,oy=(H-bb.height*k)/2-bb.y*k;
  const G=p=>[ox+p[0]*k,oy+p[1]*k];
  geo.setAttribute('transform',`translate(${f1(ox)} ${f1(oy)}) scale(${k.toFixed(4)})`);geo.style.setProperty('--sw',(1.5/k).toFixed(3));
  const cn=VIS.map(j=>GEO.levels[j].canal),a0=cn[0],a1=cn[1],z0=cn[cn.length-1],z1=cn[cn.length-2];
