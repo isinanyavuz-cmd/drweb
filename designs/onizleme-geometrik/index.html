@@ -157,13 +157,13 @@ main:focus{outline:none}
 .journey{background:var(--paper)}
 .journey>.in{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,3vw,40px)}
 .stick{position:sticky;top:80px;height:calc(100svh - 100px);max-height:760px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:16px}
-.yrbox{display:flex;align-items:flex-end;justify-content:flex-start;gap:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.yrbox{display:flex;align-items:last baseline;justify-content:flex-start;gap:14px;margin-right:-16px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .yr{font:400 clamp(30px,3vw,40px)/.95 var(--serif);letter-spacing:-.04em;font-variant-numeric:lining-nums tabular-nums;color:var(--green)}
 :root[data-theme=dark] .yr{color:var(--bone-on)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .yr{color:var(--bone-on)}}
-.yrmeta{text-align:left;padding-bottom:6px}
+.yrmeta{text-align:left;flex:1 1 auto;min-width:0}
 .yrmeta .k{font:500 12px/1 var(--mono);letter-spacing:.12em;color:var(--mute);font-variant-numeric:tabular-nums}
-.yrmeta .t{font:500 16px/1.3 var(--sans);color:var(--ink);margin-top:6px;max-width:18ch}
+.yrmeta .t{font:500 14.5px/1.3 var(--sans);color:var(--ink);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.005em}
 .spine{position:relative;min-height:320px}
 .spine svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .spine .vb{cursor:pointer}
