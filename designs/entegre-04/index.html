@@ -137,11 +137,12 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
 /* ---------- kariyer: yapışkan geometrik omurga ---------- */
 .journey .in{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr);gap:clamp(28px,4vw,56px)}
 .stick{position:sticky;top:84px;height:calc(100svh - 110px);max-height:560px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px}
-.yrbox{display:flex;align-items:last baseline;gap:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
-.yr{font:600 40px/.95 Fraunces,serif;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;color:var(--navy)}
+.yrbox{display:flex;align-items:flex-start;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.yr{font:600 52px/1 Fraunces,serif;letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;color:var(--navy)}
 .yrmeta{flex:1 1 auto;min-width:0}
-.yrmeta .k{font-size:11.5px;font-weight:600;letter-spacing:.12em;color:var(--accent-ink);text-transform:uppercase;font-variant-numeric:tabular-nums}
-.yrmeta .t{font-size:14.5px;font-weight:500;color:var(--ink);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stick .yr{margin-top:-5.1px;margin-bottom:-12px}
+.yrmeta .k{font-size:12px;line-height:1;font-weight:600;letter-spacing:.12em;color:var(--accent-ink);text-transform:uppercase;font-variant-numeric:tabular-nums}
+.yrmeta .t{font-size:15px;line-height:1;font-weight:500;color:var(--ink);margin-top:14.5px;padding-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .spine{position:relative;min-height:300px}
 .spine svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .spine .vb{cursor:pointer}
@@ -425,10 +426,19 @@ const place=()=>{
 const paint=()=>{
  if(painted===cur)return;painted=cur;
  if(SPN){SPN.lbls.forEach((t,i)=>t.setAttribute('class','lbl'+(i===cur?' on':i<cur?' done':'')));SPN.leads.forEach((t,i)=>t.setAttribute('class','lead-l'+(i===cur?' on':i<cur?' done':'')));}
- $('yr').textContent=CH[cur].y;$('yrk').textContent=`${pad(cur)} / ${pad(N-1)}`;$('yr2').textContent=CH[cur].y;$('yrk2').textContent=`${pad(cur)} / ${pad(N-1)}`;$('yrt2').textContent=CH[cur].h;[...$('segs').children].forEach((l,i)=>l.className=i===cur?'cur':i<cur?'done':'');$('yrt').textContent=CH[cur].h;
+ countTo(+CH[cur].y);$('yrk').textContent=`${pad(cur)} / ${pad(N-1)}`;$('yrk2').textContent=`${pad(cur)} / ${pad(N-1)}`;$('yrt2').textContent=CH[cur].h;[...$('segs').children].forEach((l,i)=>l.className=i===cur?'cur':i<cur?'done':'');$('yrt').textContent=CH[cur].h;
  chs.forEach((c,i)=>{c.classList.toggle('is-on',i===cur);c.classList.toggle('done',i<cur);});
 };
 new ResizeObserver(drawSpine).observe(sp);
+/* yıl sayacı: bölüme gelince ve her yıl değişiminde sayarak ilerler */
+let shown=still?null:2000,goal=null,seen=still,anim=0;
+const setYr=v=>{$('yr').textContent=v;$('yr2').textContent=v;};
+const run=()=>{cancelAnimationFrame(anim);if(shown===null||shown===goal){shown=goal;setYr(goal);return;}
+ const a=shown,t=goal,t0=performance.now(),d=Math.min(1100,350+Math.abs(t-a)*45);
+ const step=now=>{const p=Math.min(1,(now-t0)/d),e=1-Math.pow(1-p,3),v=Math.round(a+(t-a)*e);if(v!==shown){shown=v;setYr(v);}if(p<1)anim=requestAnimationFrame(step);};
+ anim=requestAnimationFrame(step);};
+const countTo=t=>{goal=t;if(seen)run();else setYr(shown);};
+if(!still)new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){seen=true;ob.disconnect();run();}}),{threshold:.15}).observe($('kariyer'));
 
 /* ---------- öne çıkan araştırma: ilgili yıl omurlarıyla bağ ---------- */
 const rs=$('rs'),rsv=$('rsv'),rli=[...rs.querySelectorAll('.tl li')];
@@ -443,7 +453,7 @@ const drawRs=()=>{
  RL.forEach((o,n)=>{const v=Q(svg,o.id);v.classList.add('hit');
   const bx=box(o.id),tp=m.G(GEO.levels[LV[o.k-1]].tip),yy=tp[1],x1=tp[0]+3;
   const lr=o.li.getBoundingClientRect(),dx=lr.left-rr.left-13,dy=lr.top-rr.top+13;
-  const sx=x1+14,vx=dx-26+8*n,r=Math.min(10,Math.abs(dy-yy)/2),sg=dy<yy?-1:1,d=`M${f1(sx)} ${f1(yy)}H${f1(vx-r)}Q${f1(vx)} ${f1(yy)} ${f1(vx)} ${f1(yy+sg*r)}V${f1(dy-sg*r)}Q${f1(vx)} ${f1(dy)} ${f1(vx+r)} ${f1(dy)}H${f1(dx)}`;
+  const sx=x1+14,mx=(sx+dx)/2,d=`M${f1(sx)} ${f1(yy)}C${f1(mx)} ${f1(yy)} ${f1(mx)} ${f1(dy)} ${f1(dx)} ${f1(dy)}`;
   s+=`<path class="lk" data-n="${n}" d="${d}"/>`;
   s+=`<rect class="vh" data-n="${n}" x="${f1(bx.l-30)}" y="${f1(bx.t)}" width="${f1(bx.r-bx.l+34)}" height="${f1(bx.b-bx.t)}"/>`;});
  svg.insertAdjacentHTML('beforeend',s);
