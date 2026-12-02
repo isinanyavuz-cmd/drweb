@@ -11,8 +11,8 @@
 <style>
 /* Entegre 04 · lacivert/altın temel + geometrik kariyer omurgası
    Omurga Kariyer bölümünde (T3–T12, 2009–2027) kaydırdıkça ilerler; "Öne çıkan araştırma"daki
-   2021, 2022 ve 2026 adımları aynı omurganın T6, T7 ve T11 omurlarına çizgiyle bağlanır. */
-:root{--ink:#0e1a2b;--ink2:#41506a;--bg:#f7f5f0;--card:#fff;--navy:#0b2545;--accent:#b8893b;--accent-ink:#86611f;--line:#e3ded2;--bone:#d3cbb9;--bone-done:#c79e58}
+   2021, 2022 ve 2026 adımları aynı omurganın ilgili yıl omurlarına çizgiyle bağlanır. */
+:root{--ink:#0e1a2b;--ink2:#41506a;--bg:#f7f5f0;--card:#fff;--navy:#0b2545;--accent:#b8893b;--accent-ink:#76541a;--line:#e3ded2;--bone:#d3cbb9;--bone-done:#c79e58}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
@@ -40,6 +40,7 @@ nav a{margin-left:22px;text-decoration:none;font-size:14px;color:var(--ink2)}nav
 .stat b{display:block;font-family:Fraunces,serif;font-size:42px;font-weight:600}
 .stat span{font-size:13px;color:#b9c4d6}
 section{padding:80px 0}
+.ch{scroll-margin-top:0}
 section h2{font-size:clamp(28px,4vw,40px);margin:8px 0 28px}
 .feature{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
 .feature p{color:var(--ink2);font-size:17px;margin:0}
@@ -80,10 +81,8 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
 .rs .tl li:before{transition:transform .3s,box-shadow .3s}
 .rs.hover .tl li:not(.hot){opacity:.55}
 .rs .tl li.hot:before{transform:scale(1.15);box-shadow:0 0 0 5px rgba(184,137,59,.18)}
-.lvl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;font-weight:600;color:var(--navy);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:3px 10px 3px 4px}
-.lvl b{display:inline-grid;place-items:center;min-width:28px;height:20px;border-radius:99px;background:var(--navy);color:#fff;font-size:11px;letter-spacing:.02em;padding:0 6px}
+.lvl{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12.5px;font-weight:600;color:var(--navy);text-decoration:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 12px}
 .lvl:hover{border-color:var(--accent)}
-.lvl:hover b{background:var(--accent)}
 .rsv{position:absolute;inset:0;pointer-events:none;overflow:visible}
 .rsv svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 .rsv .geo{color:var(--bone);stroke-width:var(--sw,1.3)}
@@ -140,27 +139,37 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
 .ch ul b{color:var(--ink);font-weight:600}
 .ch .badge{display:inline-block;margin-left:10px;padding:2px 8px;border-radius:99px;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}
 .ch.now .badge{background:var(--navy);color:#fff}
+.ch .badge.cont{background:#e4ebf5;color:var(--navy)}
 .ch.next .badge{border:1px solid var(--accent);color:var(--accent-ink)}
 .ch .rlink{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:600;color:var(--accent-ink);text-decoration:none}
 .ch .rlink:before{content:"";width:7px;height:7px;transform:rotate(45deg);background:var(--accent)}
 .ch .rlink:hover{color:var(--navy)}
-.chw{position:relative}.jrail{display:none}
+.chw{position:relative}.jrail,.mini,.ch .yb{display:none}
+.yrbox{transition:opacity .25s}.stick.rel .yrbox{opacity:0}
 
 @media(max-width:800px){
  header .wrap{height:56px}
  .brand{font-size:15px}
- nav a{margin-left:14px;font-size:13px}
- nav a:nth-child(n+4){display:none}
- @media(max-width:440px){nav a:nth-child(2){display:none}}
- .hero{padding:32px 0 40px}
- .hero-grid{grid-template-columns:1fr;gap:20px}
- .portrait{width:128px;height:160px;min-height:0;order:-1}
+ nav{flex:1 1 auto;justify-content:flex-end}
+ nav a{margin-left:0;padding:0 7px;font-size:13px;min-height:44px;display:inline-flex;align-items:center}
+ .hero{padding:24px 0 30px}
+ .hero-grid{grid-template-columns:112px minmax(0,1fr);gap:0 16px;align-items:end}
+ .hero-grid>div:first-child{display:contents}
+ .hero .eyebrow{grid-column:2;grid-row:1;align-self:end;font-size:11px;letter-spacing:.1em}
+ .hero h1{grid-column:2;grid-row:2;align-self:start;margin:6px 0 0}
+ .hero p{grid-column:1/-1;grid-row:3;margin-top:18px}
+ .portrait{grid-column:1;grid-row:1/3;width:112px;height:140px;min-height:0}
  .portrait img{border-radius:12px}
- .hero h1{margin:10px 0 14px}
- .hero h1 .ad{white-space:normal;font-size:clamp(30px,8.6vw,42px)}
- .hero p{font-size:16px}
- .stats{grid-template-columns:repeat(2,1fr);margin-top:32px;gap:20px 16px}
- .stat b{font-size:34px}
+ .hero h1 .unvan{font-size:17px;margin-bottom:2px}
+ .hero h1 .ad{white-space:normal;font-size:clamp(26px,7.4vw,34px);line-height:1.08}
+ .hero p{font-size:15.5px;line-height:1.6}
+ .stats{grid-template-columns:repeat(2,1fr);margin-top:22px;gap:14px 16px}
+ .stat{padding-top:8px}
+ .stat b{font-size:28px}
+ .stat span{font-size:12.5px;line-height:1.4;display:block}
+ .filters button{min-height:44px}
+ .lvl,.ch .rlink{min-height:44px}
+ .links a{min-height:44px;display:inline-flex;align-items:center}
  section{padding:56px 0}
  .feature,.two{grid-template-columns:1fr;gap:28px}
  .grid{grid-template-columns:1fr}
@@ -170,15 +179,25 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
  .journey .in{grid-template-columns:1fr}
  .stick{display:none}
  .js .ch:not(.is-on){opacity:1}
- .chw{position:relative;padding-left:30px}
- .jrail{display:block;position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:var(--line)}
+ .mini{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 14px;position:sticky;top:56px;z-index:4;margin:0 -24px 8px;padding:10px 24px 12px;background:rgba(239,235,225,.95);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+ .mini .yr{font-size:34px;grid-row:span 2}
+ .mini .t{margin:0;font-size:14px;font-weight:500;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .mini .t small{font-size:11.5px;font-weight:600;letter-spacing:.08em;color:var(--accent-ink);margin-right:8px;font-variant-numeric:tabular-nums}
+ .segs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+ .segs li{height:8px;border-radius:3px;background:var(--bone);transition:background .3s}
+ .segs li.done{background:var(--accent)}
+ .segs li.cur{background:var(--navy)}
+ .chw{position:relative;padding-left:62px}
+ .jrail{display:block;position:absolute;left:22px;top:12px;bottom:12px;width:3px;border-radius:2px;background:var(--line)}
  .jrail i{display:block;width:100%;height:100%;background:var(--accent);transform-origin:50% 0;transform:scaleY(0)}
- .ch{border-top:0;padding:0 0 26px}
- .ch:first-child{padding-top:0}
- .ch:before{content:"";position:absolute;left:-29px;top:5px;width:14px;height:14px;border-radius:50%;background:#efebe1;border:2px solid var(--bone);box-sizing:border-box;transition:all .3s}
- .ch.done:before{background:var(--accent);border-color:var(--accent)}
- .ch.is-on:before{background:var(--navy);border-color:var(--navy);box-shadow:0 0 0 4px rgba(11,37,69,.12)}
+ .ch{border-top:0;padding:20px 0 24px;scroll-margin-top:52px}
+ .ch:first-child{padding-top:8px}
+ .ch .yb{display:grid;place-items:center;position:absolute;left:-62px;top:18px;width:48px;height:28px;border-radius:8px;background:#e2dccd;color:var(--ink2);font-size:12px;font-weight:600;font-variant-numeric:tabular-nums;box-shadow:0 0 0 4px #efebe1;transition:background .3s,color .3s,transform .3s}
+ .ch:first-child .yb{top:6px}
+ .ch.done .yb{background:var(--accent);color:#fff}
+ .ch.is-on .yb{background:var(--navy);color:#fff;transform:scale(1.06)}
 }
+@media(max-width:480px){.brand{display:none}nav{justify-content:space-between}nav a{padding:0 4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.halo{animation:none}.rsv .lk{transition:none}}
 @media print{header,.stick,.jrail{display:none!important}.journey .in{grid-template-columns:1fr}.js .ch{opacity:1!important}}
 </style>
@@ -208,9 +227,9 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
 <div class="rs" id="rs">
 <div class="rsv" id="rsv" aria-hidden="true"></div>
 <ol class="tl">
-<li data-k="4"><time datetime="2021">2021</time><h3>AO Spine Research Start-Up Grant</h3><p>Kadavra modelinde etkinliği araştıran proje desteklendi. Görev: proje yürütücüsü.</p><a class="lvl" href="#k4"><b>T6</b>Kariyerde 2021</a></li>
-<li data-k="5"><time datetime="2022">2022</time><h3>Uzmanlık tezi ve kongre sunumu</h3><p>İstanbul Tıp Fakültesi'nde uzmanlık tezi. Pilot çalışma Türk Nöroşirürji Derneği 35. Bilimsel Kongresi'nde sunuldu.</p><a class="lvl" href="#k5"><b>T7</b>Kariyerde 2022</a></li>
-<li data-k="9"><time datetime="2026">2026</time><h3>Operative Neurosurgery</h3><p>İlk yazar olarak yayımlanan kadavra çalışması.</p><a class="lvl" href="#k9"><b>T11</b>Kariyerde 2026</a></li>
+<li data-k="4"><time datetime="2021">2021</time><h3>AO Spine Research Start-Up Grant</h3><p>Kadavra modelinde etkinliği araştıran proje desteklendi. Görev: proje yürütücüsü.</p><a class="lvl" href="#k4">Kariyerde 2021 <span aria-hidden="true">→</span></a></li>
+<li data-k="5"><time datetime="2022">2022</time><h3>Uzmanlık tezi ve kongre sunumu</h3><p>İstanbul Tıp Fakültesi'nde uzmanlık tezi. Pilot çalışma Türk Nöroşirürji Derneği 35. Bilimsel Kongresi'nde sunuldu.</p><a class="lvl" href="#k5">Kariyerde 2022 <span aria-hidden="true">→</span></a></li>
+<li data-k="9"><time datetime="2026">2026</time><h3>Operative Neurosurgery</h3><p>İlk yazar olarak yayımlanan kadavra çalışması.</p><a class="lvl" href="#k9">Kariyerde 2026 <span aria-hidden="true">→</span></a></li>
 </ol>
 </div></div></section>
 
@@ -225,7 +244,8 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
 </div></div></section>
 
 <section id="yayinlar"><div class="wrap"><div class="eyebrow">Bilimsel çalışmalar</div><h2>Yayınlar ve bildiriler</h2>
-<div class="filters" id="filters"></div>
+<h3 style="margin:0 0 14px;font-size:22px">Seçilmiş makaleler</h3>
+<div class="filters" id="filters" role="group" aria-label="Makaleleri konuya göre süz"></div>
 <div id="pubs"></div>
 <h3 style="margin:40px 0 14px;font-size:22px">Seçilmiş kongre bildirileri</h3>
 <ul class="conf">
@@ -243,17 +263,18 @@ footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
 </div>
 <div>
 <div class="eyebrow">Özgeçmiş</div><h2>Eğitim ve kariyer</h2>
+<div class="mini" aria-hidden="true"><div class="yr" id="yr2">2009</div><p class="t"><small id="yrk2">01 / 10</small><span id="yrt2"></span></p><ol class="segs" id="segs"><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li></ol></div>
 <div class="chw"><div class="jrail" aria-hidden="true"><i id="jrail"></i></div><ol class="chs" id="chs">
-<li class="ch" id="k1" data-y="2009"><time datetime="2009"><span class="no">01</span>2009 – 2015</time><h3>Tıp eğitimi</h3><p class="where">İstanbul Üniversitesi İstanbul Tıp Fakültesi</p></li>
-<li class="ch" id="k2" data-y="2015"><time datetime="2015"><span class="no">02</span>2015 – 2016</time><h3>Hekim</h3><p class="where">Avcılar Toplum Sağlığı Merkezi, İstanbul</p><p>Mezuniyetin ardından bir yıl birinci basamakta çalıştı.</p></li>
-<li class="ch" id="k3" data-y="2016"><time datetime="2016"><span class="no">03</span>2016 – 2022</time><h3>Tıpta uzmanlık</h3><p class="where">İstanbul Tıp Fakültesi, Beyin ve Sinir Cerrahisi</p><ul><li><b>World Neurosurgery, 2019 ve 2020:</b> travmatik miyelopati; osteoporotik kırıklarda vertebral augmentasyon.</li><li><b>AO Spine üyeliği,</b> 2020</li></ul></li>
-<li class="ch" id="k4" data-y="2021" data-r="1"><time datetime="2021"><span class="no">04</span>2021</time><h3>AO Spine araştırma desteği</h3><p class="where">AO Spine Research Start-Up Grant, proje yürütücüsü</p><p>Artırılmış gerçeklik gözlüğünün faset eklem enjeksiyonlarındaki etkinliğini kadavra modelinde araştıran proje desteklendi.</p><a class="rlink" href="#one-cikan">Öne çıkan araştırma · T6</a></li>
-<li class="ch" id="k5" data-y="2022" data-r="1"><time datetime="2022"><span class="no">05</span>2022</time><h3>Tez ve yurt dışı</h3><p class="where">Wisconsin-Madison Üniversitesi, ABD · UMC Utrecht, Hollanda</p><p>Artırılmış gerçeklik projesi uzmanlık tezi olarak tamamlandı; pilot çalışma TND 35. Bilimsel Kongresi'nde sunuldu.</p><ul><li><b>UMC Utrecht:</b> AO Spine kısa dönem bursu, Ortopedi Bölümü.</li><li><b>Wisconsin-Madison:</b> Nöroşirürji Bölümü, araştırma gözlemciliği.</li></ul><a class="rlink" href="#one-cikan">Öne çıkan araştırma · T7</a></li>
-<li class="ch" id="k6" data-y="2023"><time datetime="2023"><span class="no">06</span>2023</time><h3>Anevrizma serisi</h3><p class="where">Neurocirugía</p><p>Arka dolaşım anevrizmalarında, 13'ü akım çevirici olmak üzere 81 olguluk tek ekip deneyimi yayımlandı.</p></li>
-<li class="ch" id="k7" data-y="2024"><time datetime="2024"><span class="no">07</span>2024 –</time><h3>Doktora</h3><p class="where">Atatürk Üniversitesi Sağlık Bilimleri Enstitüsü, Tıbbi Farmakoloji</p><p>Cerrahi uzmanlığın yanında doktora eğitimine başladı; TÜBİTAK 2211 bursiyeri.</p></li>
-<li class="ch" id="k8" data-y="2025"><time datetime="2025"><span class="no">08</span>2025 – 2026</time><h3>Dr. Öğr. Üyesi, Anabilim Dalı Başkanı</h3><p class="where">Sağlık Bilimleri Üniversitesi Erzurum Tıp Fakültesi, Beyin ve Sinir Cerrahisi</p></li>
-<li class="ch now" id="k9" data-y="2026" data-r="1"><time datetime="2026"><span class="no">09</span>2026 –</time><span class="badge">Bugün</span><h3>İstanbul'a dönüş</h3><p class="where">Hamidiye Etfal Eğitim ve Araştırma Hastanesi, Seyrantepe</p><p>Beyin ve sinir cerrahisi alanında görev yapıyor. 2021'de başlayan artırılmış gerçeklik çalışması bu yıl Operative Neurosurgery'de ilk yazar olarak yayımlandı.</p><a class="rlink" href="#one-cikan">Öne çıkan araştırma · T11</a></li>
-<li class="ch next" id="k10" data-y="2027"><time datetime="2027-01"><span class="no">10</span>Ocak 2027</time><span class="badge">Yakında</span><h3>Yeni görev</h3><p class="where">İstanbul Üniversitesi Çapa Tıp Fakültesi</p><p>2027 yılbaşından itibaren İstanbul Üniversitesi Çapa Tıp Fakültesi'nde görev alacak.</p></li>
+<li class="ch" id="k1" data-y="2009"><span class="yb" aria-hidden="true">2009</span><time datetime="2009"><span class="no">01</span>2009 – 2015</time><h3>Tıp eğitimi</h3><p class="where">İstanbul Üniversitesi İstanbul Tıp Fakültesi</p></li>
+<li class="ch" id="k2" data-y="2015"><span class="yb" aria-hidden="true">2015</span><time datetime="2015"><span class="no">02</span>2015 – 2016</time><h3>Hekim</h3><p class="where">Avcılar Toplum Sağlığı Merkezi, İstanbul</p><p>Mezuniyetin ardından bir yıl birinci basamakta çalıştı.</p></li>
+<li class="ch" id="k3" data-y="2016"><span class="yb" aria-hidden="true">2016</span><time datetime="2016"><span class="no">03</span>2016 – 2022</time><h3>Tıpta uzmanlık</h3><p class="where">İstanbul Tıp Fakültesi, Beyin ve Sinir Cerrahisi</p><ul><li><b>World Neurosurgery, 2019 ve 2020:</b> travmatik miyelopati; osteoporotik kırıklarda vertebral augmentasyon.</li><li><b>AO Spine üyeliği,</b> 2020</li></ul></li>
+<li class="ch" id="k4" data-y="2021" data-r="1"><span class="yb" aria-hidden="true">2021</span><time datetime="2021"><span class="no">04</span>2021</time><h3>AO Spine araştırma desteği</h3><p class="where">AO Spine Research Start-Up Grant, proje yürütücüsü</p><p>Artırılmış gerçeklik gözlüğünün faset eklem enjeksiyonlarındaki etkinliğini kadavra modelinde araştıran proje desteklendi.</p><a class="rlink" href="#one-cikan">Öne çıkan araştırma</a></li>
+<li class="ch" id="k5" data-y="2022" data-r="1"><span class="yb" aria-hidden="true">2022</span><time datetime="2022"><span class="no">05</span>2022</time><h3>Tez ve yurt dışı</h3><p class="where">Wisconsin-Madison Üniversitesi, ABD · UMC Utrecht, Hollanda</p><p>Artırılmış gerçeklik projesi uzmanlık tezi olarak tamamlandı; pilot çalışma TND 35. Bilimsel Kongresi'nde sunuldu.</p><ul><li><b>UMC Utrecht:</b> AO Spine kısa dönem bursu, Ortopedi Bölümü.</li><li><b>Wisconsin-Madison:</b> Nöroşirürji Bölümü, araştırma gözlemciliği.</li></ul><a class="rlink" href="#one-cikan">Öne çıkan araştırma</a></li>
+<li class="ch" id="k6" data-y="2023"><span class="yb" aria-hidden="true">2023</span><time datetime="2023"><span class="no">06</span>2023</time><h3>Anevrizma serisi</h3><p class="where">Neurocirugía</p><p>Arka dolaşım anevrizmalarında, 13'ü akım çevirici olmak üzere 81 olguluk tek ekip deneyimi yayımlandı.</p></li>
+<li class="ch" id="k7" data-y="2024"><span class="yb" aria-hidden="true">2024</span><time datetime="2024"><span class="no">07</span>2024 –</time><span class="badge cont">Devam ediyor</span><h3>Doktora</h3><p class="where">Atatürk Üniversitesi Sağlık Bilimleri Enstitüsü, Tıbbi Farmakoloji</p><p>Cerrahi uzmanlığın yanında doktora eğitimine başladı; TÜBİTAK 2211 bursiyeri.</p></li>
+<li class="ch" id="k8" data-y="2025"><span class="yb" aria-hidden="true">2025</span><time datetime="2025"><span class="no">08</span>2025 – 2026</time><h3>Dr. Öğr. Üyesi, Anabilim Dalı Başkanı</h3><p class="where">Sağlık Bilimleri Üniversitesi Erzurum Tıp Fakültesi, Beyin ve Sinir Cerrahisi</p></li>
+<li class="ch now" id="k9" data-y="2026" data-r="1"><span class="yb" aria-hidden="true">2026</span><time datetime="2026"><span class="no">09</span>2026 –</time><span class="badge">Bugün</span><h3>İstanbul'a dönüş</h3><p class="where">Hamidiye Etfal Eğitim ve Araştırma Hastanesi, Seyrantepe</p><p>Beyin ve sinir cerrahisi alanında görev yapıyor. 2021'de başlayan artırılmış gerçeklik çalışması bu yıl Operative Neurosurgery'de ilk yazar olarak yayımlandı.</p><a class="rlink" href="#one-cikan">Öne çıkan araştırma</a></li>
+<li class="ch next" id="k10" data-y="2027"><span class="yb" aria-hidden="true">2027</span><time datetime="2027-01"><span class="no">10</span>Ocak 2027</time><span class="badge">Yakında</span><h3>Yeni görev</h3><p class="where">İstanbul Üniversitesi Çapa Tıp Fakültesi</p><p>2027 yılbaşından itibaren İstanbul Üniversitesi Çapa Tıp Fakültesi'nde görev alacak.</p></li>
 </ol></div>
 </div>
 </div></section>
@@ -283,7 +304,7 @@ const cats=["Tümü","Omurga","Damar","Çocuk","Travma","Teknoloji"];
 const F=document.getElementById("filters"),L=document.getElementById("pubs");
 function draw(c){L.innerHTML=P.filter(p=>c==="Tümü"||p.c.includes(c)).map(p=>`<div class="pub"><div class="y">${p.y}</div><div><h3>${p.t}</h3><p>${p.f?'<span class="tag">İLK YAZAR</span>':''}<span class="tag">${p.i}</span>${p.j}</p></div></div>`).join("");
 F.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===c))}
-cats.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=()=>draw(c);F.appendChild(b)});
+cats.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.setAttribute("aria-label",c==="Tümü"?"Tüm makaleleri göster":c+" konulu makaleleri göster");b.onclick=()=>draw(c);F.appendChild(b)});
 draw("Tümü");
 </script>
 <script>
@@ -356,12 +377,12 @@ const place=()=>{
 const paint=()=>{
  if(painted===cur)return;painted=cur;
  if(SPN){SPN.lbls.forEach((t,i)=>t.setAttribute('class','lbl'+(i===cur?' on':i<cur?' done':'')));SPN.leads.forEach((t,i)=>t.setAttribute('class','lead-l'+(i===cur?' on':i<cur?' done':'')));}
- $('yr').textContent=CH[cur].y;$('yrk').textContent=`${pad(cur)} / ${pad(N-1)} · ${GEO.levels[LV[cur]].id}`;$('yrt').textContent=CH[cur].h;
+ $('yr').textContent=CH[cur].y;$('yrk').textContent=`${pad(cur)} / ${pad(N-1)}`;$('yr2').textContent=CH[cur].y;$('yrk2').textContent=`${pad(cur)} / ${pad(N-1)}`;$('yrt2').textContent=CH[cur].h;[...$('segs').children].forEach((l,i)=>l.className=i===cur?'cur':i<cur?'done':'');$('yrt').textContent=CH[cur].h;
  chs.forEach((c,i)=>{c.classList.toggle('is-on',i===cur);c.classList.toggle('done',i<cur);});
 };
 new ResizeObserver(drawSpine).observe(sp);
 
-/* ---------- öne çıkan araştırma: T6, T7, T11 ile bağ ---------- */
+/* ---------- öne çıkan araştırma: ilgili yıl omurlarıyla bağ ---------- */
 const rs=$('rs'),rsv=$('rsv'),rli=[...rs.querySelectorAll('.tl li')];
 const RL=rli.map(li=>{const k=+li.dataset.k;return{li,k,id:GEO.levels[LV[k-1]].id};});
 let RSN=null;
@@ -376,7 +397,6 @@ const drawRs=()=>{
   const lr=o.li.getBoundingClientRect(),dx=lr.left-rr.left-23,dy=lr.top-rr.top+13;
   const mx=(x1+dx)/2,d=`M${f1(x1)} ${f1(yy)}C${f1(mx)} ${f1(yy)} ${f1(mx)} ${f1(dy)} ${f1(dx)} ${f1(dy)}`;
   s+=`<path class="lk" data-n="${n}" d="${d}"/>`;
-  s+=`<text class="lt" data-n="${n}" x="${f1(bx.l-4)}" y="${f1(yy)}" text-anchor="end" dominant-baseline="central">${o.id}</text>`;
   s+=`<rect class="vh" data-n="${n}" x="${f1(bx.l-30)}" y="${f1(bx.t)}" width="${f1(bx.r-bx.l+34)}" height="${f1(bx.b-bx.t)}"/>`;});
  svg.insertAdjacentHTML('beforeend',s);
  svg.querySelectorAll('.lk').forEach(p=>p.style.setProperty('--l',f1(p.getTotalLength()+2)));
@@ -393,12 +413,13 @@ if(still)rsv.classList.add('in');
 else new IntersectionObserver((es,ob)=>es.forEach(e=>{if(e.isIntersecting){rsv.classList.add('in');ob.disconnect();}}),{threshold:.35}).observe(rs);
 
 /* ---------- kaydırma ---------- */
-const jr=$('jrail');let tick=0;
+const jr=$('jrail'),stk=document.querySelector('.stick'),mini=document.querySelector('.mini');let tick=0;
 const onScroll=()=>{tick=0;
- const vh=innerHeight,ref=vh*.32,tops=chs.map(c=>c.getBoundingClientRect().top),cr=$('chs').getBoundingClientRect();
+ const vh=innerHeight,mm=mini&&mini.offsetParent,ref=mm?mini.getBoundingClientRect().bottom+40:vh*.32,tops=chs.map(c=>c.getBoundingClientRect().top),cr=$('chs').getBoundingClientRect();
  let i=0;while(i<N-1&&tops[i+1]<=ref)i++;
  const f=i<N-1?cl((ref-tops[i])/(tops[i+1]-tops[i])):0;
  Pp=i+f;cur=i;paint();place();
+ if(stk.offsetParent)stk.classList.toggle('rel',stk.getBoundingClientRect().top<83);
  if(jr.offsetParent)jr.style.transform=`scaleY(${cl((ref-cr.top)/cr.height).toFixed(4)})`;
 };
 addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(onScroll);}},{passive:true});
