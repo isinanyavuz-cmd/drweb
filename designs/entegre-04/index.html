@@ -420,7 +420,7 @@ const place=()=>{
  const pt=SPN.cord.getPointAtLength(Math.max(.01,Lx));
  SPN.dots.forEach(e=>{e.setAttribute('cx',f1(pt.x));e.setAttribute('cy',f1(pt.y));});
  const on=LV[cur];
- SPN.parts.forEach((els,j)=>{const c=j===on?'g-on':SPN.all[j]<=Lx+.5?'g-done':'';els.forEach(e=>{e.classList.remove('g-on','g-done');if(c)e.classList.add(c);});});
+ SPN.parts.forEach((els,j)=>{const c=j===on?'g-on':j<on?'g-done':'';els.forEach(e=>{e.classList.remove('g-on','g-done');if(c)e.classList.add(c);});});
 };
 const paint=()=>{
  if(painted===cur)return;painted=cur;
