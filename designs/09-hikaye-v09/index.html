@@ -38,6 +38,7 @@
  --serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
  --gut:max(5vw,16px);
  --ease:cubic-bezier(.2,.7,.2,1);
+ --barh:61px;
 }
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
@@ -70,6 +71,7 @@ a{color:inherit}
 .bar .in{display:flex;align-items:center;gap:24px;height:60px}
 .brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
 .brand b{font:500 17px/1 var(--serif);letter-spacing:-.01em}
+.brand b em{font-style:italic;font-weight:400;color:var(--on-green-2);margin-right:2px}
 .brand span{font:400 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--on-green-3)}
 .bar nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
 .bar nav::-webkit-scrollbar{display:none}
@@ -77,10 +79,10 @@ a{color:inherit}
 .bar nav a:hover{color:var(--on-green);background:rgba(255,255,255,.06)}
 .bar nav a[aria-current=true]{color:var(--on-green);background:rgba(255,255,255,.1)}
 .prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent-on-green);transform-origin:0 50%;transform:scaleX(0)}
-@media(max-width:720px){.brand{display:none}.bar nav{margin-left:-8px;margin-right:-8px}.bar nav a{padding:10px 9px;font-size:14px}.bar .in{height:56px}}
+@media(max-width:720px){.bar .in{flex-direction:column;align-items:stretch;gap:0;height:auto;padding-top:8px}.brand{justify-content:space-between;padding:4px 0 2px}.brand b{font-size:15px}.brand span{font-size:10px}.bar nav{margin-left:-8px;margin-right:-8px}.bar nav a{padding:10px 9px;font-size:14px}}
 
 /* ---------- açılış ---------- */
-.open{position:relative;overflow:hidden;background:var(--green);color:var(--on-green);padding-top:calc(env(safe-area-inset-top,0px) + clamp(100px,10vw,136px));padding-bottom:clamp(40px,5vw,64px);isolation:isolate}
+.open{position:relative;overflow:hidden;background:var(--green);color:var(--on-green);padding-top:calc(var(--barh) + clamp(40px,5vw,76px));padding-bottom:clamp(40px,5vw,64px);isolation:isolate}
 .open::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(241,247,244,.13) 1px,transparent 1.2px);background-size:18px 18px;-webkit-mask-image:linear-gradient(100deg,transparent 30%,#000 75%);mask-image:linear-gradient(100deg,transparent 30%,#000 75%)}
 .open::after{content:"";position:absolute;inset:auto 0 0 0;height:40%;z-index:-1;background:linear-gradient(180deg,transparent,var(--green-2))}
 /* portre ana sitedekiyle aynı ölçüde: genişlik clamp(96px,12.5vw,164px), 4:5, kimlik bloğu boyunca uzar */
@@ -137,7 +139,7 @@ a{color:inherit}
 
 .intro{padding-bottom:clamp(32px,4vw,48px)}
 .chs{counter-reset:ch}
-.ch{position:relative;min-height:54svh;padding-block:40px 72px;border-top:1px solid var(--line);transition:opacity .5s var(--ease)}
+.ch{position:relative;min-height:0;padding-block:40px 56px;border-top:1px solid var(--line);transition:opacity .5s var(--ease)}
 .ch:first-child{border-top:0;padding-top:8px}
 .js .ch:not(.is-on){opacity:.42}
 .ch .meta{display:flex;align-items:center;gap:12px;font:500 12.5px/1 var(--mono);letter-spacing:.08em;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -161,7 +163,7 @@ a{color:inherit}
  .journey>.in{grid-template-columns:1fr}
  .stick{display:none}
  .js .ch:not(.is-on){opacity:1}
- .mini{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 16px;position:sticky;top:56px;z-index:5;margin-inline:calc(-1*var(--gut));padding:12px var(--gut) 14px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+ .mini{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:4px 16px;position:sticky;top:var(--barh);z-index:5;margin-inline:calc(-1*var(--gut));padding:12px var(--gut) 14px;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
  .mini .yr{font-size:40px;grid-row:span 2}
  .mini .t{font:500 14px/1.2 var(--sans);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .mini .t small{font:500 11.5px/1 var(--mono);letter-spacing:.08em;color:var(--mute);margin-right:8px}
@@ -187,7 +189,7 @@ a{color:inherit}
 .track,.rail{position:absolute;left:11px;top:0;width:2px;height:0;border-radius:2px}
 .track{background:var(--line-2)}
 .rail{background:var(--accent);transition:height .5s var(--ease)}
-.st{position:relative;min-height:50svh;display:flex;flex-direction:column;justify-content:center;padding-block:24px;transition:opacity .5s var(--ease)}
+.st{position:relative;min-height:34svh;display:flex;flex-direction:column;justify-content:center;padding-block:24px;transition:opacity .5s var(--ease)}
 .js .st:not(.is-on){opacity:.45}
 .st .dot{position:absolute;left:-40px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;background:var(--paper-2);border:2px solid var(--line-2);display:grid;place-items:center;font:500 11px/1 var(--mono);letter-spacing:0;color:var(--mute);transition:all .4s var(--ease)}
 .st.done .dot{border-color:var(--accent);color:var(--accent)}
@@ -197,7 +199,7 @@ a{color:inherit}
 .st p{max-width:50ch;margin-top:12px;color:var(--ink-2)}
 @media(max-width:860px){
  .cl{grid-template-columns:1fr;gap:16px}
- .lum{top:68px;height:38svh;min-height:240px;z-index:4}
+ .lum{top:calc(var(--barh) + 12px);height:38svh;min-height:240px;z-index:4}
  .st{min-height:0;padding-block:32px}
  .js .st:not(.is-on){opacity:1}
 }
@@ -319,7 +321,7 @@ details li span{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}
 </svg>
 
 <header class="bar"><div class="in">
- <a class="brand" href="#ust"><b>Ali Ekrem Adıyaman</b><span>Nöroşirürji</span></a>
+ <a class="brand" href="#ust"><b><em>Dr. Öğr. Üyesi</em> Ali Ekrem Adıyaman</b><span>Neurosurgeon</span></a>
  <nav aria-label="Bölümler">
   <a href="#yolculuk">Yolculuk</a><a href="#klinik">Klinik odak</a><a href="#arastirma">Araştırma</a><a href="#yayinlar">Yayınlar</a>
  </nav>
@@ -433,6 +435,7 @@ details li span{display:block;color:var(--mute);font-size:14.5px;margin-top:4px}
 <script>
 {
 document.documentElement.classList.add('js');
+const setBar=()=>document.documentElement.style.setProperty('--barh',document.querySelector('.bar').offsetHeight+'px');setBar();new ResizeObserver(setBar).observe(document.querySelector('.bar'));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ic=(n,c='ic')=>`<svg class="${c}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
 /* t: ikon türü (doc yayın, talk bildiri, member üyelik, grant destek/burs, globe yurt dışı) */
