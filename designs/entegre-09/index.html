@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr. Öğr. Üyesi Ali Ekrem Adıyaman | Beyin ve Sinir Cerrahisi</title>
+<meta name="description" content="Beyin ve sinir cerrahı Dr. Öğr. Üyesi Ali Ekrem Adıyaman. Hamidiye Etfal Eğitim ve Araştırma Hastanesi, Seyrantepe. Omurga cerrahisi, endovasküler tedavi, artırılmış gerçeklik ve makine öğrenmesi.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1a2b;--ink2:#41506a;--bg:#f7f5f0;--card:#fff;--navy:#0b2545;--accent:#b8893b;--line:#e3ded2;--alt:#efebe1;
+ /* omurga tonları: henüz gelinmemiş / geçilmiş / etkin */
+ --sp-up:#c9c1b0;--sp-done:#5d6f8c;--sp-on:#b8893b}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(247,245,240,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;height:60px}
+.brand{font-family:Fraunces,serif;font-weight:600;white-space:nowrap}
+nav{display:flex;gap:22px}
+nav a{text-decoration:none;font-size:14px;color:var(--ink2)}nav a:hover{color:var(--ink)}
+.hero{background:var(--navy);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-160px;top:-160px;width:460px;height:460px;border-radius:50%;border:1px solid rgba(184,137,59,.45);box-shadow:0 0 0 60px rgba(184,137,59,.06),0 0 0 120px rgba(184,137,59,.04);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 210px;gap:48px;align-items:stretch;position:relative;z-index:1}
+.hero-text{display:flex;flex-direction:column;justify-content:space-between}
+.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(38px,5.4vw,60px);margin:14px 0 18px}
+.hero h1 .unvan{display:block;font-size:.55em;font-weight:400;color:#d3dbe8;margin-bottom:6px}
+.hero h1 .ad{display:block;white-space:nowrap;font-size:clamp(28px,5vw,56px)}
+.hero p{max-width:56ch;color:#d3dbe8;font-size:18px;margin:0}
+.portrait{margin:0;position:relative;width:210px;min-height:100%}
+.portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:14px;background:#000;border:2px solid var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;position:relative;z-index:1}
+.stat{border-top:2px solid var(--accent);padding-top:12px}
+.stat b{display:block;font-family:Fraunces,serif;font-size:42px;font-weight:600}
+.stat span{font-size:13px;color:#b9c4d6}
+section{padding:80px 0}
+section h2{font-size:clamp(28px,4vw,40px);margin:8px 0 28px}
+.feature{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.feature p{color:var(--ink2);font-size:17px;margin:0}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 28px 18px}
+.tl li:before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl time{font-size:13px;color:var(--accent);font-weight:600}
+.tl h3{font-size:19px;margin:2px 0 4px}.tl p{margin:0;color:var(--ink2);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(14,26,43,.08)}
+.card h3{font-size:20px;margin-bottom:8px}.card p{margin:0;color:var(--ink2);font-size:15px}
+.card i{display:inline-block;width:28px;height:3px;background:var(--accent);margin-bottom:14px}
+.alt{background:var(--alt)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 16px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pub{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.pub .y{font-family:Fraunces,serif;font-size:22px;color:var(--accent)}
+.pub h3{font-size:18px;font-family:Inter,sans-serif;font-weight:600;line-height:1.4}
+.pub p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;background:#e4ebf5;color:var(--navy);border-radius:6px;padding:2px 8px;margin-right:6px}
+.conf{padding-left:20px}.conf li{margin-bottom:10px;color:var(--ink2);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:15px}
+.facts dt{color:var(--ink2)}.facts dd{margin:0;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{text-decoration:none;border:1px solid var(--navy);color:var(--navy);padding:10px 20px;border-radius:99px;font-weight:500;font-size:15px}
+.links a:hover{background:var(--navy);color:#fff}
+footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+/* ---------- kariyer omurgası ----------
+   Her omur bir bölüm. Durum, CSS kaydırma zaman çizelgeleriyle (view-timeline) belirlenir:
+   her bölümün kendi zaman çizelgesi var, ekranın %45'indeki çizgiyi geçerken "etkin" olur.
+   Çalışma anında geometri hesabı yok, SVG statik. */
+#kariyer{timeline-scope:--k0,--k1,--k2,--k3,--k4,--k5,--k6,--k7,--k8,--k9}
+.kgrid{display:grid;grid-template-columns:260px minmax(0,1fr);gap:56px;align-items:start}
+.kpanel{position:sticky;top:84px;height:calc(100svh - 108px);max-height:700px;display:grid;grid-template-rows:auto minmax(0,1fr);gap:14px}
+.know{position:relative;height:54px;border-bottom:1px solid var(--line);overflow:hidden}
+.know>span{position:absolute;inset:0;display:flex;align-items:baseline;gap:12px;background:var(--alt)}
+.know .base{color:var(--ink2);font-size:13px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;align-items:center}
+.know b{font:600 34px/1 Fraunces,serif;color:var(--navy);font-variant-numeric:lining-nums}
+.know small{font-size:14px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.know .ky{opacity:0;visibility:hidden}
+.spine{display:block;width:100%;height:100%;overflow:visible}
+.geo{fill:none;stroke:var(--sp-up);stroke-linecap:round;stroke-linejoin:round}
+.geo *{vector-effect:non-scaling-stroke;stroke-width:1.3px}
+.geo .ctx,.geo .disc{opacity:.5}
+.geo .v{color:var(--sp-up);stroke:currentColor}
+.cord-bg,.cord-pre,.cs{fill:none;stroke-width:3;stroke-linecap:round}
+.cord-bg{stroke:var(--line)}
+.cord-pre,.cs{stroke:var(--accent)}
+.cs{stroke-dasharray:1 2;stroke-dashoffset:1;stroke-linecap:butt}
+.dot{fill:var(--accent);stroke:var(--alt);stroke-width:2;opacity:0}
+.yl{text-decoration:none}
+.yl line{stroke:var(--sp-up);stroke-width:1}
+.yl{fill:var(--ink2);opacity:.7}
+.yl text{font:500 13px Inter,sans-serif;font-variant-numeric:tabular-nums}
+.yl:hover,.yl:focus-visible{fill:var(--ink);opacity:1}
+.kt li{scroll-margin-top:calc(40vh - 72px)}
+.kt li:before{background:var(--kc);box-shadow:0 0 0 var(--kr) rgba(184,137,59,.25)}
+.kt .now-tag{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:99px;background:var(--navy);color:#fff;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;vertical-align:1px}
+.kt .next-tag{background:transparent;color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.about{margin-top:40px;padding-top:40px;border-top:1px solid var(--line)}
+
+/* her bölüm: kendi zaman çizelgesi ve ona bağlı omur, yıl, omurilik parçası, nokta */
+.kt li:nth-child(1){view-timeline-name:--k0}.v0,.y0,.c0,.d0,.ky0,.kt li:nth-child(1){animation-timeline:--k0}
+.kt li:nth-child(2){view-timeline-name:--k1}.v1,.y1,.c1,.d1,.ky1,.kt li:nth-child(2){animation-timeline:--k1}
+.kt li:nth-child(3){view-timeline-name:--k2}.v2,.y2,.c2,.d2,.ky2,.kt li:nth-child(3){animation-timeline:--k2}
+.kt li:nth-child(4){view-timeline-name:--k3}.v3,.y3,.c3,.d3,.ky3,.kt li:nth-child(4){animation-timeline:--k3}
+.kt li:nth-child(5){view-timeline-name:--k4}.v4,.y4,.c4,.d4,.ky4,.kt li:nth-child(5){animation-timeline:--k4}
+.kt li:nth-child(6){view-timeline-name:--k5}.v5,.y5,.c5,.d5,.ky5,.kt li:nth-child(6){animation-timeline:--k5}
+.kt li:nth-child(7){view-timeline-name:--k6}.v6,.y6,.c6,.d6,.ky6,.kt li:nth-child(7){animation-timeline:--k6}
+.kt li:nth-child(8){view-timeline-name:--k7}.v7,.y7,.c7,.d7,.ky7,.kt li:nth-child(8){animation-timeline:--k7}
+.kt li:nth-child(9){view-timeline-name:--k8}.v8,.y8,.c8,.d8,.ky8,.kt li:nth-child(9){animation-timeline:--k8}
+.kt li:nth-child(10){view-timeline-name:--k9}.v9,.y9,.c9,.d9,.ky9,.kt li:nth-child(10){animation-timeline:--k9}
+
+@property --kc{syntax:"<color>";inherits:true;initial-value:#c9c1b0}
+@property --kr{syntax:"<length>";inherits:true;initial-value:0px}
+@supports (animation-timeline:view()){
+ /* görüş alanı ekranın %45'indeki ince bir çizgiye indirgenir: bölüm bu çizgiyi örttüğü sürece etkin */
+ .kt li{view-timeline-axis:block;view-timeline-inset:45% 55%}
+ /* iki animasyon: "geçildi" (çizgiyi aştıktan sonra kalıcı) ve "etkin" (çizgi üzerindeyken) */
+ .v,.yl,.dot,.ky,.kt li{animation-duration:auto;animation-timing-function:linear;animation-fill-mode:forwards,none;animation-range:cover 98% cover 100%,cover 0% cover 100%}
+ .v{animation-name:v-done,v-on}
+ .yl{animation-name:y-done,y-on}
+ .dot{animation-name:none,dot-on}
+ .ky{animation-name:none,ky-on}
+ .kt li{animation-name:li-done,li-on}
+ .cs{animation-name:draw;animation-duration:auto;animation-timing-function:linear;animation-fill-mode:both;animation-range:cover 0% cover 100%}
+}
+@keyframes v-done{to{color:var(--sp-done)}}
+@keyframes v-on{from,to{color:var(--sp-on);stroke-width:2.4px}}
+@keyframes y-done{to{opacity:1}}
+@keyframes y-on{from,to{opacity:1;font-weight:700;fill:var(--navy)}}
+@keyframes li-done{to{--kc:#b8893b}}
+@keyframes li-on{from,to{--kc:#b8893b;--kr:4px}}
+@keyframes dot-on{from,to{opacity:1}}
+@keyframes ky-on{from,to{opacity:1;visibility:visible}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* geri dönüş: kaydırma zaman çizelgesi yoksa durum sınıflarla gösterilir
+   (sayfa "bugün" durumunda açılır; küçük bir IntersectionObserver betiği bunu kaydırmayla günceller) */
+@supports not (animation-timeline:view()){
+ .v.done{color:var(--sp-done)}
+ .v.on{color:var(--sp-on);stroke-width:2.4px}
+ .yl.done{opacity:1}
+ .yl.on{opacity:1;font-weight:700;fill:var(--navy)}
+ .dot.on{opacity:1}
+ .ky.on{opacity:1;visibility:visible}
+ .cs{transition:stroke-dashoffset .5s ease}
+ .cs.done{stroke-dashoffset:0}
+ .kt li.done,.kt li.on{--kc:#b8893b}
+ .kt li.on{--kr:4px}
+}
+.v,.yl,.dot,.kt li:before{transition:color .3s,opacity .3s,fill .3s}
+@media (prefers-reduced-motion:reduce){.cs,.v,.yl,.dot,.kt li:before{transition:none}}
+
+@media(max-width:800px){
+ header .wrap{height:auto;min-height:56px;padding-block:8px;flex-wrap:wrap;row-gap:2px}
+ nav{gap:16px;overflow-x:auto}
+ .hero{padding:32px 0 40px}
+ .hero:after{width:300px;height:300px;right:-140px;top:-140px}
+ /* telefonda portre küçük, isimle yan yana */
+ .hero-grid{grid-template-columns:112px minmax(0,1fr);grid-template-areas:"pic eye" "pic name" "txt txt";gap:0 18px;align-items:center}
+ .hero-text{display:contents}
+ .hero .eyebrow{grid-area:eye;align-self:end;font-size:11px}
+ .hero h1{grid-area:name;align-self:start;margin:8px 0 0;font-size:34px}
+ .hero h1 .ad{white-space:normal;font-size:28px;line-height:1.1}
+ .hero p{grid-area:txt;margin-top:22px;font-size:16px}
+ .portrait{grid-area:pic;width:112px;height:140px;min-height:0}
+ .stats{grid-template-columns:repeat(2,1fr);margin-top:32px;gap:20px 16px}
+ .stat b{font-size:34px}
+ section{padding:56px 0}
+ .feature,.two{grid-template-columns:1fr;gap:32px}
+ .grid{grid-template-columns:1fr}
+ /* telefonda dar, yapışkan omurga sütunu; yıllar listede zaten var */
+ .kgrid{grid-template-columns:76px minmax(0,1fr);gap:14px}
+ .kpanel{top:84px;height:auto;max-height:none;display:block;overflow:hidden;margin-left:-6px}
+ .spine{width:124%;height:auto} /* yıl sütunu kırpılır, omurga sütunu doldurur */
+ .know,.yl{display:none}
+ .kt{border-left:0;padding-left:0}
+ .kt li{padding-left:0}
+ .kt li:before{display:none}
+ .pub{grid-template-columns:52px 1fr;gap:12px}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">Dr. Ali Ekrem Adıyaman</span><nav><a href="#arastirma">Araştırma</a><a href="#yayinlar">Yayınlar</a><a href="#kariyer">Kariyer</a><a href="#profiller">Profiller</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+<div class="hero-grid">
+<div class="hero-text">
+<div class="eyebrow">Beyin ve Sinir Cerrahı</div>
+<h1><span class="unvan">Dr. Öğr. Üyesi</span><span class="ad">Ali Ekrem Adıyaman</span></h1>
+<p>Omurga cerrahisi, beyin damar hastalıklarının endovasküler tedavisi ve cerrahide artırılmış gerçeklik ile makine öğrenmesi üzerine çalışan akademisyen. Bugün Hamidiye Etfal Eğitim ve Araştırma Hastanesi Seyrantepe'de görev yapıyor; 2027 yılbaşından itibaren İstanbul Üniversitesi Çapa Tıp Fakültesi'nde görev alacak.</p>
+</div>
+<figure class="portrait"><img src="portrait.jpg" alt="Dr. Öğr. Üyesi Ali Ekrem Adıyaman" width="400" height="500"></figure>
+</div>
+<div class="stats">
+<div class="stat"><b>22</b><span>yayın ve bildiri</span></div>
+<div class="stat"><b>9</b><span>makale</span></div>
+<div class="stat"><b>8</b><span>Web of Science ve Scopus dizinli makale</span></div>
+<div class="stat"><b>37</b><span>Scopus atıfı</span></div>
+</div></div></div>
+
+<section id="one-cikan"><div class="wrap feature">
+<div><div class="eyebrow">Öne çıkan araştırma</div><h2>Artırılmış gerçeklik gözlüğüyle omurga girişimi</h2>
+<p>Faset eklem enjeksiyonunda iğnenin hedefe yönlendirilmesi için artırılmış gerçeklik gözlüğü kullanımını inceleyen çalışmanın yürütücüsü. Proje uluslararası bir araştırma desteğiyle başladı, uzmanlık tezine dönüştü, kadavra modelinde sınandı ve hakemli bir dergide yayımlandı.</p></div>
+<ol class="tl">
+<li><time>2021</time><h3>AO Spine Research Start-Up Grant</h3><p>Kadavra modelinde etkinliği araştıran proje desteklendi. Görev: proje yürütücüsü.</p></li>
+<li><time>2022</time><h3>Uzmanlık tezi ve kongre sunumu</h3><p>İstanbul Tıp Fakültesi'nde uzmanlık tezi. Pilot çalışma Türk Nöroşirürji Derneği 35. Bilimsel Kongresi'nde sunuldu.</p></li>
+<li><time>2026</time><h3>Operative Neurosurgery</h3><p>İlk yazar olarak yayımlanan kadavra çalışması.</p></li>
+</ol></div></section>
+
+<section id="arastirma" class="alt"><div class="wrap"><div class="eyebrow">Araştırma alanları</div><h2>Çalışma başlıkları</h2>
+<div class="grid">
+<div class="card"><i></i><h3>Omurga hastalıkları</h3><p>Bel omurgası dejenerasyonu, faset eklem girişimleri ve osteoporotik kırıklarda vertebral augmentasyon. Klinik ilgi alanı bel fıtığıdır.</p></div>
+<div class="card"><i></i><h3>Beyin damar hastalıkları</h3><p>Arka dolaşım anevrizmalarının endovasküler tedavisi ve akım çevirici uygulamaları.</p></div>
+<div class="card"><i></i><h3>Çocuk beyin cerrahisi</h3><p>Hemimiyelomeningosel gibi doğumsal omurilik anomalileri.</p></div>
+<div class="card"><i></i><h3>Nörotravma</h3><p>Kafa travmasında kanamaların erken tespiti ve travmatik miyelopati.</p></div>
+<div class="card"><i></i><h3>Cerrahi teknolojiler</h3><p>Artırılmış gerçeklik destekli omurga girişimleri.</p></div>
+<div class="card"><i></i><h3>Yapay zekâ</h3><p>Acil travma hastalarında makine öğrenmesi ile erken uyarı sistemleri.</p></div>
+</div></div></section>
+
+<section id="yayinlar"><div class="wrap"><div class="eyebrow">Bilimsel çalışmalar</div><h2>Yayınlar ve bildiriler</h2>
+<div class="filters" id="filters"></div>
+<div id="pubs"></div>
+<h3 style="margin:40px 0 14px;font-size:22px">Seçilmiş kongre bildirileri</h3>
+<ul class="conf">
+<li>Artırılmış gerçeklik tabanlı spinal navigasyon ile faset eklem enjeksiyonu pilot çalışması. <em>TND 35. Bilimsel Kongresi, Antalya, 2022</em></li>
+<li>An early warning system using machine learning for the detection of intracranial hematomas in the emergency trauma setting. <em>eEANS 2021 Virtual Congress</em></li>
+<li>Retrospective analysis of patients treated for pineal region tumors: a series of 30 patients. <em>WFNS Interim Meeting, Beijing, 2019</em></li>
+<li>Arka sistem anevrizmalarında endovasküler tedavi sonuçları. <em>TND 32. Bilimsel Kongresi, Antalya, 2018</em></li>
+</ul>
+<p style="font-size:12px;color:var(--ink2);margin-top:18px">Sayılar AVESİS akademik profilinden alınmıştır, Aralık 2026.</p></div></section>
+
+<section id="kariyer" class="alt"><div class="wrap">
+<div class="eyebrow">Özgeçmiş</div><h2>Eğitim ve kariyer</h2>
+<div class="kgrid">
+<div class="kpanel" aria-hidden="true">
+<div class="know"><span class="base">2009 – 2027</span><span class="ky ky0"><b>2009</b><small>Tıp eğitimi</small></span><span class="ky ky1"><b>2015</b><small>Hekim</small></span><span class="ky ky2"><b>2016</b><small>Tıpta uzmanlık</small></span><span class="ky ky3"><b>2021</b><small>AO Spine desteği</small></span><span class="ky ky4"><b>2022</b><small>Tez ve yurt dışı</small></span><span class="ky ky5"><b>2023</b><small>Anevrizma serisi</small></span><span class="ky ky6"><b>2024</b><small>Doktora</small></span><span class="ky ky7"><b>2025</b><small>SBÜ Erzurum</small></span><span class="ky ky8"><b>2026</b><small>Bugün · Hamidiye Etfal</small></span><span class="ky ky9"><b>2027</b><small>Çapa Tıp</small></span></div>
+<svg class="spine" viewBox="0 0 254 600" role="img" aria-label="Kariyer omurgası: 2009'dan 2027'ye on bölüm, her omur bir bölüm"><g class="geo" transform="translate(85.7 -134.8) scale(1.3112)"><g class="vertebra ctx" transform="translate(11.2 135.3) rotate(-12.7)"><rect class="body" x="-13.5" y="-9.4" width="27" height="18.9" rx="3.8"></rect><path class="arch" d="M13.5 -7.4H16.5Q18 -7.4 18 -8.9V-13.1A2.6 2.6 0 0 1 23.3 -13.1V-8.1Q24.8 -8.9 30 -7L49.7 12.5A2.1 2.1 0 0 1 46.9 15.6L32.7 4.9Q29.3 5.1 29.3 7.2V13.1A2.6 2.6 0 0 1 24 13.1V2.8C24 -0.5 15.8 1.5 13.5 0.2Z"></path></g><g class="disc" transform="translate(13.8 148.5) rotate(-11.1)"><rect x="-10.8" y="-2" width="21.6" height="4" rx="2"></rect></g><g class="vertebra v v0" transform="translate(16.5 162.1) rotate(-9.5)"><rect class="body" x="-14.1" y="-9.9" width="28.1" height="19.7" rx="3.9"></rect><path class="arch" d="M14.1 -7.7H17.2Q18.8 -7.7 18.8 -9.3V-13.5A2.7 2.7 0 0 1 24.2 -13.5V-8.5Q25.8 -9.3 31.3 -7.3L50.5 17A2.2 2.2 0 0 1 47.1 19.8L34 5.1Q30.5 5.4 30.5 7.5V13.5A2.7 2.7 0 0 1 25 13.5V3C25 -0.5 16.4 1.6 14.1 0.2Z"></path></g><g class="disc" transform="translate(18.3 175.8) rotate(-7.8)"><rect x="-11.4" y="-2" width="22.7" height="4" rx="2"></rect></g><g class="vertebra v v1" transform="translate(20.3 190) rotate(-6.2)"><rect class="body" x="-14.6" y="-10.3" width="29.3" height="20.6" rx="4.1"></rect><path class="arch" d="M14.6 -8H17.9Q19.5 -8 19.5 -9.7V-13.9A2.8 2.8 0 0 1 25.2 -13.9V-8.8Q26.8 -9.7 32.5 -7.6L50.9 20.8A2.3 2.3 0 0 1 47.1 23.3L35.4 5.4Q31.7 5.6 31.7 7.8V13.9A2.8 2.8 0 0 1 26 13.9V3.1C26 -0.5 17.1 1.6 14.6 0.2Z"></path></g><g class="disc" transform="translate(21.4 204.2) rotate(-4.5)"><rect x="-11.9" y="-2" width="23.8" height="4" rx="2"></rect></g><g class="vertebra v v2" transform="translate(22.6 218.9) rotate(-2.9)"><rect class="body" x="-15.2" y="-10.7" width="30.4" height="21.5" rx="4.2"></rect><path class="arch" d="M15.2 -8.4H18.6Q20.2 -8.4 20.2 -10.1V-14.3A3 3 0 0 1 26.2 -14.3V-9.2Q27.8 -10.1 33.7 -7.9L51.7 23.7A2.4 2.4 0 0 1 47.6 26L36.7 5.6Q32.9 5.8 32.9 8.1V14.3A3 3 0 0 1 27 14.3V3.2C27 -0.5 17.7 1.7 15.2 0.2Z"></path></g><g class="disc" transform="translate(22.9 233.6) rotate(-1.3)"><rect x="-12.5" y="-2" width="24.9" height="4" rx="2"></rect></g><g class="vertebra v v3" transform="translate(23.3 248.8) rotate(0.4)"><rect class="body" x="-15.7" y="-11.2" width="31.5" height="22.3" rx="4.4"></rect><path class="arch" d="M15.7 -8.7H19.2Q21 -8.7 21 -10.5V-14.7A3.1 3.1 0 0 1 27.1 -14.7V-9.6Q28.9 -10.5 35 -8.3L53.5 25.3A2.4 2.4 0 0 1 49.1 27.6L38 5.8Q34.1 6.1 34.1 8.4V14.7A3.1 3.1 0 0 1 28 14.7V3.3C28 -0.6 18.4 1.7 15.7 0.2Z"></path></g><g class="disc" transform="translate(22.7 263.9) rotate(2)"><rect x="-13" y="-2" width="26" height="4" rx="2"></rect></g><g class="vertebra v v4" transform="translate(22.2 279.5) rotate(3.6)"><rect class="body" x="-16.3" y="-11.6" width="32.6" height="23.2" rx="4.5"></rect><path class="arch" d="M16.3 -9H19.9Q21.7 -9 21.7 -10.9V-15.1A3.2 3.2 0 0 1 28.1 -15.1V-9.9Q29.9 -10.9 36.2 -8.6L56.4 25.5A2.5 2.5 0 0 1 52.1 28.1L39.4 6Q35.3 6.3 35.3 8.7V15.1A3.2 3.2 0 0 1 29 15.1V3.5C29 -0.6 19 1.8 16.3 0.2Z"></path></g><g class="disc" transform="translate(20.7 295) rotate(5.3)"><rect x="-13.6" y="-2" width="27.2" height="4" rx="2"></rect></g><g class="vertebra v v5" transform="translate(19.3 311) rotate(6.9)"><rect class="body" x="-16.9" y="-12" width="33.7" height="24" rx="4.7"></rect><path class="arch" d="M16.9 -9.4H20.6Q22.5 -9.4 22.5 -11.3V-15.6A3.3 3.3 0 0 1 29 -15.6V-10.3Q30.9 -11.3 37.5 -8.9L60.5 24A2.6 2.6 0 0 1 56.2 27.1L40.7 6.3Q36.5 6.5 36.5 9.1V15.6A3.3 3.3 0 0 1 30 15.6V3.6C30 -0.6 19.7 1.9 16.9 0.2Z"></path></g><g class="disc" transform="translate(16.9 326.8) rotate(8.5)"><rect x="-14.1" y="-2" width="28.3" height="4" rx="2"></rect></g><g class="vertebra v v6" transform="translate(14.4 343.1) rotate(10.2)"><rect class="body" x="-17.4" y="-12.5" width="34.8" height="24.9" rx="4.8"></rect><path class="arch" d="M17.4 -9.7H21.3Q23.2 -9.7 23.2 -11.6V-16A3.4 3.4 0 0 1 30 -16V-10.7Q31.9 -11.6 38.7 -9.2L64.9 20.8A2.7 2.7 0 0 1 61 24.5L42.1 6.5Q37.7 6.8 37.7 9.4V16A3.4 3.4 0 0 1 31 16V3.7C31 -0.6 20.3 1.9 17.4 0.2Z"></path></g><g class="disc" transform="translate(11.1 359.2) rotate(11.8)"><rect x="-14.7" y="-2" width="29.4" height="4" rx="2"></rect></g><g class="vertebra v v7" transform="translate(7.6 375.7) rotate(13.5)"><rect class="body" x="-18" y="-12.9" width="35.9" height="25.8" rx="5"></rect><path class="arch" d="M18 -10.1H22Q24 -10.1 24 -12V-16.4A3.5 3.5 0 0 1 30.9 -16.4V-11Q32.9 -12 39.9 -9.6L69 16A2.8 2.8 0 0 1 65.6 20.4L43.4 6.7Q38.9 7 38.9 9.7V16.4A3.5 3.5 0 0 1 31.9 16.4V3.9C31.9 -0.6 21 2 18 0.3Z"></path></g><g class="disc" transform="translate(3.2 392) rotate(15.1)"><rect x="-15.2" y="-2" width="30.5" height="4" rx="2"></rect></g><g class="vertebra v v8" transform="translate(-1.3 408.8) rotate(16.7)"><rect class="body" x="-18.5" y="-13.3" width="37" height="26.6" rx="5.1"></rect><path class="arch" d="M18.5 -10.4H22.6Q24.7 -10.4 24.7 -12.4V-16.8A3.6 3.6 0 0 1 31.9 -16.8V-11.4Q34 -12.4 41.2 -9.9L70.9 12.6A2.9 2.9 0 0 1 67.8 17.5L44.8 6.9Q40.1 7.2 40.1 10V16.8A3.6 3.6 0 0 1 32.9 16.8V4C32.9 -0.7 21.6 2.1 18.5 0.3Z"></path></g><g class="disc" transform="translate(-6.7 425.2) rotate(18.4)"><rect x="-15.8" y="-2" width="31.6" height="4" rx="2"></rect></g><g class="vertebra v v9" transform="translate(-12.3 442) rotate(20)"><rect class="body" x="-19.1" y="-13.8" width="38.2" height="27.5" rx="5.3"></rect><path class="arch" d="M19.1 -10.7H23.3Q25.4 -10.7 25.4 -12.8V-17.2A3.7 3.7 0 0 1 32.9 -17.2V-11.8Q35 -12.8 42.4 -10.2L71 11.7A3 3 0 0 1 67.9 16.7L46.1 7.2Q41.3 7.5 41.3 10.3V17.2A3.7 3.7 0 0 1 33.9 17.2V4.1C33.9 -0.7 22.3 2.1 19.1 0.3Z"></path></g><g class="disc" transform="translate(-18 458.9) rotate(18.5)"><rect x="-17.5" y="-2" width="35.1" height="4" rx="2"></rect></g><g class="vertebra ctx" transform="translate(-23.9 476.7) rotate(17)"><rect class="body" x="-22" y="-14.9" width="44" height="29.7" rx="5.5"></rect><path class="arch" d="M22 -11.6H26.4Q28.6 -11.6 28.6 -13.8V-18.3A3.9 3.9 0 0 1 36.3 -18.3V-12.7Q38.5 -13.8 45.1 -9.2L65.7 -6.3A8.2 8.2 0 0 1 63.9 10.2L47.3 9.2Q45.1 9.5 45.1 12.5V19.8A3.9 3.9 0 0 1 37.4 19.8V4.5C37.4 -0.7 25.3 2.2 22 0.3Z"></path></g><g class="disc" transform="translate(-28.9 496.5) rotate(14)"><rect x="-19.4" y="-3.5" width="38.8" height="7" rx="3.5"></rect></g><g class="vertebra ctx" transform="translate(-33.9 516.8) rotate(11)"><rect class="body" x="-22.8" y="-15.4" width="45.6" height="30.8" rx="5.7"></rect><path class="arch" d="M22.8 -12H27.4Q29.6 -12 29.6 -14.3V-20.3A4 4 0 0 1 37.6 -20.3V-13.1Q39.9 -14.3 46.7 -9.5L68 -6.5A8.6 8.6 0 0 1 66.3 10.5L49 9.5Q46.7 9.9 46.7 13V20.3A4 4 0 0 1 38.8 20.3V4.6C38.8 -0.8 26.2 2.3 22.8 0.3Z"></path></g></g><path class="cord-bg" d="M116.0 13.1C116.8 16.7 118.7 25.1 120.9 34.8C123.0 44.4 126.6 58.5 129.0 70.8C131.4 83.1 133.5 95.7 135.3 108.4C137.0 121.2 138.4 134.3 139.5 147.5C140.5 160.8 141.2 174.2 141.4 187.9C141.7 201.6 141.6 215.5 141.0 229.6C140.5 243.7 139.7 257.9 138.3 272.3C136.9 286.7 135.1 301.3 132.8 316.0C130.5 330.7 127.8 345.5 124.7 360.5C121.5 375.4 117.9 390.5 113.8 405.6C109.6 420.7 104.0 436.0 99.9 451.1C95.7 466.1 92.6 480.2 88.9 495.8C85.1 511.4 80.5 531.6 77.5 544.7C74.4 557.7 71.8 569.1 70.6 574.0"/><path class="cord-pre" d="M116.0 13.1C116.8 16.7 118.7 25.1 120.9 34.8C123.0 44.4 126.6 58.5 129.0 70.8"/><path class="cs c0" pathLength="1" d="M129.0 70.8C131.4 83.1 133.5 95.7 135.3 108.4"/><path class="cs c1" pathLength="1" d="M135.3 108.4C137.0 121.2 138.4 134.3 139.5 147.5"/><path class="cs c2" pathLength="1" d="M139.5 147.5C140.5 160.8 141.2 174.2 141.4 187.9"/><path class="cs c3" pathLength="1" d="M141.4 187.9C141.7 201.6 141.6 215.5 141.0 229.6"/><path class="cs c4" pathLength="1" d="M141.0 229.6C140.5 243.7 139.7 257.9 138.3 272.3"/><path class="cs c5" pathLength="1" d="M138.3 272.3C136.9 286.7 135.1 301.3 132.8 316.0"/><path class="cs c6" pathLength="1" d="M132.8 316.0C130.5 330.7 127.8 345.5 124.7 360.5"/><path class="cs c7" pathLength="1" d="M124.7 360.5C121.5 375.4 117.9 390.5 113.8 405.6"/><path class="cs c8" pathLength="1" d="M113.8 405.6C109.6 420.7 104.0 436.0 99.9 451.1"/><circle class="dot d0" cx="129.0" cy="70.8" r="4"/><circle class="dot d1" cx="135.3" cy="108.4" r="4"/><circle class="dot d2" cx="139.5" cy="147.5" r="4"/><circle class="dot d3" cx="141.4" cy="187.9" r="4"/><circle class="dot d4" cx="141.0" cy="229.6" r="4"/><circle class="dot d5" cx="138.3" cy="272.3" r="4"/><circle class="dot d6" cx="132.8" cy="316.0" r="4"/><circle class="dot d7" cx="124.7" cy="360.5" r="4"/><circle class="dot d8" cx="113.8" cy="405.6" r="4"/><circle class="dot d9" cx="99.9" cy="451.1" r="4"/><a class="yl y0" href="#k0"><line x1="183.8" y1="77.8" x2="207.6" y2="77.8"/><text x="213.6" y="77.8" dy=".35em">2009</text></a><a class="yl y1" href="#k1"><line x1="188.4" y1="114.3" x2="207.6" y2="114.3"/><text x="213.6" y="114.3" dy=".35em">2015</text></a><a class="yl y2" href="#k2"><line x1="191.0" y1="152.2" x2="207.6" y2="152.2"/><text x="213.6" y="152.2" dy=".35em">2016</text></a><a class="yl y3" href="#k3"><line x1="192.9" y1="191.4" x2="207.6" y2="191.4"/><text x="213.6" y="191.4" dy=".35em">2021</text></a><a class="yl y4" href="#k4"><line x1="196.6" y1="231.7" x2="207.6" y2="231.7"/><text x="213.6" y="231.7" dy=".35em">2022</text></a><a class="yl y5" href="#k5"><line x1="199.3" y1="273.0" x2="207.6" y2="273.0"/><text x="213.6" y="273.0" dy=".35em">2023</text></a><a class="yl y6" href="#k6"><line x1="199.6" y1="315.1" x2="207.6" y2="315.1"/><text x="213.6" y="315.1" dy=".35em">2024</text></a><a class="yl y7" href="#k7"><line x1="196.6" y1="357.8" x2="207.6" y2="357.8"/><text x="213.6" y="357.8" dy=".35em">2025</text></a><a class="yl y8" href="#k8"><line x1="188.3" y1="401.2" x2="207.6" y2="401.2"/><text x="213.6" y="401.2" dy=".35em">2026</text></a><a class="yl y9" href="#k9"><line x1="173.6" y1="444.8" x2="207.6" y2="444.8"/><text x="213.6" y="444.8" dy=".35em">2027</text></a></svg>
+</div>
+<ol class="tl kt">
+<li id="k0"><time>2009 – 2015</time><h3>Tıp eğitimi</h3><p>İstanbul Üniversitesi İstanbul Tıp Fakültesi</p></li>
+<li id="k1"><time>2015 – 2016</time><h3>Hekim</h3><p>Avcılar Toplum Sağlığı Merkezi, İstanbul</p></li>
+<li id="k2"><time>2016 – 2022</time><h3>Tıpta uzmanlık</h3><p>İstanbul Üniversitesi İstanbul Tıp Fakültesi, Beyin ve Sinir Cerrahisi. Omurga, beyin damar hastalıkları ve nörotravma üzerine ilk yayınlar bu yıllarda çıktı.</p></li>
+<li id="k3"><time>2021</time><h3>AO Spine Research Start-Up Grant</h3><p>Artırılmış gerçeklik gözlüğüyle faset eklem enjeksiyonunu kadavra modelinde araştıran projenin yürütücüsü.</p></li>
+<li id="k4"><time>2022</time><h3>Tez ve yurt dışı</h3><p>Uzmanlık tezi tamamlandı. Wisconsin-Madison Üniversitesi (ABD) ve AO Spine bursuyla UMC Utrecht (Hollanda).</p></li>
+<li id="k5"><time>2023</time><h3>Beyin damarlarına uzanan bir seri</h3><p>Arka dolaşım anevrizmalarında 81 olguluk endovasküler tedavi deneyimi, Neurocirugía.</p></li>
+<li id="k6"><time>2024 –</time><h3>Doktora</h3><p>Atatürk Üniversitesi Sağlık Bilimleri Enstitüsü, Tıbbi Farmakoloji</p></li>
+<li id="k7"><time>2025 – 2026</time><h3>Dr. Öğr. Üyesi, Anabilim Dalı Başkanı</h3><p>Sağlık Bilimleri Üniversitesi Erzurum Tıp Fakültesi, Beyin ve Sinir Cerrahisi</p></li>
+<li id="k8"><time>2026<span class="now-tag">Bugün</span></time><h3>İstanbul'a dönüş</h3><p>Hamidiye Etfal Eğitim ve Araştırma Hastanesi, Seyrantepe. Beyin ve sinir cerrahisi.</p></li>
+<li id="k9"><time>Ocak 2027<span class="now-tag next-tag">Yakında</span></time><h3>Yeni görev</h3><p>2027 yılbaşından itibaren İstanbul Üniversitesi Çapa Tıp Fakültesi'nde görev alacak.</p></li>
+</ol>
+</div>
+<div class="two about">
+<div><div class="eyebrow">Hakkında</div><h2>Kısaca</h2>
+<p style="color:var(--ink2);margin:0">Omurga cerrahisini klinik pratiğinin ve akademik çalışmasının merkezine koyan bir beyin ve sinir cerrahı. 2022'de ABD'de Wisconsin-Madison Üniversitesi'nde ve Hollanda'da UMC Utrecht'te bulundu.</p></div>
+<dl class="facts"><dt>Unvan</dt><dd>Dr. Öğr. Üyesi</dd><dt>Uzmanlık</dt><dd>Beyin ve Sinir Cerrahisi</dd><dt>Bugün</dt><dd>Hamidiye Etfal Eğitim ve Araştırma Hastanesi, Seyrantepe</dd><dt>Ocak 2027'den</dt><dd>İstanbul Üniversitesi Çapa Tıp Fakültesi</dd><dt>2025 – 2026</dt><dd>SBÜ Erzurum Tıp Fakültesi, Anabilim Dalı Başkanı</dd><dt>Yabancı dil</dt><dd>İngilizce, C1</dd></dl>
+</div>
+</div></section>
+
+<section id="profiller"><div class="wrap"><div class="eyebrow">Akademik profiller</div><h2>Çalışmalara ulaşın</h2>
+<div class="links">
+<a href="https://orcid.org/0000-0002-4284-8611">ORCID</a><a href="https://scholar.google.com.tr/citations?user=zxo3vAYAAAAJ">Google Scholar</a><a href="https://www.scopus.com/authid/detail.uri?authorId=57209024792">Scopus</a><a href="https://avesis.istanbul.edu.tr/aeadiyaman">AVESİS</a><a href="https://akademik.yok.gov.tr/academician-details?authorGuidId=1C2E831BAEFF510C">YÖK Akademik</a>
+</div></div></section>
+
+<footer><div class="wrap">© 2026 Dr. Öğr. Üyesi Ali Ekrem Adıyaman. Bu site akademik tanıtım amaçlıdır, hasta kabul edilmez ve tıbbi tavsiye verilmez.</div></footer>
+
+<script>
+const P=[
+{y:2026,t:"Feasibility of Spinal Facet Joint Injections With Augmented Reality Headset: A Cadaveric Study",j:"Operative Neurosurgery",i:"SCI-Expanded",f:true,c:["Omurga","Teknoloji"]},
+{y:2026,t:"Hemimyelomeningocele: a systematic review and meta-analysis of the literature",j:"Child's Nervous System",i:"SCI-Expanded",f:true,c:["Çocuk"]},
+{y:2026,t:"Radiographic assessment of lumbar spine degeneration in patients with total hip arthroplasty: a cross-sectional study",j:"European Journal of Orthopaedic Surgery and Traumatology",i:"ESCI",c:["Omurga"]},
+{y:2023,t:"Endovascular treatment of posterior circulation aneurysms: Results from a single-team experience of 81 cases including 13 flow diversion treatment",j:"Neurocirugía",i:"SCI-Expanded",c:["Damar"]},
+{y:2022,t:"An Early Warning System Using Machine Learning for the Detection of Intracranial Hematomas in the Emergency Trauma Setting",j:"Turkish Neurosurgery",i:"SCI-Expanded",c:["Travma","Teknoloji"]},
+{y:2020,t:"Effect of Sarcopenia on Mortality after Percutaneous Vertebral Augmentation Treatment for Osteoporotic Vertebral Compression Fractures in Elderly Patients",j:"World Neurosurgery",i:"SCI-Expanded",c:["Omurga"]},
+{y:2019,t:"Subacute Traumatic Ascending Myelopathy in a 28-Year-Old Man: A Rare Case",j:"World Neurosurgery",i:"SCI-Expanded",c:["Travma"]}];
+const cats=["Tümü","Omurga","Damar","Çocuk","Travma","Teknoloji"];
+const F=document.getElementById("filters"),L=document.getElementById("pubs");
+function draw(c){L.innerHTML=P.filter(p=>c==="Tümü"||p.c.includes(c)).map(p=>`<div class="pub"><div class="y">${p.y}</div><div><h3>${p.t}</h3><p>${p.f?'<span class="tag">İLK YAZAR</span>':''}<span class="tag">${p.i}</span>${p.j}</p></div></div>`).join("");
+F.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===c))}
+cats.forEach(c=>{const b=document.createElement("button");b.type="button";b.textContent=c;b.onclick=()=>draw(c);F.appendChild(b)});
+draw("Tümü");
+
+/* omurga: yalnızca CSS kaydırma zaman çizelgesi olmayan tarayıcılar için küçük geri dönüş */
+(()=>{const S=document.getElementById("kariyer"),I=[...S.querySelectorAll(".kt>li")];
+const set=k=>I.forEach((_,i)=>S.querySelectorAll(`.v${i},.y${i},.c${i},.d${i},.ky${i},#k${i}`).forEach(e=>{e.classList.toggle("on",i===k);e.classList.toggle("done",i<k);}));
+set(8); /* açılışta "bugün" */
+if(window.CSS&&CSS.supports("animation-timeline","view()")||!("IntersectionObserver"in window))return;
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&set(I.indexOf(e.target))),{rootMargin:"-45% 0px -55% 0px"});
+I.forEach(li=>io.observe(li));
+})();
+</script>
+</body>
+</html>
