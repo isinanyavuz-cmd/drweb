@@ -170,20 +170,21 @@ main:focus{outline:none}
 .spine .vb:hover .ov-g{opacity:.18}
 .spine .geo{color:var(--line-2);stroke-width:var(--sw,1.3)}
 .spine .geo g{transition:color .35s}
-.spine .geo .g-done{color:var(--bone-on)}
+.spine .geo .g-done{color:color-mix(in srgb,var(--bone-on) 55%,var(--paper))}
 .spine .geo .ctx{color:var(--line-2);opacity:.55}
-.spine .geo .g-on{color:var(--accent);stroke-width:calc(var(--sw,1.3)*1.6)}
+.spine .geo .g-on{color:var(--bone-on);stroke-width:calc(var(--sw,1.3)*1.7)}
 .spine .vb:hover .lbl{fill:var(--ink)}
 .lbl{transition:opacity .45s;fill:var(--mute);opacity:.75;font-family:var(--sans)}
 .lbl .yy{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
 .lbl .tt{font-weight:500}
 .lbl.done{fill:var(--ink-2);opacity:1}
 .lbl.done .yy{fill:var(--bone-on)}
-.lbl.on{fill:var(--accent);opacity:1}
+.lbl.on{fill:var(--ink);opacity:1}
+.lbl.on .yy{fill:var(--bone-on);font-weight:700}
 .lbl.on .tt{font-weight:600}
 .lead-l{stroke:var(--line-2)}
 .lead-l.done{stroke:var(--bone-2)}
-.lead-l.on{stroke:var(--accent)}
+.lead-l.on{stroke:var(--bone-on)}
 .halo{transform-box:fill-box;transform-origin:center;animation:halo 1.8s ease-out infinite}
 @keyframes halo{0%{opacity:.55;transform:scale(.6)}100%{opacity:0;transform:scale(2.4)}}
 
@@ -220,20 +221,20 @@ main:focus{outline:none}
  .mini .segs{position:relative;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;padding-bottom:8px}
  .mini .segs li{height:9px;border-radius:3px;background:var(--bone);transition:background .3s}
  .mini .segs li.done{background:var(--bone-on)}
- .mini .segs li.cur{background:var(--accent)}
+ .mini .segs li.cur{background:var(--green)}
  .mini .cord{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:var(--line-2);overflow:hidden}
- .mini .cord i{position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;transform:scaleX(0)}
+ .mini .cord i{position:absolute;inset:0;background:var(--bone-on);transform-origin:0 50%;transform:scaleX(0)}
  .ch{min-height:0;padding-block:32px 44px}
  .ch:first-child{padding-top:32px}
  /* telefonda bölümlerin solunda dikey omurga çizgisi ve yıl rozetleri */
  .chs{position:relative;padding-left:60px}
  .jrail{display:block;position:absolute;left:21px;top:40px;bottom:48px;width:4px;border-radius:2px;background:var(--line-2)}
- .jrail i{display:block;width:100%;height:100%;border-radius:2px;background:var(--accent);transform-origin:50% 0;transform:scaleY(0)}
+ .jrail i{display:block;width:100%;height:100%;border-radius:2px;background:var(--bone-on);transform-origin:50% 0;transform:scaleY(0)}
  .ch .yb{display:grid;place-items:center;position:absolute;left:-60px;top:28px;width:46px;height:30px;border-radius:8px;background:var(--bone);color:var(--ink-2);font:500 12px/1 var(--mono);font-variant-numeric:tabular-nums;box-shadow:0 0 0 4px var(--paper);transition:background .3s,color .3s,transform .3s}
  .ch:first-child .yb{top:28px}
  .ch .yb::after{content:"";position:absolute;left:50%;bottom:-11px;width:30px;height:5px;margin-left:-15px;border-radius:3px;background:var(--tint);box-shadow:0 0 0 1px var(--line-2)}
  .ch.done .yb{background:var(--bone-on);color:var(--paper)}
- .ch.is-on .yb{background:var(--accent);color:#fff;transform:scale(1.08)}
+ .ch.is-on .yb{background:var(--green);color:#fff;transform:scale(1.08)}
  .ch:last-child .yb::after{display:none}
 }
 
@@ -616,7 +617,7 @@ let cur=0,P=0,SPN=null;
 const sp=$("spine");
 const drawSpine=()=>{
  const W=sp.clientWidth,H=sp.clientHeight;if(!W||!H){SPN=null;return;}
- const full=W>=330,labW=full?Math.min(190,W*.44):56,lx=W-labW,room=lx-20;
+ const labW=64,lx=W-labW,room=lx-20;
  const VIS=[];for(let j=CTX[0];j<=CTX[1];j++)VIS.push(j);
  const keep=new Set(VIS.map(j=>GEO.levels[j].id));VIS.slice(0,-1).forEach(j=>keep.add(`disc-${GEO.levels[j].id}-${GEO.levels[j+1].id}`));
  sp.innerHTML=`<svg viewBox="0 0 ${W} ${H}" xmlns="${NS}"><g class="geo" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">${GEO_SVG}</g></svg>`;
@@ -628,15 +629,15 @@ const drawSpine=()=>{
  const pts=[[a0[0]-(a1[0]-a0[0])*.6,a0[1]-(a1[1]-a0[1])*.6],...cn,[z0[0]+(z0[0]-z1[0])*.6,z0[1]+(z0[1]-z1[1])*.6]].map(G);
  const cordD=smooth(pts),cw=Math.max(2.4,1.6*k);
  const xr=ox+(bb.x+bb.width)*k+10;
- let s=`<defs><radialGradient id="gTip"><stop offset="0" stop-color="#ff8a8f" stop-opacity=".9"/><stop offset="1" stop-color="#ff8a8f" stop-opacity="0"/></radialGradient></defs>`;
+ let s=`<defs><radialGradient id="gTip"><stop offset="0" style="stop-color:var(--bone-on)" stop-opacity=".45"/><stop offset="1" style="stop-color:var(--bone-on)" stop-opacity="0"/></radialGradient></defs>`;
  LV.forEach((li,i)=>{const l=GEO.levels[li],tp=G(l.tip),yy=G(l.c)[1];
   s+=`<g class="vb" data-i="${i}">`+
    `<line class="lead-l" x1="${f1(Math.min(xr,lx-24))}" y1="${f1(yy)}" x2="${f1(lx-10)}" y2="${f1(yy)}" stroke-width="1" stroke-dasharray="2 3"/>`+
-   `<text class="lbl" x="${f1(lx)}" y="${f1(yy)}" dominant-baseline="central" font-size="14"><tspan class="yy" font-size="14">${CH[i].y}</tspan>${full?`<tspan class="tt" dx="10" font-size="14">${SH[i]}</tspan>`:''}</text>`+
+   `<text class="lbl" x="${f1(lx)}" y="${f1(yy)}" dominant-baseline="central" font-size="14"><tspan class="yy" font-size="14">${CH[i].y}</tspan></text>`+
    `<rect x="0" y="${f1(yy-14)}" width="${W}" height="28" fill="transparent"/></g>`;});
  s+=`<path d="${cordD}" fill="none" stroke="var(--line-2)" stroke-width="${f1(cw)}" stroke-linecap="round"/>`;
- s+=`<path class="cord" d="${cordD}" fill="none" stroke="var(--accent)" stroke-width="${f1(cw)}" stroke-linecap="round"/>`;
- s+=`<circle class="tipg" r="${f1(cw*3.2)}" fill="url(#gTip)"/><circle class="tip" r="${f1(cw*1.1)}" fill="var(--accent)" stroke="var(--paper)" stroke-width="1.5"/><circle class="halo" r="${f1(cw*1.6)}" fill="none" stroke="var(--accent)" stroke-width="1.5"/>`;
+ s+=`<path class="cord" d="${cordD}" fill="none" stroke="var(--bone-on)" stroke-width="${f1(cw)}" stroke-linecap="round"/>`;
+ s+=`<circle class="tipg" r="${f1(cw*3.2)}" fill="url(#gTip)"/><circle class="tip" r="${f1(cw*1.1)}" fill="var(--bone-on)" stroke="var(--paper)" stroke-width="1.5"/><circle class="halo" r="${f1(cw*1.6)}" fill="none" stroke="var(--bone-on)" stroke-width="1.5"/>`;
  sp.querySelector('svg').insertAdjacentHTML('beforeend',s);
  const q=c=>[...sp.querySelectorAll(c)],cord=sp.querySelector('.cord'),len=cord.getTotalLength();
  const samp=[];for(let j=0;j<=400;j++){const l=len*j/400,p=cord.getPointAtLength(l);samp.push([l,p.x,p.y]);}
