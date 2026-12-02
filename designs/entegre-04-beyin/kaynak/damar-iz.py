@@ -1,21 +1,50 @@
-import numpy as np, potrace, sys, json
+# Canva'daki damarlı çizimden (mavi çizgiler) ince, uca doğru incelen damar çizgileri çıkarır
+import numpy as np, sys, json
 from PIL import Image, ImageFilter
-from skimage.morphology import remove_small_objects
-K=8; thr=float(sys.argv[1]) if len(sys.argv)>1 else 38
+from skimage.morphology import skeletonize, remove_small_objects
+from scipy import ndimage as ndi
+K=6; thr=float(sys.argv[1]) if len(sys.argv)>1 else 40
 im=Image.open('brain2.png').convert('RGB'); W,H=im.size
 big=im.resize((W*K,H*K),Image.BICUBIC).filter(ImageFilter.GaussianBlur(K*0.28))
 a=np.array(big).astype(float)
-blue=a[:,:,2]-(a[:,:,0]+a[:,:,1])/2
-bw=remove_small_objects(blue>thr,K*K*3)
-pl=potrace.Bitmap(~bw).trace(turdsize=K*K*5,alphamax=1.3,opttolerance=0.5)
-parts=[]
-for c in pl:
-    s=c.start_point; d=f'M{s.x/K:.1f} {s.y/K:.1f}'
-    for seg in c.segments:
-        if seg.is_corner: d+=f'L{seg.c.x/K:.1f} {seg.c.y/K:.1f}L{seg.end_point.x/K:.1f} {seg.end_point.y/K:.1f}'
-        else: d+=f'C{seg.c1.x/K:.1f} {seg.c1.y/K:.1f} {seg.c2.x/K:.1f} {seg.c2.y/K:.1f} {seg.end_point.x/K:.1f} {seg.end_point.y/K:.1f}'
-    parts.append(d+'Z')
-d=''.join(parts); json.dump({'d':d},open('ves.json','w'))
-B=json.load(open('skel.json'))
-open('ves.html','w').write(f'<body style="margin:0;background:#efebe1"><svg viewBox="0 0 {W} 150" width="{W*5}" height="750"><path d="{B["d"]}" fill="none" stroke="#b5aa92" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="{d}" fill="#0b2545" fill-rule="evenodd"/></svg><svg viewBox="0 0 {W} 150" width="{int(W*.9)}" height="135"><path d="{B["d"]}" fill="none" stroke="#b5aa92" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/><path d="{d}" fill="#0b2545" fill-rule="evenodd"/></svg></body>')
-print(len(d))
+bw=remove_small_objects((a[:,:,2]-(a[:,:,0]+a[:,:,1])/2)>thr,K*K*4)
+dt=ndi.distance_transform_edt(bw); sk=skeletonize(bw)
+ys,xs=np.nonzero(sk); pts=set(zip(xs.tolist(),ys.tolist()))
+N8=[(-1,-1),(0,-1),(1,-1),(-1,0),(1,0),(-1,1),(0,1),(1,1)]
+nb=lambda p:[(p[0]+dx,p[1]+dy) for dx,dy in N8 if (p[0]+dx,p[1]+dy) in pts]
+deg={p:len(nb(p)) for p in pts}; nodes={p for p in pts if deg[p]!=2}
+seen=set(); chains=[]
+def walk(a,b):
+    ch=[a,b]; seen.add((a,b)); seen.add((b,a)); prev,cur=a,b
+    while cur not in nodes:
+        nx=[q for q in nb(cur) if q!=prev and (cur,q) not in seen]
+        if not nx: break
+        q=nx[0]; seen.add((cur,q)); seen.add((q,cur)); ch.append(q); prev,cur=cur,q
+    return ch
+for n in nodes:
+    for q in nb(n):
+        if (n,q) not in seen: chains.append(walk(n,q))
+def rdp(P,eps):
+    if len(P)<3: return P
+    a,b=np.array(P[0],float),np.array(P[-1],float); ab=b-a; L=np.hypot(*ab); A=np.array(P,float)
+    d=np.abs(ab[0]*(A[:,1]-a[1])-ab[1]*(A[:,0]-a[0]))/L if L>0 else np.hypot(A[:,0]-a[0],A[:,1]-a[1])
+    i=int(d.argmax())
+    return rdp(P[:i+1],eps)[:-1]+rdp(P[i:],eps) if d[i]>eps else [P[0],P[-1]]
+def smooth(P):
+    P=[(x/K,y/K) for x,y in P]
+    if len(P)<3: return 'M'+'L'.join(f'{x:.1f} {y:.1f}' for x,y in P)
+    d=f'M{P[0][0]:.1f} {P[0][1]:.1f}'
+    for i in range(len(P)-1):
+        p0=P[i-1] if i>0 else P[i]; p1=P[i]; p2=P[i+1]; p3=P[i+2] if i+2<len(P) else p2
+        d+=f'C{p1[0]+(p2[0]-p0[0])/6:.1f} {p1[1]+(p2[1]-p0[1])/6:.1f} {p2[0]-(p3[0]-p1[0])/6:.1f} {p2[1]-(p3[1]-p1[1])/6:.1f} {p2[0]:.1f} {p2[1]:.1f}'
+    return d
+CL=[0.45,0.7,1.0,1.35]; out={c:'' for c in CL}; n=0
+for ch in chains:
+    L=sum(np.hypot(ch[i+1][0]-ch[i][0],ch[i+1][1]-ch[i][1]) for i in range(len(ch)-1))/K
+    ends=(deg.get(ch[0],0)==1)+(deg.get(ch[-1],0)==1)
+    if ends and L<2.2: continue           # kısa çıkıntı
+    r=float(np.median([dt[y,x] for x,y in ch]))/K   # yarıçap (görsel birimi)
+    w=min(CL,key=lambda c:abs(c-(2*r*0.42)))
+    out[w]+=smooth(rdp(ch,K*0.2)); n+=1
+json.dump({'paths':[[w,d] for w,d in out.items() if d]},open('ves2.json','w'))
+print(n,{w:len(d) for w,d in out.items()})
