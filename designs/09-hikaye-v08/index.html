@@ -1,0 +1,530 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ali Ekrem Adıyaman</title>
+<meta name="description" content="Dr. Öğr. Üyesi Ali Ekrem Adıyaman, beyin ve sinir cerrahisi uzmanı, İstanbul Üniversitesi Çapa Tıp Fakültesi. Bel fıtığı ve omurga hastalıkları; 2009'dan bugüne eğitim, araştırma ve klinik çalışma.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* v8 · sıkı kurgu ve hasta odağı
+   Akış: Giriş → 01 Klinik odak → 02 Yolculuk (omurga) → 03 Araştırma → 04 Yayınlar → Künye
+   Gezinme: üst çubukta numaralı bölümler + ilerleme çizgisi; geniş ekranda sağda bölüm göstergesi;
+   omurgada her omur bir yıl ve tıklanabilir, omurilik çizgisi kaydırdıkça omurdan omura ilerler. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#ffffff,#0b1613);--ink:light-dark(#10211d,#e4efeb);--mute:light-dark(#4b605a,#9fb6af);
+ --line:light-dark(#d5e3de,#22362f);--mint:light-dark(#eaf5f1,#11231e);--mint-2:light-dark(#dcefe8,#163029);--card:light-dark(#ffffff,#0f1d19);
+ --green:#0d5a4f;--green-2:#0a463d;--green-3:#083a33;--on-green:#eef8f4;--on-green-mute:#b5d6cb;
+ --accent:light-dark(#0d5a4f,#5cc2a9);
+ --red:light-dark(#c62f3a,#ff6b72);--bone:light-dark(#d3e2dc,#2b433c);--bone-on:light-dark(#2f7d6f,#3f9c87);
+ --serif:"Fraunces",Georgia,serif;--sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+ --bar:56px}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar) + 16px)}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--sans);margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure,dl,dd{margin:0}
+ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:4px}
+.in{max-width:1180px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.band{padding-block:clamp(56px,7vw,96px)}
+.kick{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;letter-spacing:.02em;color:var(--accent);margin-bottom:14px}
+.kick span{font-variant-numeric:tabular-nums;color:var(--red)}
+.kick::after{content:"";flex:0 0 40px;height:1px;background:currentColor;opacity:.5}
+.h2{font-size:clamp(30px,3.8vw,46px);max-width:22ch}
+.lead{font-size:18px;color:var(--mute);max-width:60ch;margin-top:14px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:6px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- top bar ---------- */
+.bar{position:fixed;inset:0 0 auto 0;z-index:30;background:color-mix(in srgb,var(--green-2) 96%,transparent);color:var(--on-green);backdrop-filter:blur(8px);padding-top:env(safe-area-inset-top,0px);transition:box-shadow .3s}
+.bar.is-scrolled{box-shadow:0 8px 24px -16px rgba(0,0,0,.6)}
+.bar .in{display:flex;align-items:center;gap:20px;height:var(--bar)}
+.brand{font:600 16px/1 var(--serif);white-space:nowrap;text-decoration:none;opacity:0;transform:translateY(4px);transition:opacity .3s,transform .3s;pointer-events:none}
+.bar.is-scrolled .brand{opacity:1;transform:none;pointer-events:auto}
+.bar nav{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{position:relative;text-decoration:none;font-size:15px;padding:8px 12px;border-radius:6px;white-space:nowrap;color:var(--on-green-mute);transition:color .2s,background .2s}
+.bar nav a i{font-style:normal;font-size:12px;font-variant-numeric:tabular-nums;margin-right:6px;opacity:.7}
+.bar nav a:hover{color:var(--on-green);background:rgba(255,255,255,.08)}
+.bar nav a[aria-current=true]{color:var(--on-green);background:rgba(255,255,255,.12)}
+.prog{position:absolute;left:0;bottom:0;height:2px;width:100%;background:#ff8a8f;transform-origin:0 50%;transform:scaleX(0)}
+@media(max-width:760px){.brand{display:none}.bar .in{padding-right:0}.bar nav{margin-left:-8px;padding-right:16px}.bar nav a{padding:8px 10px}}
+@media(max-width:440px){.bar nav a{font-size:14.5px;padding:8px 9px}.bar nav a i{display:none}}
+
+/* ---------- section rail (wide screens) ---------- */
+.rail{position:fixed;right:max(16px,calc((100vw - 1180px)/2 - 64px));top:50%;transform:translateY(-50%);z-index:20;display:none;flex-direction:column;gap:6px}
+.rail a{display:flex;align-items:center;justify-content:flex-end;gap:10px;text-decoration:none;font-size:13px;color:var(--mute);padding:4px 0}
+.rail a b{font-weight:600;opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;white-space:nowrap;background:var(--bg);padding:2px 6px;border-radius:4px}
+.rail a i{width:8px;height:8px;border-radius:50%;background:var(--bone);transition:background .25s,transform .25s;flex:none}
+.rail a:hover b,.rail a:focus-visible b,.rail a[aria-current=true] b{opacity:1;transform:none}
+.rail a[aria-current=true]{color:var(--ink)}
+.rail a[aria-current=true] i{background:var(--red);transform:scale(1.35)}
+.rail a.done i{background:var(--bone-on)}
+.rail.on-dark a{color:var(--on-green-mute)}
+.rail.on-dark a b{background:transparent}
+.rail.on-dark a i{background:rgba(238,248,244,.28)}
+.rail.on-dark a.done i{background:rgba(238,248,244,.7)}
+.rail.on-dark a[aria-current=true] i{background:#ff8a8f}
+@media(min-width:1360px){.rail{display:flex}}
+
+/* ---------- opening ---------- */
+.open{background:var(--green);color:var(--on-green);padding-top:calc(env(safe-area-inset-top,0px) + var(--bar) + clamp(36px,5vw,64px));padding-bottom:clamp(36px,5vw,56px);position:relative;overflow:hidden}
+.open::after{content:"";position:absolute;right:-8vw;top:-20%;width:46vw;height:140%;background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent);pointer-events:none}
+.ht{display:flex;gap:clamp(16px,2.4vw,32px);align-items:stretch;position:relative;z-index:1}
+.portrait{flex:none;width:clamp(96px,12.5vw,164px);min-height:calc(clamp(96px,12.5vw,164px)*1.25)}
+.portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:6px;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.5),0 24px 48px -20px rgba(0,20,15,.8)}
+.id{flex:1 1 auto;display:flex;flex-direction:column;padding-block:clamp(0px,1vw,14px)}
+.id .role{font-size:clamp(12px,1.2vw,15px);font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--on-green-mute);margin-bottom:auto}
+.id .rank{font:500 clamp(15px,1.7vw,22px)/1.2 var(--sans);color:var(--on-green-mute);margin-top:8px}
+.id h1{font-size:clamp(30px,5vw,68px);line-height:1;margin-top:4px}
+@media(min-width:700px){.id h1{white-space:nowrap}}
+.id .inst{font-size:clamp(14px,1.4vw,18px);line-height:1.4;margin-top:auto;padding-top:10px}
+.span{white-space:nowrap;margin-left:auto;align-self:flex-end;text-align:right;font:600 15px/1.3 var(--sans);color:var(--on-green-mute);font-variant-numeric:tabular-nums}
+.span b{display:block;font:600 clamp(28px,3vw,40px)/1 var(--serif);color:var(--on-green);letter-spacing:-.02em;margin-bottom:6px}
+@media(max-width:1200px){.span{display:none}}
+@media(max-width:600px){.portrait{min-height:173px}}
+
+/* page index inside the opening */
+.idx{position:relative;z-index:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4.5vw,56px);border-top:1px solid rgba(238,248,244,.22)}
+.idx a{display:block;text-decoration:none;padding:18px 20px 6px 0;transition:color .2s}
+.idx a+a{padding-left:20px;border-left:1px solid rgba(238,248,244,.14)}
+.idx i{display:block;font:normal 600 13px/1 var(--sans);color:#ff9ba0;font-variant-numeric:tabular-nums;margin-bottom:10px}
+.idx b{display:block;font:500 20px/1.2 var(--serif)}
+.idx span{display:block;font-size:15px;color:var(--on-green-mute);margin-top:6px;line-height:1.45}
+.idx a:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media(max-width:860px){.idx{grid-template-columns:repeat(2,minmax(0,1fr))}.idx a:nth-child(n){padding-left:0;border-left:0;padding-right:12px}.idx a:nth-child(2n){padding-left:16px;border-left:1px solid rgba(238,248,244,.14)}.idx a:nth-child(n+3){border-top:1px solid rgba(238,248,244,.14)}}
+@media(max-width:420px){.idx b{font-size:18px}.idx span{font-size:14px}}
+
+/* ---------- 01 clinic ---------- */
+.clinic{background:var(--mint)}
+.cl{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:clamp(20px,3vw,40px);margin-top:36px;align-items:stretch}
+.lum{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 16px 14px;display:flex;flex-direction:column}
+.lum .svg{flex:1;min-height:280px;position:relative}
+.lum svg{position:absolute;inset:0;width:100%;height:100%}
+.lum .cap{font-size:14px;color:var(--mute);border-top:1px solid var(--line);padding-top:10px;margin-top:8px;display:flex;gap:8px;align-items:baseline}
+.lum .cap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--red);flex:none;transform:translateY(-1px)}
+.cx{display:flex;flex-direction:column;gap:12px}
+.cx .blk{display:flex;flex-direction:column;justify-content:center}
+.cx .blk:last-child{flex:1}
+.cx .blk{padding:20px 22px;background:var(--card);border:1px solid var(--line);border-radius:10px;cursor:default;transition:border-color .25s,box-shadow .25s}
+.cx .blk.is-on{border-color:color-mix(in srgb,var(--red) 55%,var(--line));box-shadow:0 10px 28px -22px rgba(0,0,0,.5)}
+.cx h3{font-size:clamp(22px,2.2vw,26px);margin-bottom:8px}
+.cx p{color:var(--mute);max-width:60ch}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;counter-reset:s}
+.steps li{position:relative;padding:18px 18px 20px;background:var(--card);border:1px solid var(--line);border-radius:10px;transition:border-color .25s}
+.steps li.is-on{border-color:color-mix(in srgb,var(--red) 55%,var(--line))}
+.steps .n{font-size:13px;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums}
+.steps h3{font-size:20px;margin:6px 0 6px}
+.steps p{font-size:15px;color:var(--mute);line-height:1.5}
+.steps li+li::before{content:"";position:absolute;left:-12px;top:30px;width:12px;height:1.5px;background:var(--bone-on)}
+.cl-head{font-size:14px;font-weight:600;color:var(--mute);margin:32px 0 12px}
+@media(max-width:860px){.cl{grid-template-columns:1fr}.lum .svg{flex:none;height:280px}}
+@media(max-width:620px){.steps{grid-template-columns:1fr}.steps li+li::before{left:28px;top:-12px;width:1.5px;height:12px}}
+
+/* ---------- 02 journey ---------- */
+.journey .in.grid{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:clamp(24px,5vw,72px)}
+.stick{position:sticky;top:calc(var(--bar) + 16px);height:calc(100svh - var(--bar) - 40px);max-height:800px;display:grid;grid-template-rows:auto 1fr}
+.yr{font:600 clamp(60px,7vw,100px)/1 var(--serif);letter-spacing:-.03em;font-variant-numeric:tabular-nums;color:var(--accent)}
+.yrsub{display:flex;gap:10px;align-items:baseline;font-size:16px;color:var(--mute);margin-top:8px;min-height:1.6em}
+.yrsub b{font-weight:600;color:var(--red);font-variant-numeric:tabular-nums;font-size:14px}
+.spine{position:relative;min-height:320px;margin-top:8px}
+.spine svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.spine .vb{cursor:pointer}
+.spine .vb rect,.spine .vb path{transition:fill .35s}
+.spine .vb text{transition:fill .35s}
+.spine .vb:hover .lab,.spine .vb:focus-visible .lab{fill:var(--ink)}
+.spine a:focus{outline:none}
+.spine a:focus-visible .body{stroke:var(--red);stroke-width:2}
+.chs{margin-top:28px}
+.ch{min-height:min(48svh,460px);padding-block:26px 48px;border-top:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.ch:last-child{min-height:0;padding-bottom:8px}
+.ch .when{font-weight:700;font-size:15px;color:var(--red);font-variant-numeric:tabular-nums;display:flex;gap:10px;align-items:center}
+.ch .when span{font-weight:600;color:var(--mute);font-size:13px}
+.ch h3{font-size:clamp(26px,2.8vw,34px)}
+.ch .where{font-size:17px;font-weight:600}
+.ch p{max-width:58ch}
+.ch ul{display:grid;gap:0;margin-top:4px;border-left:2px solid var(--mint-2)}
+.ch li{padding:8px 0 8px 16px;font-size:15.5px;line-height:1.5}
+.ch li b{font-weight:600}
+.ch li span{color:var(--mute)}
+.ch li b::after{content:" · "}
+.ch.now h3::after{content:"Bugün";display:inline-block;vertical-align:middle;margin-left:12px;font:700 12px/1 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--red);padding:5px 8px;border-radius:4px;transform:translateY(-3px)}
+.mini{display:none}
+@media(max-width:860px){
+ .journey .in.grid{grid-template-columns:1fr}
+ .stick{display:none}
+ .mini{display:flex;position:sticky;top:var(--bar);z-index:6;background:var(--bg);margin-inline:calc(-1*max(5vw,16px));padding:10px max(5vw,16px);border-bottom:1px solid var(--line);align-items:center;gap:12px;margin-top:20px}
+ .mini .yr{font-size:34px;flex:none;width:3.1ch}
+ .mini ol{display:flex;gap:3px;flex:1}
+ .mini li{flex:1}
+ .mini button{display:block;width:100%;height:26px;padding:0;border:0;background:none;cursor:pointer;position:relative}
+ .mini button::before{content:"";position:absolute;left:0;right:0;top:9px;height:8px;border-radius:2px;background:var(--bone);transition:background .3s}
+ .mini li.done button::before{background:var(--bone-on)}
+ .mini li.now button::before{background:var(--red)}
+ .mini .cnt{flex:none;font-size:13px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+ .chs{margin-top:0}
+ .ch{min-height:0;padding-block:24px 32px}
+}
+
+/* ---------- 03 research ---------- */
+.research{border-top:1px solid var(--line)}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;position:relative}
+.path::before{content:"";position:absolute;left:8px;right:8px;top:7px;height:2px;background:linear-gradient(90deg,var(--bone-on),var(--red))}
+.path li{position:relative;padding-top:32px}
+.path li::before{content:"";position:absolute;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--bone-on)}
+.path li:last-child::before{border-color:var(--red);background:var(--red)}
+.path .y{font:600 30px/1 var(--serif);color:var(--accent);font-variant-numeric:tabular-nums}
+.path li:last-child .y{color:var(--red)}
+.path h3{font-size:20px;margin:10px 0 6px}
+.path p{font-size:15.5px;color:var(--mute);line-height:1.5}
+@media(max-width:760px){.path{grid-template-columns:1fr;gap:0}.path::before{left:7px;right:auto;top:8px;bottom:8px;width:2px;height:auto;background:linear-gradient(180deg,var(--bone-on),var(--red))}.path li{padding:0 0 28px 36px}.path li:last-child{padding-bottom:0}}
+.topics-h{font:600 15px/1 var(--sans);color:var(--mute);margin:clamp(44px,6vw,72px) 0 0;letter-spacing:0}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:32px;margin-top:14px;border-top:2px solid var(--ink)}
+.topics li{padding:16px 0 18px;border-bottom:1px solid var(--line)}
+.topics h3{font-size:19px;margin-bottom:4px}
+.topics p{font-size:15px;color:var(--mute);line-height:1.5}
+.note{font-size:14px;color:var(--mute);margin-top:14px}
+@media(max-width:860px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.topics{grid-template-columns:1fr}}
+
+/* ---------- 04 publications ---------- */
+.pubsec{background:var(--mint)}
+.pw{display:grid;grid-template-columns:minmax(0,.36fr) minmax(0,.64fr);gap:clamp(24px,5vw,72px);margin-top:36px;align-items:start}
+.nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;position:sticky;top:calc(var(--bar) + 24px)}
+.nums div{border-top:2px solid var(--ink);padding-top:10px}
+.nums b{display:block;font:600 clamp(42px,4.6vw,60px)/1 var(--serif);font-variant-numeric:tabular-nums;color:var(--accent)}
+.nums span{display:block;font-size:14.5px;color:var(--mute);margin-top:6px;line-height:1.4}
+.nums .note{grid-column:1/-1;margin-top:0}
+.pubs{display:grid;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 22px}
+.pub{display:grid;grid-template-columns:3.4em minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.pub:first-child{border-top:0}
+.pub .y{font:600 18px/1.4 var(--serif);font-variant-numeric:tabular-nums;color:var(--mute)}
+.pub h3{font:500 16.5px/1.45 var(--sans);letter-spacing:0;text-wrap:pretty}
+.pub p{font-size:14.5px;color:var(--mute);margin-top:4px}
+.tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--red);border:1px solid currentColor;border-radius:4px;padding:1px 6px;margin-left:8px;vertical-align:2px}
+details{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 22px}
+summary{cursor:pointer;font-weight:600;font-size:16px;padding-block:14px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;color:var(--mute)}
+details[open] summary::after{content:"−"}
+details li{padding:12px 0;border-top:1px solid var(--line);font-size:15px}
+details li span{display:block;color:var(--mute);font-size:14px}
+@media(max-width:860px){.pw{grid-template-columns:1fr}.nums{position:relative;top:0;grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:620px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.pub{grid-template-columns:1fr;gap:2px}.pubs,details{padding-inline:16px}}
+
+/* ---------- close ---------- */
+.close{background:var(--green);color:var(--on-green);padding-bottom:calc(32px + env(safe-area-inset-bottom,0px))}
+.cg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:start}
+.close .kick{color:var(--on-green-mute)}
+.close .kick span{color:#ff9ba0}
+.close h2{font-size:clamp(30px,3.8vw,46px);max-width:18ch}
+.close p.sub{color:var(--on-green-mute);margin-top:14px;max-width:52ch}
+.close dl{display:grid;gap:0;border-top:1px solid rgba(238,248,244,.22)}
+.close dl div{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid rgba(238,248,244,.14)}
+.close dt{font-size:14px;color:var(--on-green-mute);padding-top:2px}
+.close dd{font-size:16.5px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.links a{display:inline-block;padding:8px 14px;border:1px solid rgba(238,248,244,.4);border-radius:999px;text-decoration:none;font-weight:500;font-size:14.5px;transition:background .2s,color .2s}
+.links a:hover{background:var(--on-green);color:var(--green)}
+.lk{font-size:14px;color:var(--on-green-mute);margin-top:28px}
+.foot{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;font-size:13.5px;color:var(--on-green-mute);border-top:1px solid rgba(238,248,244,.18);margin-top:clamp(40px,5vw,64px);padding-top:18px}
+.foot p{max-width:80ch}
+.foot a{white-space:nowrap}
+@media(max-width:760px){.cg{grid-template-columns:1fr}.close dl div{grid-template-columns:1fr;gap:2px}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
+</style>
+</head><body>
+<a class="skip" href="#klinik">İçeriğe geç</a>
+
+<header class="bar" id="bar"><div class="in">
+ <a class="brand" href="#ust">Dr. Ali Ekrem Adıyaman</a>
+ <nav aria-label="Bölümler" id="nav">
+  <a href="#klinik"><i>01</i>Klinik odak</a><a href="#yolculuk"><i>02</i>Yolculuk</a><a href="#arastirma"><i>03</i>Araştırma</a><a href="#yayinlar"><i>04</i>Yayınlar</a>
+ </nav>
+</div><div class="prog" id="prog"></div></header>
+
+<nav class="rail" id="rail" aria-label="Bölüm göstergesi">
+ <a href="#ust"><b>Giriş</b><i></i></a><a href="#klinik"><b>01 Klinik odak</b><i></i></a><a href="#yolculuk"><b>02 Yolculuk</b><i></i></a><a href="#arastirma"><b>03 Araştırma</b><i></i></a><a href="#yayinlar"><b>04 Yayınlar</b><i></i></a><a href="#kunye"><b>Künye</b><i></i></a>
+</nav>
+
+<main>
+<section class="open" id="ust" data-dark>
+ <div class="in">
+  <div class="ht">
+   <figure class="portrait"><img src="portrait.jpg" alt="Dr. Öğr. Üyesi Ali Ekrem Adıyaman, beyaz önlüklü portre" width="400" height="500"></figure>
+   <div class="id">
+    <p class="role">Beyin ve Sinir Cerrahisi Uzmanı</p>
+    <p class="rank">Dr. Öğr. Üyesi</p>
+    <h1>Ali Ekrem Adıyaman</h1>
+    <p class="inst">İstanbul Üniversitesi Çapa Tıp Fakültesi</p>
+   </div>
+   <p class="span" aria-hidden="true"><b>2009–2026</b>dokuz durakta bir kariyer</p>
+  </div>
+  <nav class="idx" aria-label="Bu sayfada">
+   <a href="#klinik"><i>01</i><b>Klinik odak</b><span>Bel fıtığı nedir, belirtileri ve tedavi adımları</span></a>
+   <a href="#yolculuk"><i>02</i><b>Yolculuk</b><span>2009'dan bugüne eğitim ve görevler</span></a>
+   <a href="#arastirma"><i>03</i><b>Araştırma</b><span>Artırılmış gerçeklikle omurga girişimi</span></a>
+   <a href="#yayinlar"><i>04</i><b>Yayınlar</b><span>Makaleler, bildiriler ve atıflar</span></a>
+  </nav>
+ </div>
+</section>
+
+<section class="band clinic" id="klinik">
+ <div class="in">
+  <p class="kick"><span>01</span>Klinik odak</p>
+  <h2 class="h2">Bel fıtığı ve omurga hastalıkları</h2>
+  <p class="lead">Klinik ilgi alanı bel fıtığıdır. Aşağıda bel fıtığının ne olduğunu, belirtilerini ve değerlendirmeden cerrahiye uzanan tedavi adımlarını kısaca bulabilirsiniz.</p>
+  <div class="cl">
+   <figure class="lum" role="img" aria-label="Bel omurgasının yandan şematik çizimi. L4 ile L5 arasındaki disk ve sinir köküne bası vurgulanmıştır."><div class="svg" id="lum"></div><figcaption class="cap" id="lumcap"></figcaption></figure>
+   <div class="cx" id="cx">
+    <div class="blk" data-s="1" tabindex="0"><h3>Bel fıtığı nedir?</h3><p>Bel omurları arasındaki diskler yük taşır ve harekete izin verir. Diskin iç kısmı dış halkayı aşıp sinir köküne bası yaptığında bel fıtığı (lomber disk hernisi) ortaya çıkar. En sık L4–L5 ve L5–S1 düzeylerinde görülür.</p></div>
+    <div class="blk" data-s="2" tabindex="0"><h3>Belirtiler</h3><p>Tipik belirtiler bel ağrısı, kalçadan bacağa yayılan ağrı, uyuşma ve karıncalanmadır. Şikâyetler hastaların büyük bölümünde ameliyat gerekmeden, haftalar içinde geriler.</p></div>
+   </div>
+  </div>
+  <p class="cl-head">Tedavi adımları</p>
+  <ol class="steps">
+   <li data-s="3" tabindex="0"><span class="n">Adım 1</span><h3>Değerlendirme</h3><p>Öykü ve nörolojik muayene. Gerektiğinde manyetik rezonans görüntüleme.</p></li>
+   <li data-s="4" tabindex="0"><span class="n">Adım 2</span><h3>Cerrahi dışı tedavi</h3><p>İlaç tedavisi, fizik tedavi ve uygun hastada enjeksiyon uygulamaları.</p></li>
+   <li data-s="5" tabindex="0"><span class="n">Adım 3</span><h3>Cerrahi</h3><p>Güç kaybı ilerliyorsa ya da ağrı uygun tedaviye rağmen sürüyorsa değerlendirilir.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section class="band journey" id="yolculuk">
+ <div class="in grid">
+  <div class="stick">
+   <div aria-hidden="true"><div class="yr" id="yr">2009</div><div class="yrsub"><b id="yrn">1 / 9</b><span id="yrsub"></span></div></div>
+   <nav class="spine" id="spine" aria-label="Kariyer yılları"></nav>
+  </div>
+  <div>
+   <p class="kick"><span>02</span>Yolculuk</p>
+   <h2 class="h2">Eğitimden ameliyathaneye, laboratuvardan yayına</h2>
+   <p class="lead">Her omur bir yıl dönümü. Kaydırdıkça omurilik çizgisi bir sonraki yıla ilerler; omura dokunarak o yıla geçebilirsiniz.</p>
+   <div class="mini"><div class="yr" id="yr2" aria-hidden="true">2009</div><ol id="segs" aria-label="Kariyer yılları"></ol><span class="cnt" id="cnt" aria-hidden="true">1/9</span></div>
+   <div class="chs" id="chs"></div>
+  </div>
+ </div>
+</section>
+
+<section class="band research" id="arastirma">
+ <div class="in">
+  <p class="kick"><span>03</span>Araştırma</p>
+  <h2 class="h2">Artırılmış gerçeklik gözlüğüyle omurga girişimi</h2>
+  <p class="lead">Faset eklem enjeksiyonunda iğnenin hedefe yönlendirilmesi için artırılmış gerçeklik gözlüğü kullanımını inceleyen çalışmanın yürütücüsüdür. Fikirden yayına beş yıl:</p>
+  <ol class="path" id="path"></ol>
+  <h3 class="topics-h">Akademik çalışma alanları</h3>
+  <ul class="topics" id="topics"></ul>
+  <p class="note">Bel fıtığı klinik ilgi alanıdır. Diğer başlıklar hakemli dergilerde yayımlanmış çalışmalarının konularıdır.</p>
+ </div>
+</section>
+
+<section class="band pubsec" id="yayinlar">
+ <div class="in">
+  <p class="kick"><span>04</span>Yayınlar</p>
+  <h2 class="h2">Yayınlar ve bildiriler</h2>
+  <div class="pw">
+   <div class="nums" id="nums"></div>
+   <div>
+    <div class="pubs" id="pubs"></div>
+    <details><summary>Seçilmiş kongre bildirileri (8)</summary><ul id="conf"></ul></details>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer class="band close" id="kunye" data-dark>
+ <div class="in">
+  <div class="cg">
+   <div>
+    <p class="kick"><span>2026</span>Bugün</p>
+    <h2>İstanbul Üniversitesi Çapa Tıp Fakültesi</h2>
+    <p class="sub">Bel fıtığı ve omurga hastalıklarında hasta bakımını, eğitimi ve araştırmayı birlikte yürütüyor.</p>
+    <p class="lk">Akademik profiller</p>
+    <div class="links" id="links"></div>
+   </div>
+   <dl>
+    <div><dt>Unvan</dt><dd>Dr. Öğr. Üyesi</dd></div>
+    <div><dt>Uzmanlık</dt><dd>Beyin ve Sinir Cerrahisi</dd></div>
+    <div><dt>Klinik ilgi alanı</dt><dd>Bel fıtığı ve omurga hastalıkları</dd></div>
+    <div><dt>Doktora</dt><dd>Tıbbi Farmakoloji, Atatürk Üniversitesi (2024 –)</dd></div>
+    <div><dt>Yabancı dil</dt><dd>İngilizce, C1 ileri düzey</dd></div>
+   </dl>
+  </div>
+  <div class="foot"><p>Bu sitedeki içerik bilgilendirme amaçlıdır; tanı ve tedavi yerine geçmez. Sağlığınızla ilgili kararlar için hekiminize başvurun. Özgeçmiş ve yayın bilgileri kamuya açık akademik kayıtlara dayanır.</p><a href="#ust">Başa dön ↑</a></div>
+ </div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const CH=[
+ {y:2009,w:"2009 – 2015",h:"Tıp eğitimi",at:"İstanbul Üniversitesi İstanbul Tıp Fakültesi",p:"Hikâye İstanbul Tıp Fakültesi'nde başlıyor. Tıp eğitimini 2015'te burada tamamladı."},
+ {y:2015,w:"2015 – 2016",h:"Hekim",at:"Avcılar Toplum Sağlığı Merkezi, İstanbul",p:"Mezuniyetin ardından hekim olarak bir yıl birinci basamakta çalıştı."},
+ {y:2016,w:"2016 – 2022",h:"Tıpta uzmanlık",at:"İstanbul Tıp Fakültesi, Beyin ve Sinir Cerrahisi Anabilim Dalı",p:"Beyin ve sinir cerrahisi uzmanlık eğitimini mezun olduğu fakültede aldı. Bu yıllarda omurga, beyin damar hastalıkları ve nörotravma üzerine ilk yayınları çıktı.",
+  li:[["World Neurosurgery, 2019 ve 2020","travmatik miyelopati olgusu; osteoporotik kırıklarda vertebral augmentasyon sonrası sarkopeni ve mortalite"],["WFNS Interim Meeting, Pekin, 2019","pineal bölge tümörleri ve karotis stentleme üzerine iki bildiri"],["AO Spine üyeliği","2020"]]},
+ {y:2021,w:"2021",h:"Bir fikre destek",at:"AO Spine Research Start-Up Grant",p:"Artırılmış gerçeklik gözlüğünün faset eklem enjeksiyonlarındaki etkinliğini kadavra modelinde araştıran proje desteklendi. Görevi: proje yürütücüsü.",
+  li:[["eEANS 2021 Virtual Congress","acil travmada kafa içi kanamaların makine öğrenmesiyle erken tespiti"],["EANS üyeliği","2021"]]},
+ {y:2022,w:"2022",h:"Tez ve yurt dışı",at:"Wisconsin-Madison Üniversitesi, ABD · UMC Utrecht, Hollanda",p:"Artırılmış gerçeklik projesi uzmanlık tezi olarak tamamlandı; pilot çalışma Türk Nöroşirürji Derneği 35. Bilimsel Kongresi'nde sunuldu. Aynı yıl iki yurt dışı deneyimi edindi.",
+  li:[["Wisconsin-Madison Üniversitesi, ABD","Nöroşirürji Bölümü, araştırma gözlemciliği"],["UMC Utrecht, Hollanda","AO Spine kısa dönem bursu, Ortopedi Bölümü"],["Turkish Neurosurgery, 2022","acil travmada makine öğrenmesiyle erken uyarı sistemi"],["Türk Omurga Derneği üyeliği","2022"]]},
+ {y:2023,w:"2023",h:"Beyin damarlarına uzanan bir seri",s:"Anevrizma serisi",at:"Neurocirugía",p:"Arka dolaşım anevrizmalarının endovasküler tedavisinde, 13'ü akım çevirici olmak üzere 81 olguluk tek ekip deneyimi yayımlandı.",
+  li:[["Türk Nöroşirürji Derneği üyeliği","2023"]]},
+ {y:2024,w:"2024 –",h:"Doktora",at:"Atatürk Üniversitesi Sağlık Bilimleri Enstitüsü, Tıbbi Farmakoloji",p:"Cerrahi uzmanlığın yanında Tıbbi Farmakoloji doktora eğitimine başladı.",
+  li:[["TÜBİTAK 2211 Bursu","2024'ten bu yana"]]},
+ {y:2025,w:"2025 – 2026",h:"Öğretim üyeliği",at:"Sağlık Bilimleri Üniversitesi Erzurum Tıp Fakültesi",p:"Beyin ve Sinir Cerrahisi Anabilim Dalı'nda Dr. Öğr. Üyesi olarak görev yaptı."},
+ {y:2026,w:"2026 –",h:"Çapa Tıp",at:"İstanbul Üniversitesi Çapa Tıp Fakültesi",p:"Beyin ve sinir cerrahisi alanında İstanbul'a döndü. 2021'de başlayan artırılmış gerçeklik çalışması aynı yıl yayımlandı.",now:1,
+  li:[["Operative Neurosurgery, 2026 · ilk yazar","Feasibility of Spinal Facet Joint Injections With Augmented Reality Headset: A Cadaveric Study"],["Child's Nervous System, 2026 · ilk yazar","hemimiyelomeningosel üzerine sistematik derleme ve meta-analiz"]]}
+];
+const CAP=["Lomber omurga, yandan görünüm (şematik).","L4–L5 düzeyinde disk hernisi ve sinir köküne bası.","Sinir kökü boyunca bacağa yayılan ağrı.","Muayene ve gerekirse MR ile değerlendirme.","Çoğu hastada şikâyetler cerrahisiz geriler.","Cerrahi, belirli durumlarda değerlendirilir."];
+const PATH=[["2021","AO Spine Research Start-Up Grant","Proje uluslararası bir araştırma desteği aldı; kadavra modelinde sınanmak üzere başladı. Görevi: proje yürütücüsü."],["2022","Uzmanlık tezi ve kongre sunumu","Aynı konu İstanbul Tıp Fakültesi'nde uzmanlık tezi olarak tamamlandı; pilot çalışma Türk Nöroşirürji Derneği 35. Bilimsel Kongresi'nde sunuldu."],["2026","Operative Neurosurgery","“Feasibility of Spinal Facet Joint Injections With Augmented Reality Headset: A Cadaveric Study” ilk yazar olarak yayımlandı."]];
+const TOPICS=[["Omurga hastalıkları","Bel omurgası dejenerasyonu, faset eklem girişimleri ve osteoporotik kırıklarda vertebral augmentasyon."],["Beyin damar hastalıkları","Arka dolaşım anevrizmalarının endovasküler tedavisi ve akım çevirici uygulamaları."],["Çocuk beyin cerrahisi","Hemimiyelomeningosel gibi doğumsal omurilik anomalileri."],["Nörotravma","Kafa travmasında kanamaların erken tespiti ve travmatik miyelopati."],["Cerrahi teknolojiler","Artırılmış gerçeklik destekli omurga girişimleri."],["Yapay zekâ","Acil travma hastalarında makine öğrenmesi ile erken uyarı sistemleri."]];
+const NUMS=[[22,"yayın: 9 makale, 13 kongre bildirisi"],[8,"Web of Science ve Scopus'ta dizinli makale"],[37,"Scopus atıfı"],[3,"h-indeksi (Web of Science, Scopus)"]];
+const PUBS=[
+ [2026,"Feasibility of Spinal Facet Joint Injections With Augmented Reality Headset: A Cadaveric Study","Operative Neurosurgery","SCI-Expanded",1],
+ [2026,"Hemimyelomeningocele: a systematic review and meta-analysis of the literature","Child's Nervous System","SCI-Expanded",1],
+ [2026,"Radiographic assessment of lumbar spine degeneration in patients with total hip arthroplasty: a cross-sectional study","European Journal of Orthopaedic Surgery and Traumatology","ESCI"],
+ [2023,"Endovascular treatment of posterior circulation aneurysms: Results from a single-team experience of 81 cases including 13 flow diversion treatment","Neurocirugía","SCI-Expanded"],
+ [2022,"An Early Warning System Using Machine Learning for the Detection of Intracranial Hematomas in the Emergency Trauma Setting","Turkish Neurosurgery","SCI-Expanded"],
+ [2020,"Effect of Sarcopenia on Mortality after Percutaneous Vertebral Augmentation Treatment for Osteoporotic Vertebral Compression Fractures in Elderly Patients","World Neurosurgery","SCI-Expanded"],
+ [2019,"Subacute Traumatic Ascending Myelopathy in a 28-Year-Old Man: A Rare Case","World Neurosurgery","SCI-Expanded"]
+];
+const CONF=[["Artırılmış gerçeklik tabanlı spinal navigasyon sistemi kullanılarak faset eklem enjeksiyonu yapılmasına yönelik pilot çalışma","Türk Nöroşirürji Derneği 35. Bilimsel Kongresi, Antalya, 2022"],["Lomber faset eklem ve epidural steroid enjeksiyonlarında kısa ve orta dönem sonuçlarımız","Türk Nöroşirürji Derneği 35. Bilimsel Kongresi, Antalya, 2022"],["CSF-Venous Fistulas, A Rare Cause of Intracranial Hypotension: A Case Report","XIV. Uluslararası Türk Omurga Kongresi, İzmir, 2022"],["An early warning system using machine learning for the detection of intracranial hematomas in the emergency trauma setting","eEANS 2021 Virtual Congress, 2021"],["Lomber radikülopatiyi taklit eden meraljiya parestetika: 2 olgu sunumu","Türk Nöroşirürji Derneği Spinal ve Periferik Sinir Cerrahisi Grubu 25. Sempozyumu, Muğla, 2021"],["Retrospective analysis of patients treated for pineal region tumors: a series of 30 patients","WFNS Interim Meeting, Beijing, 2019"],["Revascularization of carotid stenosis with endovascular stents: results from a single center","WFNS Interim Meeting, Beijing, 2019"],["Arka sistem anevrizmalarında endovasküler tedavi sonuçları","Türk Nöroşirürji Derneği 32. Bilimsel Kongresi, Antalya, 2018"]];
+const LINKS=[["ORCID","https://orcid.org/0000-0002-4284-8611"],["Google Scholar","https://scholar.google.com.tr/citations?user=zxo3vAYAAAAJ"],["Scopus","https://www.scopus.com/authid/detail.uri?authorId=57209024792"],["AVESİS","https://avesis.istanbul.edu.tr/aeadiyaman"],["YÖK Akademik","https://akademik.yok.gov.tr/academician-details?authorGuidId=1C2E831BAEFF510C"]];
+const $=id=>document.getElementById(id);
+const N=CH.length;
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+$("chs").innerHTML=CH.map((c,i)=>`<article class="ch${c.now?' now':''}" id="y${c.y}" data-i="${i}"><p class="when">${c.w}<span>${i+1} / ${N}</span></p><h3>${c.h}</h3><p class="where">${c.at}</p><p>${c.p}</p>${c.li?`<ul>${c.li.map(l=>`<li><b>${esc(l[0])}</b><span>${esc(l[1])}</span></li>`).join('')}</ul>`:''}</article>`).join('');
+$("segs").innerHTML=CH.map((c,i)=>`<li><button type="button" data-i="${i}" aria-label="${c.y}: ${c.h}"></button></li>`).join('');
+$("path").innerHTML=PATH.map(p=>`<li><div class="y">${p[0]}</div><h3>${p[1]}</h3><p>${p[2]}</p></li>`).join('');
+$("topics").innerHTML=TOPICS.map(t=>`<li><h3>${t[0]}</h3><p>${t[1]}</p></li>`).join('');
+$("nums").innerHTML=NUMS.map(n=>`<div><b data-v="${n[0]}">${n[0]}</b><span>${n[1]}</span></div>`).join('')+'<p class="note">Kaynak: AVESİS akademik profili, Aralık 2026.</p>';
+$("pubs").innerHTML=PUBS.map(p=>`<article class="pub"><div class="y">${p[0]}</div><div><h3>${esc(p[1])}${p[4]?'<span class="tag">İlk yazar</span>':''}</h3><p><i>${esc(p[2])}</i> · ${p[3]}</p></div></article>`).join('');
+$("conf").innerHTML=CONF.map(c=>`<li>${esc(c[0])}<span>${esc(c[1])}</span></li>`).join('');
+$("links").innerHTML=LINKS.map(l=>`<a href="${l[1]}" target="_blank" rel="noopener">${l[0]}</a>`).join('');
+
+const goCh=i=>{const el=document.querySelectorAll('.ch')[i];if(!el)return;const off=matchMedia('(max-width:860px)').matches?110:90;scrollTo({top:el.getBoundingClientRect().top+scrollY-off+2,behavior:still?'auto':'smooth'});};
+$("segs").addEventListener('click',e=>{const b=e.target.closest('button');if(b)goCh(+b.dataset.i);});
+
+/* ---------- journey spine: one vertebra per chapter, cord advances vertebra to vertebra ---------- */
+let cur=0,pos=-1,pts=[],pp=[],cum=[],total=0;
+const sp=$("spine");
+const drawSpine=()=>{
+ const W=sp.clientWidth,H=sp.clientHeight;if(!W||!H)return;
+ const top=10,bot=H-10,step=(bot-top)/N,bh=step*.66,bw=Math.min(W*.3,120),pw=bw*.4,cx=Math.min(W*.26,96)+8;
+ const X=i=>cx+Math.sin((i/(N-1))*Math.PI*1.15-.25)*Math.min(20,W*.05);
+ const showT=W>330;
+ pts=CH.map((_,i)=>[X(i)+bw/2+10,top+i*step+bh/2]);
+ const path=pp=[[pts[0][0],top-6],...pts,[pts[N-1][0],bot+6]];
+ cum=[0];for(let k=1;k<path.length;k++)cum.push(cum[k-1]+Math.hypot(path[k][0]-path[k-1][0],path[k][1]-path[k-1][1]));
+ total=cum[cum.length-1];
+ const d='M'+path.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L');
+ let s=`<defs><filter id="glow" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="3"/></filter></defs>`;
+ CH.forEach((c,i)=>{const x=X(i)-bw/2,y=top+i*step;
+  if(i<N-1)s+=`<rect x="${(x+6).toFixed(1)}" y="${(y+bh+(step-bh)*.2).toFixed(1)}" width="${bw-12}" height="${((step-bh)*.6).toFixed(1)}" rx="3" fill="var(--mint-2)"/>`;});
+ s+=`<path d="${d}" fill="none" stroke="var(--line)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`;
+ s+=`<path id="cord" d="${d}" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="${total.toFixed(1)} ${total.toFixed(1)}" stroke-dashoffset="${total.toFixed(1)}"/>`;
+ CH.forEach((c,i)=>{const x=X(i)-bw/2,y=top+i*step,px=x+bw+20,lx=px+pw+14,ly=y+bh/2;
+  s+=`<a href="#y${c.y}" class="vb" data-i="${i}" aria-label="${c.y}: ${esc(c.h)}">`+
+   `<rect class="body" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${bh.toFixed(1)}" rx="${Math.min(10,bh/3).toFixed(1)}" fill="var(--bone)"/>`+
+   `<path d="M${px.toFixed(1)} ${(y+bh*.14).toFixed(1)} L${(px+pw).toFixed(1)} ${(y+bh*.42).toFixed(1)} L${(px+pw).toFixed(1)} ${(y+bh*.68).toFixed(1)} L${px.toFixed(1)} ${(y+bh*.86).toFixed(1)}Z" fill="var(--bone)" opacity=".7"/>`+
+   `<text class="yl" x="${lx.toFixed(1)}" y="${(ly+(showT?-2:5)).toFixed(1)}" font-size="15" font-weight="700" fill="var(--mute)" style="font-variant-numeric:tabular-nums;font-family:var(--sans)">${c.y}</text>`+
+   (showT?`<text class="lab" x="${lx.toFixed(1)}" y="${(ly+15).toFixed(1)}" font-size="13" fill="var(--mute)" style="font-family:var(--sans)">${esc(c.s||c.h)}</text>`:'')+
+   `<rect x="${(x-6).toFixed(1)}" y="${(y-4).toFixed(1)}" width="${(lx-x+130).toFixed(1)}" height="${(bh+8).toFixed(1)}" fill="transparent"/></a>`;});
+ s+=`<circle id="tipg" r="9" fill="var(--red)" opacity=".35" filter="url(#glow)"/><circle id="tip" r="5" fill="var(--red)" stroke="var(--bg)" stroke-width="2"/>`;
+ sp.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+ sp.querySelectorAll('.vb').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();goCh(+a.dataset.i);}));
+ paint();cordTo(pos);
+};
+const cordTo=p=>{ /* p: 0..N-1 continuous position along vertebrae; -1 before first, N after last */
+ if(!pts.length)return;const cd=$("cord");if(!cd)return;
+ let k,f; /* path index: 0=start cap, 1..N=vertebrae, N+1=end cap */
+ if(p<0){k=0;f=Math.max(0,1+p);}else if(p>=N-1){k=N;f=Math.min(1,p-(N-1));}else{k=Math.floor(p)+1;f=p-Math.floor(p);}
+ const len=cum[k]+(cum[k+1]-cum[k])*f;cd.setAttribute('stroke-dashoffset',(total-len).toFixed(1));
+ const A=pp[k],B=pp[k+1];
+ const x=A[0]+(B[0]-A[0])*f,y=A[1]+(B[1]-A[1])*f;
+ ['tip','tipg'].forEach(id=>{const c=$(id);if(c){c.setAttribute('cx',x.toFixed(1));c.setAttribute('cy',y.toFixed(1));c.style.opacity=p<-.95?0:'';}});
+};
+const paint=()=>{
+ sp.querySelectorAll('.vb').forEach(g=>{const i=+g.dataset.i,f=i===cur?'var(--red)':i<cur?'var(--bone-on)':'var(--bone)';
+  g.querySelectorAll('.body,path').forEach(e=>e.setAttribute('fill',f));
+  g.querySelector('.yl').setAttribute('fill',i===cur?'var(--red)':i<cur?'var(--ink)':'var(--mute)');
+  if(i===cur)g.setAttribute('aria-current','step');else g.removeAttribute('aria-current');});
+ $("yr").textContent=$("yr2").textContent=CH[cur].y;
+ $("yrsub").textContent=CH[cur].s||CH[cur].h;$("yrn").textContent=`${cur+1} / ${N}`;$("cnt").textContent=`${cur+1}/${N}`;
+ [...$("segs").children].forEach((l,i)=>l.className=i===cur?'now':i<cur?'done':'');
+};
+new ResizeObserver(drawSpine).observe(sp);
+
+/* ---------- lumbar close-up, state follows the block being read or hovered ---------- */
+let ls=1;const lm=$("lum");
+const drawLum=()=>{
+ const W=lm.clientWidth,H=lm.clientHeight;if(!W||H<50)return;
+ const lab=["L1","L2","L3","L4","L5","S1"],n=6,top=14,h=(H-top-10)/n,bh=h*.7,bw=Math.min(W*.32,140),pw=bw*.42,cx=W*.4;
+ const X=i=>cx-Math.sin(i/(n-1)*Math.PI)*Math.min(24,W*.06);
+ const ly=top+3*h+bh+(h-bh)/2,kx=X(3)+bw/2+10;
+ let s='';
+ const cp=[...Array(n)].map((_,i)=>[X(i)+bw/2+10,top+i*h+bh/2]);
+ s+=`<path d="M${cp[0][0].toFixed(1)} ${top-6} ${cp.map(p=>'L'+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ')}" fill="none" stroke="var(--line)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const hot=ls===1||ls===2||ls===3||ls===5;
+ s+=`<path d="M${kx.toFixed(1)} ${ly.toFixed(1)} C ${(kx+20).toFixed(1)} ${(ly+h*.5).toFixed(1)}, ${(kx+bw*.5).toFixed(1)} ${(H*.86).toFixed(1)}, ${Math.min(W-12,kx+bw*.9).toFixed(1)} ${H+12}" fill="none" stroke="${hot?'var(--red)':'var(--line)'}" stroke-width="${ls===2?5:hot?3.5:3}" stroke-linecap="round" ${ls===2?'stroke-dasharray="2 7"':''}/>`;
+ for(let i=0;i<n;i++){const x=X(i)-bw/2,y=top+i*h,sac=i===5,px=x+bw+18;
+  s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw}" height="${(sac?h*.85:bh).toFixed(1)}" rx="${sac?14:8}" fill="var(--bone)"/>`;
+  if(!sac)s+=`<path d="M${px.toFixed(1)} ${(y+bh*.12).toFixed(1)} L${(px+pw).toFixed(1)} ${(y+bh*.42).toFixed(1)} L${(px+pw).toFixed(1)} ${(y+bh*.7).toFixed(1)} L${px.toFixed(1)} ${(y+bh*.86).toFixed(1)}Z" fill="var(--bone)" opacity=".7"/>`;
+  s+=`<text x="${(x-12).toFixed(1)}" y="${(y+bh/2+5).toFixed(1)}" text-anchor="end" font-size="13" font-weight="600" fill="var(--mute)" style="font-family:var(--sans)">${lab[i]}</text>`;
+  if(i<n-1){const dy=y+bh+(h-bh)*.12,dh=(h-bh)*.76,on=i===3&&ls!==0;
+   s+=`<rect x="${(x+5).toFixed(1)}" y="${dy.toFixed(1)}" width="${bw-10}" height="${dh.toFixed(1)}" rx="4" fill="${on&&ls!==4?'var(--red)':on?'color-mix(in srgb,var(--red) 45%,var(--mint-2))':'var(--mint-2)'}"/>`;
+   if(i===3&&ls!==0&&ls!==4)s+=`<ellipse cx="${(x+bw-4).toFixed(1)}" cy="${(dy+dh/2).toFixed(1)}" rx="${(bw*.12).toFixed(1)}" ry="${(dh*.75).toFixed(1)}" fill="var(--red)"/>`;}
+ }
+ if(ls!==0)s+=`<text x="${(X(3)-bw/2-12).toFixed(1)}" y="${(ly+5).toFixed(1)}" text-anchor="end" font-size="12" font-weight="700" fill="var(--red)" style="font-family:var(--sans)">disk</text>`;
+ if(ls===3)s+=`<rect x="0" y="${(ly-h*.9).toFixed(1)}" width="${W}" height="${(h*1.8).toFixed(1)}" fill="var(--bone-on)" opacity=".12"/><line x1="0" x2="${W}" y1="${ly.toFixed(1)}" y2="${ly.toFixed(1)}" stroke="var(--bone-on)" stroke-width="2"/>`;
+ if(ls===5)s+=`<circle cx="${(X(3)+bw/2).toFixed(1)}" cy="${ly.toFixed(1)}" r="${(h*.62).toFixed(1)}" fill="none" stroke="var(--red)" stroke-width="2.5" stroke-dasharray="5 5"/>`;
+ lm.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${s}</svg>`;
+ $("lumcap").textContent=CAP[ls];
+ document.querySelectorAll('#klinik [data-s]').forEach(e=>e.classList.toggle('is-on',+e.dataset.s===ls));
+};
+new ResizeObserver(drawLum).observe(lm);
+const setLs=v=>{if(v!==ls){ls=v;drawLum();}};
+document.querySelectorAll('#klinik [data-s]').forEach(e=>{const v=+e.dataset.s;e.addEventListener('mouseenter',()=>setLs(v));e.addEventListener('focus',()=>setLs(v));e.addEventListener('click',()=>setLs(v));});
+/* while reading on a narrow screen, the block crossing the middle of the view drives the drawing */
+const io4=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)setLs(+e.target.dataset.s)}),{rootMargin:"-48% 0px -48% 0px"});
+document.querySelectorAll('#klinik [data-s]').forEach(e=>io4.observe(e));
+
+/* ---------- sections: nav, rail, progress ---------- */
+const SEC=['ust','klinik','yolculuk','arastirma','yayinlar','kunye'];
+const navs=[...document.querySelectorAll('#nav a')],rails=[...document.querySelectorAll('#rail a')],rail=$("rail"),bar=$("bar"),pb=$("prog");
+let secCur=-1;
+const setSec=i=>{if(i===secCur)return;secCur=i;const id=SEC[i];
+ navs.forEach(a=>{const on=a.hash==='#'+id;a.setAttribute('aria-current',on);if(on&&a.parentElement.scrollWidth>a.parentElement.clientWidth)a.parentElement.scrollTo({left:a.offsetLeft-16,behavior:still?'auto':'smooth'});});
+ rails.forEach((a,k)=>{a.setAttribute('aria-current',k===i);a.classList.toggle('done',k<i);});
+ rail.classList.toggle('on-dark',!!$(id).hasAttribute('data-dark'));};
+const chs=[...document.querySelectorAll('.ch')];
+let tick=0;
+const onScroll=()=>{tick=0;const vh=innerHeight,line=vh*.42,d=document.documentElement;
+ bar.classList.toggle('is-scrolled',scrollY>40);
+ pb.style.transform=`scaleX(${(scrollY/(d.scrollHeight-vh)||0).toFixed(4)})`;
+ let si=0;SEC.forEach((id,k)=>{if($(id).getBoundingClientRect().top<=vh*.45)si=k;});
+ if(innerHeight+scrollY>=d.scrollHeight-4)si=SEC.length-1;setSec(si);
+ /* continuous position along the spine */
+ const t0=chs[0].getBoundingClientRect().top;let p;
+ if(line<t0){p=-Math.min(1,(t0-line)/(vh*.5));}
+ else{let i=0;for(let k=0;k<N;k++)if(chs[k].getBoundingClientRect().top<=line)i=k;
+  const r=chs[i].getBoundingClientRect();const f=Math.max(0,Math.min(1,(line-r.top)/Math.max(1,r.height)));
+  p=i===N-1?N-1+Math.min(1,f*1.2):i+f;
+  if(i!==cur){cur=i;paint();}}
+ pos=p;cordTo(p);
+};
+addEventListener('scroll',()=>{if(!tick){tick=1;requestAnimationFrame(onScroll);}},{passive:true});
+addEventListener('resize',onScroll);onScroll();
+
+/* numbers count up once */
+const io3=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting||still)return;io3.unobserve(e.target);const b=e.target,v=+b.dataset.v,t0=performance.now();
+ const f=t=>{const k=Math.min(1,(t-t0)/900);b.textContent=Math.round(v*(1-(1-k)**3));if(k<1)requestAnimationFrame(f);};requestAnimationFrame(f);}),{threshold:.6});
+document.querySelectorAll('.nums b').forEach(b=>io3.observe(b));
+}
+</script>
+</body></html>
