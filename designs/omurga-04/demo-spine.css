@@ -1,0 +1,4 @@
+/* Omurga 04 · gravür: çizimin renkleri sayfanın değişkenlerinden gelir */
+.spine{--sp-ink:var(--ink-2);--sp-hatch:var(--mute);--sp-paper:var(--paper);--sp-disc:var(--tint);--sp-track:var(--line-2);--sp-done:var(--bone-on);--sp-accent:var(--accent)}
+.spine .sp-v,.spine .vl{cursor:pointer}
+.spine .sp-v:not(.is-on):hover{color:var(--ink-2)}
