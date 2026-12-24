@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dr. Öğr. Üyesi Ali Ekrem Adıyaman | Beyin ve Sinir Cerrahisi</title>
+<meta name="description" content="Omurga cerrahisi, endovasküler tedavi ve cerrahide artırılmış gerçeklik ile makine öğrenmesi üzerine çalışan beyin ve sinir cerrahı, akademisyen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0e1a2b;--ink2:#41506a;--bg:#f7f5f0;--card:#fff;--navy:#0b2545;--accent:#b8893b;--line:#e3ded2}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.65}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+header{position:sticky;top:0;z-index:5;background:rgba(247,245,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
+.brand{font-family:Fraunces,serif;font-weight:600}
+nav a{margin-left:22px;text-decoration:none;font-size:14px;color:var(--ink2)}nav a:hover{color:var(--ink)}
+.hero{background:var(--navy);color:#fff;padding:72px 0 64px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-160px;top:-160px;width:460px;height:460px;border-radius:50%;border:1px solid rgba(184,137,59,.45);box-shadow:0 0 0 60px rgba(184,137,59,.06),0 0 0 120px rgba(184,137,59,.04);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:1fr 210px;gap:48px;align-items:stretch;position:relative;z-index:1}
+.eyebrow{color:var(--accent);letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:600}
+.hero h1{font-size:clamp(38px,5.4vw,60px);margin:14px 0 18px}
+.hero p{max-width:56ch;color:#d3dbe8;font-size:18px;margin:0}
+.hero-grid>div:first-child{display:flex;flex-direction:column;justify-content:space-between}
+.hero h1{margin:14px 0 18px}
+.hero h1 .unvan{display:block;font-size:.55em;font-weight:400;color:#d3dbe8;margin-bottom:6px}
+.hero h1 .ad{display:block;white-space:nowrap;font-size:clamp(28px,5vw,56px)}
+.portrait{margin:0;position:relative;width:210px;min-height:100%}
+.portrait img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 20%;border-radius:14px;background:#000;border:2px solid var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:56px;position:relative;z-index:1}
+.stat{border-top:2px solid var(--accent);padding-top:12px}
+.stat b{display:block;font-family:Fraunces,serif;font-size:42px;font-weight:600}
+.stat span{font-size:13px;color:#b9c4d6}
+section{padding:80px 0}
+section h2{font-size:clamp(28px,4vw,40px);margin:8px 0 28px}
+.feature{display:grid;grid-template-columns:1fr 1.1fr;gap:48px;align-items:start}
+.feature p{color:var(--ink2);font-size:17px;margin:0}
+.tl{list-style:none;margin:0;padding:0 0 0 22px;border-left:2px solid var(--line)}
+.tl li{position:relative;padding:0 0 28px 18px}
+.tl li:before{content:"";position:absolute;left:-30px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--accent);border:3px solid var(--bg)}
+.tl time{font-size:13px;color:var(--accent);font-weight:600}
+.tl h3{font-size:19px;margin:2px 0 4px}.tl p{margin:0;color:var(--ink2);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-3px);box-shadow:0 12px 30px rgba(14,26,43,.08)}
+.card h3{font-size:20px;margin-bottom:8px}.card p{margin:0;color:var(--ink2);font-size:15px}
+.card i{display:inline-block;width:28px;height:3px;background:var(--accent);margin-bottom:14px}
+.alt{background:#efebe1}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{font:inherit;font-size:14px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:7px 16px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.pub{display:grid;grid-template-columns:64px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line)}
+.pub .y{font-family:Fraunces,serif;font-size:22px;color:var(--accent)}
+.pub h3{font-size:18px;font-family:Inter,sans-serif;font-weight:600;line-height:1.4}
+.pub p{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.04em;background:#e4ebf5;color:var(--navy);border-radius:6px;padding:2px 8px;margin-right:6px}
+.conf li{margin-bottom:10px;color:var(--ink2);font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:10px 22px;font-size:15px}
+.facts dt{color:var(--ink2)}.facts dd{margin:0;font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:12px}
+.links a{text-decoration:none;border:1px solid var(--navy);color:var(--navy);padding:10px 20px;border-radius:99px;font-weight:500;font-size:15px}
+.links a:hover{background:var(--navy);color:#fff}
+footer{background:var(--navy);color:#b9c4d6;padding:36px 0;font-size:13px}
+@media(max-width:800px){.hero-grid{grid-template-columns:1fr;gap:36px}.portrait{width:180px;height:225px;min-height:0;order:-1}.stats{grid-template-columns:repeat(2,1fr)}.feature,.two{grid-template-columns:1fr;gap:32px}.grid{grid-template-columns:1fr}nav a:nth-child(n+4){display:none}.hero{padding:48px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><span class="brand">Dr. Ali Ekrem Adıyaman</span><nav><a href="#arastirma">Araştırma</a><a href="#yayinlar">Yayınlar</a><a href="#kariyer">Kariyer</a><a href="#profiller">Profiller</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+<div class="hero-grid">
+<div>
+<div class="eyebrow">Beyin ve Sinir Cerrahı</div>
+<h1><span class="unvan">Dr. Öğr. Üyesi</span><span class="ad">Ali Ekrem Adıyaman</span></h1>
+<p>Omurga cerrahisi, beyin damar hastalıklarının endovasküler tedavisi ve cerrahide artırılmış gerçeklik ile makine öğrenmesi üzerine çalışan akademisyen. 2025'ten bu yana Sağlık Bilimleri Üniversitesi Erzurum Tıp Fakültesi Beyin ve Sinir Cerrahisi Anabilim Dalı Başkanı.</p>
+</div>
+<figure class="portrait"><img src="https://www.aliekremadiyaman.com.tr/portrait.jpg" alt="Dr. Öğr. Üyesi Ali Ekrem Adıyaman" width="400" height="500"></figure>
+</div>
+<div class="stats">
+<div class="stat"><b>22</b><span>yayın ve bildiri</span></div>
+<div class="stat"><b>9</b><span>makale</span></div>
+<div class="stat"><b>8</b><span>Web of Science ve Scopus dizinli makale</span></div>
+<div class="stat"><b>37</b><span>Scopus atıfı</span></div>
+</div></div></div>
+
+<section id="one-cikan"><div class="wrap feature">
+<div><div class="eyebrow">Öne çıkan araştırma</div><h2>Artırılmış gerçeklik gözlüğüyle omurga girişimi</h2>
+<p>Faset eklem enjeksiyonunda iğnenin hedefe yönlendirilmesi için artırılmış gerçeklik gözlüğü kullanımını inceleyen çalışmanın yürütücüsü. Proje uluslararası bir araştırma desteğiyle başladı, uzmanlık tezine dönüştü, kadavra modelinde sınandı ve hakemli bir dergide yayımlandı.</p></div>
+<ol class="tl">
+<li><time>2021</time><h3>AO Spine Research Start-Up Grant</h3><p>Kadavra modelinde etkinliği araştıran proje desteklendi. Görev: proje yürütücüsü.</p></li>
+<li><time>2022</time><h3>Uzmanlık tezi ve kongre sunumu</h3><p>İstanbul Tıp Fakültesi'nde uzmanlık tezi. Pilot çalışma Türk Nöroşirürji Derneği 35. Bilimsel Kongresi'nde sunuldu.</p></li>
+<li><time>2026</time><h3>Operative Neurosurgery</h3><p>İlk yazar olarak yayımlanan kadavra çalışması.</p></li>
+</ol></div></section>
+
+<section id="arastirma" class="alt"><div class="wrap"><div class="eyebrow">Araştırma alanları</div><h2>Çalışma başlıkları</h2>
+<div class="grid">
+<div class="card"><i></i><h3>Omurga hastalıkları</h3><p>Bel omurgası dejenerasyonu, faset eklem girişimleri ve osteoporotik kırıklarda vertebral augmentasyon. Klinik ilgi alanı bel fıtığıdır.</p></div>
+<div class="card"><i></i><h3>Beyin damar hastalıkları</h3><p>Arka dolaşım anevrizmalarının endovasküler tedavisi ve akım çevirici uygulamaları.</p></div>
+<div class="card"><i></i><h3>Çocuk beyin cerrahisi</h3><p>Hemimiyelomeningosel gibi doğumsal omurilik anomalileri.</p></div>
+<div class="card"><i></i><h3>Nörotravma</h3><p>Kafa travmasında kanamaların erken tespiti ve travmatik miyelopati.</p></div>
+<div class="card"><i></i><h3>Cerrahi teknolojiler</h3><p>Artırılmış gerçeklik destekli omurga girişimleri.</p></div>
+<div class="card"><i></i><h3>Yapay zekâ</h3><p>Acil travma hastalarında makine öğrenmesi ile erken uyarı sistemleri.</p></div>
+</div></div></section>
+
+<section id="yayinlar"><div class="wrap"><div class="eyebrow">Bilimsel çalışmalar</div><h2>Yayınlar ve bildiriler</h2>
+<div class="filters" id="filters"></div>
+<div id="pubs"></div>
+<h3 style="margin:40px 0 14px;font-size:22px">Seçilmiş kongre bildirileri</h3>
+<ul class="conf">
+<li>Artırılmış gerçeklik tabanlı spinal navigasyon ile faset eklem enjeksiyonu pilot çalışması. <em>TND 35. Bilimsel Kongresi, Antalya, 2022</em></li>
+<li>An early warning system using machine learning for the detection of intracranial hematomas in the emergency trauma setting. <em>eEANS 2021 Virtual Congress</em></li>
+<li>Retrospective analysis of patients treated for pineal region tumors: a series of 30 patients. <em>WFNS Interim Meeting, Beijing, 2019</em></li>
+<li>Arka sistem anevrizmalarında endovasküler tedavi sonuçları. <em>TND 32. Bilimsel Kongresi, Antalya, 2018</em></li>
+</ul>
+<p style="font-size:12px;color:var(--ink2);margin-top:18px">Sayılar AVESİS akademik profilinden alınmıştır, Aralık 2026.</p></div></section>
+
+<section id="kariyer" class="alt"><div class="wrap two">
+<div><div class="eyebrow">Özgeçmiş</div><h2>Eğitim ve kariyer</h2>
+<ol class="tl">
+<li><time>2025 – bugün</time><h3>Dr. Öğr. Üyesi, Anabilim Dalı Başkanı</h3><p>Sağlık Bilimleri Üniversitesi Erzurum Tıp Fakültesi, Beyin ve Sinir Cerrahisi</p></li>
+<li><time>2024 – bugün</time><h3>Doktora</h3><p>Atatürk Üniversitesi Sağlık Bilimleri Enstitüsü, Tıbbi Farmakoloji</p></li>
+<li><time>2016 – 2022</time><h3>Tıpta uzmanlık</h3><p>İstanbul Üniversitesi İstanbul Tıp Fakültesi, Beyin ve Sinir Cerrahisi</p></li>
+<li><time>2015 – 2016</time><h3>Hekim</h3><p>Avcılar Toplum Sağlığı Merkezi, İstanbul</p></li>
+<li><time>2009 – 2015</time><h3>Tıp eğitimi</h3><p>İstanbul Üniversitesi İstanbul Tıp Fakültesi</p></li>
+</ol></div>
+<div><div class="eyebrow">Hakkında</div><h2>Kısaca</h2>
+<p style="color:var(--ink2)">Omurga cerrahisini klinik pratiğinin ve akademik çalışmasının merkezine koyan bir beyin ve sinir cerrahı. 2022'de ABD'de Wisconsin-Madison Üniversitesi'nde ve Hollanda'da UMC Utrecht'te bulundu.</p>
+<dl class="facts" style="margin-top:24px"><dt>Unvan</dt><dd>Dr. Öğr. Üyesi</dd><dt>Uzmanlık</dt><dd>Beyin ve Sinir Cerrahisi</dd><dt>Kurum</dt><dd>SBÜ Erzurum Tıp Fakültesi</dd><dt>İdari görev</dt><dd>Anabilim Dalı Başkanı</dd><dt>Yabancı dil</dt><dd>İngilizce, C1</dd></dl></div>
+</div></section>
+
+<section id="profiller"><div class="wrap"><div class="eyebrow">Akademik profiller</div><h2>Çalışmalara ulaşın</h2>
+<div class="links">
+<a href="https://orcid.org/0000-0002-4284-8611">ORCID</a><a href="https://scholar.google.com.tr/citations?user=zxo3vAYAAAAJ">Google Scholar</a><a href="https://www.scopus.com/authid/detail.uri?authorId=57209024792">Scopus</a><a href="https://avesis.istanbul.edu.tr/aeadiyaman">AVESİS</a><a href="https://akademik.yok.gov.tr/academician-details?authorGuidId=1C2E831BAEFF510C">YÖK Akademik</a>
+</div></div></section>
+
+<footer><div class="wrap">© 2026 Dr. Öğr. Üyesi Ali Ekrem Adıyaman. Bu site akademik tanıtım amaçlıdır, hasta kabul edilmez ve tıbbi tavsiye verilmez.</div></footer>
+
+<script>
+const P=[
+{y:2026,t:"Feasibility of Spinal Facet Joint Injections With Augmented Reality Headset: A Cadaveric Study",j:"Operative Neurosurgery",i:"SCI-Expanded",f:true,c:["Omurga","Teknoloji"]},
+{y:2026,t:"Hemimyelomeningocele: a systematic review and meta-analysis of the literature",j:"Child's Nervous System",i:"SCI-Expanded",f:true,c:["Çocuk"]},
+{y:2026,t:"Radiographic assessment of lumbar spine degeneration in patients with total hip arthroplasty: a cross-sectional study",j:"European Journal of Orthopaedic Surgery and Traumatology",i:"ESCI",c:["Omurga"]},
+{y:2023,t:"Endovascular treatment of posterior circulation aneurysms: Results from a single-team experience of 81 cases including 13 flow diversion treatment",j:"Neurocirugía",i:"SCI-Expanded",c:["Damar"]},
+{y:2022,t:"An Early Warning System Using Machine Learning for the Detection of Intracranial Hematomas in the Emergency Trauma Setting",j:"Turkish Neurosurgery",i:"SCI-Expanded",c:["Travma","Teknoloji"]},
+{y:2020,t:"Effect of Sarcopenia on Mortality after Percutaneous Vertebral Augmentation Treatment for Osteoporotic Vertebral Compression Fractures in Elderly Patients",j:"World Neurosurgery",i:"SCI-Expanded",c:["Omurga"]},
+{y:2019,t:"Subacute Traumatic Ascending Myelopathy in a 28-Year-Old Man: A Rare Case",j:"World Neurosurgery",i:"SCI-Expanded",c:["Travma"]}];
+const cats=["Tümü","Omurga","Damar","Çocuk","Travma","Teknoloji"];
+const F=document.getElementById("filters"),L=document.getElementById("pubs");
+function draw(c){L.innerHTML=P.filter(p=>c==="Tümü"||p.c.includes(c)).map(p=>`<div class="pub"><div class="y">${p.y}</div><div><h3>${p.t}</h3><p>${p.f?'<span class="tag">İLK YAZAR</span>':''}<span class="tag">${p.i}</span>${p.j}</p></div></div>`).join("");
+F.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",b.textContent===c))}
+cats.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>draw(c);F.appendChild(b)});
+draw("Tümü");
+</script>
+</body>
+</html>
