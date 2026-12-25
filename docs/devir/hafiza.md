@@ -10,12 +10,12 @@ Eski hesabın proje hafızasından derlendi. Kişisel e-posta, hesap kimlikleri 
 - Diğer bilgilerin kaynakları: AVESİS (avesis.istanbul.edu.tr/aeadiyaman), SBÜ personel sayfası ve özgeçmişi, doktorsitesi profili, AO Spine 2021 desteği.
 
 ## Tasarımın seyri
-1. 1 Aralık: ilk site (petrol/lacivert). `main` dalındaki `index.html` hâlâ bu sürüm.
+1. 1 Aralık: ilk site (petrol/lacivert). Artık yalnız geçmişte, `276ef55` commit'inde.
 2. 2 Aralık: 10 farklı tasarım (PR 1-10), sonra "hikâye anlatan kaydırma" için 10 varyant (PR 11-20) ve final birleşimi (PR 21).
 3. 2 Aralık: 10 teknik omurga çizimi (PR 22-31), 10 sırt omurgası çizimi (PR 32-41). Sinan geometrik olanı seçti (PR 32, `designs/sirt-omurga-03/spine-full.svg`).
 4. 2 Aralık: Sinan lacivert/altın yeni bir temel sayfa verdi (`arsiv/temel-site-2026-12-02.html`). Omurga 10 yolla eklendi (PR 42-51).
 5. Seçilen: **Entegre 04** (PR 47). Üzerine beyin figürü (PR 52), sonra düzeltmeler (PR 53) geldi.
-6. 3-4 Aralık: aynı sürüme e-posta satırı, robots.txt ve sitemap.xml eklenip yayına alındı (`claude/project-thread-hf34wp`).
+6. 3-4 Aralık: aynı sürüme e-posta satırı, robots.txt ve sitemap.xml eklenip yayına alındı (`claude/project-thread-hf34wp`). 25 Aralık'ta `main`'e birleştirildi.
 
 ## Seçilen tasarımın ayrıntıları
 - Renkler: lacivert `#0b2545`, altın `#b8893b`, zemin `#f7f5f0`. Yazı tipleri Fraunces ve Inter (Google Fonts).

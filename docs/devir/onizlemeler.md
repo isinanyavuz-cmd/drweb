@@ -64,6 +64,6 @@ Bağlantılar yalnız eski hesapta açılır. 24 Aralık'ta 61 önizlemenin HTML
 | Tasarım 06 nöron | [aç](https://claude.ai/artifact/Jcm5AEZEb4N4UVqUQ7csLg) | #9 | `claude/project-thread-acgxj3` | `designs/06-noron/index.html` |
 | Tasarım 04 sıcak | [aç](https://claude.ai/artifact/R4fdaSK8carNav6SyFzKi1) | #3 | `design-04` | `designs/04-sicak/index.html` |
 | Tasarım 07 kurumsal | [aç](https://claude.ai/artifact/LbAE5DjxVzsEDavapmz6Cf) | #4 | `claude/project-thread-yakjxd` | `designs/07-kurumsal/index.html` |
-| İlk site (main) | [aç](https://claude.ai/artifact/EjDSz5xzzev24TGRTJpQ97) | - | `main` | `index.html` |
+| İlk site (main) | [aç](https://claude.ai/artifact/EjDSz5xzzev24TGRTJpQ97) | - | `276ef55` (main geçmişi) | `index.html` |
 
 Bu listede olmayan bir sayfa: 7 Aralık tarihli ["Ali Ekrem Adıyaman"](https://claude.ai/artifact/TsKUH26b7kXgFi93bxAQFq) denemesi. Bu projede üretilmedi ve depoda yok; gerekip gerekmediğine Sinan karar verecek.

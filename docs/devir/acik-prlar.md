@@ -1,6 +1,6 @@
 # Açık PR'lar
 
-24 Aralık 2026: 53 PR'dan 52'si açık, yalnız #52 birleştirildi (#47'nin dalına). `main`'e hiçbiri birleştirilmedi. #47 ve #53 dışındakiler geride kalan denemeler (#32'deki geometrik omurga çizimi seçildi ve Entegre 04'ün içinde); kapatılabilirler ama Sinan'ın sözü gerekir.
+24 Aralık 2026: 53 PR'dan 52'si açık, yalnız #52 birleştirildi (#47'nin dalına). Bu 53 PR'ın hiçbiri `main`'e birleştirilmedi; yayındaki sürüm `main`'e 25 Aralık'ta PR'sız birleştirildi. #47 ve #53 dışındakiler geride kalan denemeler (#32'deki geometrik omurga çizimi seçildi ve Entegre 04'ün içinde); kapatılabilirler ama Sinan'ın sözü gerekir.
 
 | PR | Dal | Hedef | Başlık |
 |---|---|---|---|

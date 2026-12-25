@@ -5,10 +5,9 @@
 - Alan adı kaydı METUnic'te, ad sunucuları ve DNS Cloudflare'de. Hesap girişleri Sinan'da.
 
 ## Neyi yüklemeli
-Yayındaki dosyalar `claude/project-thread-hf34wp` dalının kökündeki dört dosyadır: `index.html`, `portrait.jpg`, `robots.txt`, `sitemap.xml`.
+Yayındaki dosyalar `main` dalının kökündeki dört dosyadır: `index.html`, `portrait.jpg`, `robots.txt`, `sitemap.xml`.
 
-**`main` dalını yükleme.** Oradaki `index.html` ilk, eski tasarım.
-**Depo kökünü yükleme.** Dört dosyayı boş bir klasöre kopyala, yalnız o klasörü yükle. Böylece DEVIR.md ve docs/ siteye çıkmaz.
+**Depo kökünü yükleme.** Dört dosyayı boş bir klasöre kopyala, yalnız o klasörü yükle. Böylece DEVIR.md, CLAUDE.md ve docs/ siteye çıkmaz.
 
 ## Nasıl yüklenir (yalnız Sinan isteyince)
 1. **Panel:** Cloudflare > Workers & Pages > aliekremadiyaman > Create deployment > klasörü sürükle, Production ortamını seç.
